@@ -1,0 +1,58 @@
+name: Arrow Path autopost
+
+on:
+  schedule:
+    # 7:00 PM IST daily = 13:30 UTC. GitHub can start a few minutes late; posts within 20 min of their time go out.
+    - cron: "30 13 * * *"
+    # Monday 9:00 AM IST: performance report
+    - cron: "30 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        options: [check, dry-run, post, report]
+        default: check
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arrowpath-autopost
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - name: Run
+        run: |
+          MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ]; then
+            if [ "${{ github.event.schedule }}" = "30 3 * * 1" ]; then MODE=report; else MODE=post; fi
+          fi
+          echo "Mode: $MODE"
+          case "$MODE" in
+            check)   python scripts/post.py --check ;;
+            dry-run) python scripts/post.py --dry-run ;;
+            post)    python scripts/post.py ;;
+            report)  python scripts/report.py ;;
+          esac
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "arrowpath-autopost"
+          git config user.email "actions@users.noreply.github.com"
+          git add queue status 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Record posting results" && git push)

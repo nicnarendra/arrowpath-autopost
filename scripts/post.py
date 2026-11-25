@@ -1,0 +1,268 @@
+#!/usr/bin/env python3
+"""Arrow Path auto-poster: YouTube Shorts, Facebook Reels and Instagram Reels via official APIs.
+
+Every queue item whose publish_at has passed is posted. After each post, a comment with the
+Play Store link is added on that platform. Results are written back into post.json, so a re-run
+never posts twice and only retries what failed (including a failed link comment).
+
+Usage:
+  python scripts/post.py            # post everything that is due
+  python scripts/post.py --check    # test every key and permission, posts nothing
+  python scripts/post.py --dry-run  # list what is due, posts nothing
+"""
+import datetime as dt, json, os, sys, time, pathlib
+import requests
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+QUEUE = ROOT / "queue"
+CFG = json.loads((ROOT / "config" / "channel.json").read_text())
+GRAPH = "https://graph.facebook.com/" + os.environ.get("META_API_VERSION", "v22.0")
+VER = GRAPH.rsplit("/", 1)[1]
+RUPLOAD = "https://rupload.facebook.com"
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+GRACE = dt.timedelta(minutes=20)  # GitHub's scheduler can start a little early or late
+YT = "https://www.googleapis.com/youtube/v3"
+
+
+def env(name):
+    v = os.environ.get(name, "").strip()
+    if not v:
+        raise SystemExit(f"Missing secret {name}. Add it in GitHub: Settings > Secrets and variables > Actions.")
+    return v
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def link_comment():
+    return CFG["link_comment"].replace("{play}", CFG["play_store_url"])
+
+
+# ---------------- YouTube ----------------
+def yt_token():
+    r = requests.post("https://oauth2.googleapis.com/token", data={
+        "client_id": env("YT_CLIENT_ID"), "client_secret": env("YT_CLIENT_SECRET"),
+        "refresh_token": env("YT_REFRESH_TOKEN"), "grant_type": "refresh_token"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube key refresh failed: {r.status_code} {r.text[:300]}")
+    return r.json()["access_token"]
+
+
+def yt_channel(tok):
+    r = requests.get(f"{YT}/channels", params={"part": "snippet", "mine": "true"},
+                     headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"Cannot read the YouTube channel: {r.status_code} {r.text[:300]}")
+    items = r.json().get("items", [])
+    if len(items) != 1:
+        raise RuntimeError(f"Key belongs to {len(items)} channels; expected exactly one")
+    return items[0]["id"], items[0]["snippet"].get("title"), (items[0]["snippet"].get("customUrl") or "")
+
+
+def guard_channel(tok):
+    cid, title, handle = yt_channel(tok)
+    want = CFG.get("youtube_channel_title", "").lower()
+    if want and want not in title.lower():
+        raise RuntimeError(f"WRONG CHANNEL: key uploads to '{title}', expected '{CFG['youtube_channel_title']}'. Nothing uploaded.")
+    return cid, title
+
+
+def post_youtube(item, video):
+    tok = yt_token(); guard_channel(tok)
+    yt = item["youtube"]
+    desc = CFG["play_store_line"].replace("{play}", CFG["play_store_url"]) + "\n\n" + yt["description"]
+    meta = {"snippet": {"title": yt["title"][:100], "description": desc, "tags": yt.get("tags", []),
+                        "categoryId": yt.get("categoryId", "20")},
+            "status": {"privacyStatus": yt.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
+    size = video.stat().st_size
+    r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
+                      headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
+                               "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)},
+                      data=json.dumps(meta), timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"YouTube upload start failed: {r.status_code} {r.text[:300]}")
+    with open(video, "rb") as f:
+        r2 = requests.put(r.headers["Location"], data=f, headers={"Authorization": f"Bearer {tok}",
+                          "Content-Type": "video/mp4", "Content-Length": str(size)}, timeout=600)
+    if r2.status_code not in (200, 201):
+        raise RuntimeError(f"YouTube upload failed: {r2.status_code} {r2.text[:300]}")
+    b = r2.json()
+    return {"id": b["id"], "url": f"https://youtube.com/shorts/{b['id']}", "privacy": b.get("status", {}).get("privacyStatus")}
+
+
+def comment_youtube(res):
+    tok = yt_token()
+    r = requests.post(f"{YT}/commentThreads?part=snippet", headers={"Authorization": f"Bearer {tok}"},
+                      json={"snippet": {"videoId": res["id"], "topLevelComment": {"snippet": {"textOriginal": link_comment()}}}},
+                      timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+    return r.json()["id"]
+
+
+# ---------------- Meta: find the Page and Instagram account from the Page key ----------------
+_META = {}
+def meta_ids():
+    if not _META:
+        tok = env("META_PAGE_TOKEN")
+        r = requests.get(f"{GRAPH}/me", params={"fields": "id,name,instagram_business_account{id,username}",
+                                                "access_token": tok}, timeout=30)
+        if r.status_code != 200:
+            raise RuntimeError(f"Meta key not working: {r.status_code} {r.text[:300]}")
+        j = r.json()
+        _META.update(tok=tok, page=os.environ.get("FB_PAGE_ID") or j["id"], page_name=j.get("name"),
+                     ig=os.environ.get("IG_USER_ID") or (j.get("instagram_business_account") or {}).get("id"),
+                     ig_name=(j.get("instagram_business_account") or {}).get("username"))
+    return _META
+
+
+def post_facebook(item, video):
+    m = meta_ids(); tok, page = m["tok"], m["page"]
+    r = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "start", "access_token": tok}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Facebook start failed: {r.status_code} {r.text[:300]}")
+    vid = r.json()["video_id"]; size = video.stat().st_size
+    with open(video, "rb") as f:
+        r2 = requests.post(f"{RUPLOAD}/video-upload/{VER}/{vid}", data=f,
+                           headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)}, timeout=600)
+    if r2.status_code != 200:
+        raise RuntimeError(f"Facebook upload failed: {r2.status_code} {r2.text[:300]}")
+    cap = item["caption"].replace("{play}", CFG["play_store_url"])
+    r3 = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "finish", "video_id": vid,
+                       "video_state": "PUBLISHED", "description": cap, "access_token": tok}, timeout=60)
+    if r3.status_code != 200 or not r3.json().get("success", True):
+        raise RuntimeError(f"Facebook publish failed: {r3.status_code} {r3.text[:300]}")
+    return {"id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
+
+
+def comment_meta(obj_id):
+    m = meta_ids()
+    r = requests.post(f"{GRAPH}/{obj_id}/comments", data={"message": link_comment(), "access_token": m["tok"]}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+    return r.json().get("id")
+
+
+def post_instagram(item, video):
+    m = meta_ids(); tok, ig = m["tok"], m["ig"]
+    if not ig:
+        raise RuntimeError("No Instagram account is linked to this Facebook Page (needs a Professional account linked to the Page).")
+    cap = item.get("ig_caption", item["caption"]).replace("{play}", CFG["play_store_url"])
+    r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": cap,
+                      "share_to_feed": "true", "access_token": tok}, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram container failed: {r.status_code} {r.text[:300]}")
+    cid = r.json()["id"]; size = video.stat().st_size
+    with open(video, "rb") as f:
+        r2 = requests.post(f"{RUPLOAD}/ig-api-upload/{VER}/{cid}", data=f,
+                           headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)}, timeout=600)
+    if r2.status_code != 200:
+        raise RuntimeError(f"Instagram upload failed: {r2.status_code} {r2.text[:300]}")
+    for _ in range(60):
+        s = requests.get(f"{GRAPH}/{cid}", params={"fields": "status_code,status", "access_token": tok}, timeout=30).json()
+        if s.get("status_code") == "FINISHED": break
+        if s.get("status_code") == "ERROR": raise RuntimeError(f"Instagram processing error: {s}")
+        time.sleep(10)
+    else:
+        raise RuntimeError("Instagram processing timed out")
+    r3 = requests.post(f"{GRAPH}/{ig}/media_publish", data={"creation_id": cid, "access_token": tok}, timeout=60)
+    if r3.status_code != 200:
+        raise RuntimeError(f"Instagram publish failed: {r3.status_code} {r3.text[:300]}")
+    mid = r3.json()["id"]
+    link = requests.get(f"{GRAPH}/{mid}", params={"fields": "permalink", "access_token": tok}, timeout=30).json().get("permalink")
+    return {"id": mid, "url": link}
+
+
+PLATFORMS = {"youtube": post_youtube, "facebook": post_facebook, "instagram": post_instagram}
+COMMENTERS = {"youtube": comment_youtube, "facebook": lambda res: comment_meta(res["id"]),
+              "instagram": lambda res: comment_meta(res["id"])}
+
+
+def check():
+    ok = True
+    def t(name, fn):
+        nonlocal ok
+        try: log(f"OK    {name}: {fn()}")
+        except Exception as e: ok = False; log(f"FAIL  {name}: {str(e)[:300]}")
+    tok = None
+    def yt_basic():
+        nonlocal tok; tok = yt_token(); cid, title = guard_channel(tok); return f"uploads to '{title}' ({cid})"
+    t("YouTube key + channel", yt_basic)
+    def yt_analytics():
+        end = dt.date.today(); start = end - dt.timedelta(days=7)
+        r = requests.get("https://youtubeanalytics.googleapis.com/v2/reports", headers={"Authorization": f"Bearer {tok}"},
+                         params={"ids": "channel==MINE", "startDate": str(start), "endDate": str(end), "metrics": "views"}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        return "analytics readable"
+    t("YouTube analytics permission", yt_analytics)
+    def yt_comments():
+        r = requests.get(f"{YT}/commentThreads", headers={"Authorization": f"Bearer {tok}"},
+                         params={"part": "id", "allThreadsRelatedToChannelId": yt_channel(tok)[0], "maxResults": 1}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        return "comments permission present"
+    t("YouTube comments permission", yt_comments)
+    t("Facebook Page", lambda: f"{meta_ids()['page_name']} ({meta_ids()['page']})")
+    t("Instagram account", lambda: f"@{meta_ids()['ig_name']} ({meta_ids()['ig']})" if meta_ids()["ig"] else (_ for _ in ()).throw(RuntimeError("no Instagram linked to the Page")))
+    def fb_insights():
+        m = meta_ids()
+        r = requests.get(f"{GRAPH}/{m['page']}/insights", params={"metric": "page_impressions_unique", "period": "day", "access_token": m["tok"]}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        return "page insights readable"
+    t("Facebook insights permission", fb_insights)
+    def ig_insights():
+        m = meta_ids()
+        r = requests.get(f"{GRAPH}/{m['ig']}/insights", params={"metric": "reach", "period": "day", "access_token": m["tok"]}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        return "instagram insights readable"
+    t("Instagram insights permission", ig_insights)
+    def ig_publish_limit():
+        m = meta_ids()
+        r = requests.get(f"{GRAPH}/{m['ig']}/content_publishing_limit", params={"fields": "quota_usage,config", "access_token": m["tok"]}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        return f"publishing allowed ({r.json().get('data', [{}])[0].get('quota_usage', 0)} used in last 24h)"
+    t("Instagram publishing permission", ig_publish_limit)
+    return ok
+
+
+def main():
+    if "--check" in sys.argv:
+        sys.exit(0 if check() else 1)
+    dry = "--dry-run" in sys.argv
+    now = dt.datetime.now(IST)
+    failures = 0
+    for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()) if QUEUE.exists() else []:
+        pj = d / "post.json"
+        if not pj.exists(): continue
+        item = json.loads(pj.read_text())
+        due = dt.datetime.fromisoformat(item["publish_at"])
+        if due - GRACE > now or item.get("hold"): continue
+        results = item.setdefault("results", {})
+        plats = item.get("platforms", list(PLATFORMS))
+        todo = [p for p in plats if not results.get(p, {}).get("id")]
+        need_comment = [p for p in plats if results.get(p, {}).get("id") and not results[p].get("link_comment_id")]
+        if not todo and not need_comment: continue
+        log(f"== {d.name}: due {due.isoformat()} | post: {todo or '-'} | link comment: {need_comment or '-'}")
+        if dry: continue
+        for p in todo:
+            try:
+                results[p] = {**PLATFORMS[p](item, d / "video.mp4"), "posted_at": dt.datetime.now(IST).isoformat()}
+                log(f"   {p}: posted {results[p].get('url')}")
+                need_comment.append(p)
+            except Exception as e:
+                failures += 1; results[p] = {"error": str(e)[:500], "failed_at": dt.datetime.now(IST).isoformat()}
+                log(f"   {p}: FAILED {e}")
+            pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+        for p in need_comment:
+            try:
+                results[p]["link_comment_id"] = COMMENTERS[p](results[p]); results[p].pop("link_comment_error", None)
+                log(f"   {p}: Play Store link comment added")
+            except Exception as e:
+                results[p]["link_comment_error"] = str(e)[:300]
+                log(f"   {p}: link comment failed (will retry next run): {e}")
+            pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+    sys.exit(1 if failures else 0)
+
+
+if __name__ == "__main__":
+    main()
