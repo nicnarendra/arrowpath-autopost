@@ -1,13 +1,46 @@
 {
   "publish_at": "2026-11-25T19:00:00+05:30",
-  "platforms": ["youtube", "facebook", "instagram"],
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
   "youtube": {
     "title": "Only ONE arrow can escape. A, B or C? 🧠 #shorts",
     "description": "Most people tap the wrong arrow first. Which one would you pick? Comment A, B or C before the reveal 👇\n\nArrow Path is a relaxing arrow puzzle: tap an arrow only when its path is clear and watch the board open up.\n\n#arrowpath #puzzlegame #brainteaser #mobilegame #logicpuzzle #shorts",
-    "tags": ["arrow path", "puzzle game", "brain teaser", "logic puzzle", "mobile game", "arrow puzzle", "android game"],
+    "tags": [
+      "arrow path",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "mobile game",
+      "arrow puzzle",
+      "android game"
+    ],
     "categoryId": "20",
     "privacy": "public"
   },
   "caption": "Only ONE arrow can escape 🧠 A, B or C? Comment your pick before the reveal 👇\n\nPlay Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #mobilegame #logicpuzzle",
-  "ig_caption": "Only ONE arrow can escape 🧠 A, B or C? Comment your pick before the reveal 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #mobilegame #logicpuzzle #puzzle #reels"
+  "ig_caption": "Only ONE arrow can escape 🧠 A, B or C? Comment your pick before the reveal 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #mobilegame #logicpuzzle #puzzle #reels",
+  "results": {
+    "youtube": {
+      "id": "tF1GgFAgNtY",
+      "url": "https://youtube.com/shorts/tF1GgFAgNtY",
+      "privacy": "public",
+      "posted_at": "2026-11-25T19:11:32.500162+05:30",
+      "link_comment_id": "Ugw9xIuU_2XP0K4kzeR4AaABAg"
+    },
+    "facebook": {
+      "id": "1850339729640555",
+      "url": "https://www.facebook.com/reel/1850339729640555",
+      "posted_at": "2026-11-25T19:11:41.073901+05:30",
+      "link_comment_id": "1850339729640555_1154843404138766"
+    },
+    "instagram": {
+      "id": "18188383696423949",
+      "url": "https://www.instagram.com/reel/DgKqWDAMOUV/",
+      "posted_at": "2026-11-25T19:12:12.823690+05:30",
+      "link_comment_id": "18116430824593864"
+    }
+  }
 }
