@@ -206,9 +206,13 @@ def check():
     t("Instagram account", lambda: f"@{meta_ids()['ig_name']} ({meta_ids()['ig']})" if meta_ids()["ig"] else (_ for _ in ()).throw(RuntimeError("no Instagram linked to the Page")))
     def fb_insights():
         m = meta_ids()
-        r = requests.get(f"{GRAPH}/{m['page']}/insights", params={"metric": "page_impressions_unique", "period": "day", "access_token": m["tok"]}, timeout=30)
-        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
-        return "page insights readable"
+        last = ""
+        for metric in ("page_post_engagements", "page_views_total", "page_follows", "page_impressions_unique"):
+            r = requests.get(f"{GRAPH}/{m['page']}/insights", params={"metric": metric, "period": "day", "access_token": m["tok"]}, timeout=30)
+            if r.status_code == 200: return f"page insights readable ({metric})"
+            last = f"{r.status_code} {r.text[:200]}"
+            if "valid insights metric" not in r.text: break
+        raise RuntimeError(last)
     t("Facebook insights permission", fb_insights)
     def ig_insights():
         m = meta_ids()
