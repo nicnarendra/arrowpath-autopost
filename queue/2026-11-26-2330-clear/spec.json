@@ -1,9 +1,0 @@
-{
-  "format": "clear",
-  "seed": 1568225368,
-  "grid": [
-    8,
-    10
-  ],
-  "hook": "Only *one* arrow can move first. Find it."
-}
