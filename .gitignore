@@ -2,3 +2,4 @@ studio/node_modules
 __pycache__/
 queue/*/sfx.f32
 queue/*/picture.mp4
+queue/*/clip-*/

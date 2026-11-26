@@ -1,93 +1,203 @@
 #!/usr/bin/env python3
-"""Make one day of Arrow Path Shorts: two videos, queued for 05:30 and 23:30 IST.
+"""Make one day of Arrow Path Shorts in the real game style: two videos, for 05:30 and 23:30 IST.
 
-usage: python3 studio/make_day.py 2026-11-27 [--hold] [--force]
+usage: python3 studio/make_day.py 2026-11-27 [--hold] [--force] [--only FORMAT]
 
-Formats, hooks, board sizes and seeds rotate by date, so no two days look the same.
-Each queue item gets video.mp4 + post.json (titles, descriptions, captions). {play} in a
-caption becomes a tracked Play Store link when it posts.
+10 formats x several hooks each. Formats rotate so the same format never repeats within 5 days,
+and hooks rotate inside each format, so the feed never looks templated.
 """
 import datetime as dt, hashlib, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue"
 SLOTS = ["05:30", "23:30"]  # 7 PM New York, 7 PM Central Europe
-
-HOOKS = {
-    "quiz": [
-        "Only *ONE* arrow can escape. A, B or C?",
-        "*Most people* pick the wrong arrow. A, B or C?",
-        "Which arrow is *free*? A, B or C?",
-        "Only one of these can move. *Which one?*",
-        "Spot the *only* arrow that can escape",
-        "*3 seconds.* Which arrow escapes first?",
-    ],
-    "clear": [
-        "Can you find the *first move*?",
-        "This puzzle is *weirdly* satisfying",
-        "Find the first move in *3 seconds*",
-        "Watch every arrow *escape*",
-        "The calmest *2 minutes* of your day",
-        "Only *one* arrow can move first. Find it.",
-    ],
-    "levels": [
-        "Level 1 vs Level *100*",
-        "Easy mode vs *hard mode*",
-        "Level 1 vs Level *100*. Could you finish it?",
-        "How it starts vs *how it's going*",
-    ],
-}
-TITLES = {
-    "quiz": ["Only ONE arrow can escape. A, B or C? 🧠", "Most people pick the wrong arrow 🤯 A, B or C?",
-             "Which arrow is free? Comment A, B or C 👇", "Can you spot the only arrow that escapes? 🎯"],
-    "clear": ["Find the first move 🧩 then watch it all clear", "Weirdly satisfying arrow puzzle 😌",
-              "Can you find the first move in 3 seconds? ⏱️", "Every arrow escapes... in the right order 🎯"],
-    "levels": ["Level 1 vs Level 100 🧠 arrow puzzle", "Easy mode vs hard mode 😅 could you clear it?",
-               "Level 1 vs Level 100... would you finish? 🎯"],
-}
-ASK = {
-    "quiz": "Comment A, B or C before the reveal 👇",
-    "clear": "Did you find the first move before it started? 👇",
-    "levels": "Which level would you get stuck on? 👇",
-}
-GRIDS = {"quiz": [[6, 8], [6, 7], [7, 8], [5, 7]], "clear": [[7, 9], [6, 8], [7, 10], [8, 10]], "levels": [[9, 12], [8, 11], [10, 13]]}
-ROTATION = ["quiz", "clear", "quiz", "levels", "quiz", "clear", "levels"]  # quiz drives comments, so it runs most
-TAGS = ["arrow path", "arrow puzzle", "puzzle game", "brain teaser", "logic puzzle", "tap away", "arrow escape", "mobile game", "android game"]
-HASH = "#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle"
+CLEAR = {"clear": True, "from": 0.5, "to": 0.2}
+END = {"end": True, "hold": 1.3}
+BRAND = {"kind": "brand", "dur": 2.2}
 
 
 def pick(lst, n):
     return lst[n % len(lst)]
 
 
-def make(date: dt.date, slot_i: int, hold: bool, force: bool):
-    day_n = (date - dt.date(2026, 1, 1)).days
-    k = day_n * 2 + slot_i
-    fmt = pick(ROTATION, k)
-    seed = int(hashlib.sha1(f"{date}-{slot_i}".encode()).hexdigest()[:8], 16)
-    hook = pick(HOOKS[fmt], k // len(ROTATION) + slot_i)
-    title = pick(TITLES[fmt], k // 3 + slot_i)
-    grid = pick(GRIDS[fmt], k)
+def f_scan(v):
+    hook, title, ask = v
+    return [{"kind": "clip", "file": "girl.mp4", "dur": 1.8, "caption": hook, "pos": "top"},
+            {"kind": "game", "title": title, "sub": "Tap an arrow only when its path is clear.", "eyebrow": "ARROW PATH · SCAN CHALLENGE",
+             "label": "SCAN CHALLENGE", "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 1},
+             "script": [{"wait": 3.0}, {"hint": True, "hold": 1.0}, {"tap": "hinted", "after": 0.7}, CLEAR, END],
+             "overlays": [{"kind": "count", "from": 0.6, "to": 3.6, "label": "Find it…"}]},
+            BRAND]
+
+
+def f_wrong(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "Start with 3 hearts. A blocked tap costs 1.", "eyebrow": "ARROW PATH · THREE HEARTS",
+             "label": "THREE HEARTS", "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 2},
+             "script": [{"wait": 1.2}, {"wrong": True, "after": 1.0}, {"wrong": True, "after": 1.3}, {"hint": True, "hold": 0.9}, {"tap": "hinted"}, CLEAR, END],
+             "overlays": [{"from": 0.0, "to": 1.2, "text": hook, "pos": "mid"}, {"from": 3.2, "to": 4.5, "text": "*1 heart* left…", "pos": "mid"}]},
+            {"kind": "clip", "file": "boy.mp4", "dur": 1.6, "from": 1.5, "caption": "Phew.", "pos": "bottom"},
+            BRAND]
+
+
+def f_gold(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "Follow the highlighted target when it is free.", "eyebrow": "ARROW PATH · ORDER CHALLENGE",
+             "label": "FREE THE GOLD ARROW", "family": "order", "gen": {"cols": 8, "rows": 11, "minFree": 1, "maxFree": 3},
+             "script": [{"wait": 1.6}, {"clear": True, "from": 0.6, "to": 0.26}, END],
+             "overlays": [{"from": 0.0, "to": 1.6, "text": hook, "pos": "mid"}]},
+            BRAND]
+
+
+def f_speed(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "Real Arrow Path puzzle. No timer in the game.", "eyebrow": "ARROW PATH · SPEEDRUN",
+             "label": "SPEEDRUN", "level": "LEVEL 87", "gen": {"cols": 10, "rows": 14, "minLen": 3, "maxLen": 7, "minFree": 1, "maxFree": 4},
+             "script": [{"wait": 1.0}, {"clear": True, "from": 0.3, "to": 0.11, "accel": 0.88}, END],
+             "overlays": [{"from": 0.0, "to": 1.0, "text": hook, "pos": "mid"}, {"kind": "timer", "from": 1.0, "to": 99, "label": ""}]},
+            BRAND]
+
+
+def f_comment(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "Only one of the numbered arrows has a clear path.", "eyebrow": "ARROW PATH · COMMENT CHALLENGE",
+             "label": "PICK ONE", "badgesAuto": True, "badgesUntil": 99, "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 1},
+             "script": [{"wait": 4.2}, {"hint": True, "hold": 1.0}, {"tap": "hinted", "after": 0.8}, CLEAR, END],
+             "overlays": [{"kind": "count", "from": 0.6, "to": 4.6, "label": hook}, {"from": 4.8, "to": 6.4, "text": "It was *{answer}*!", "pos": "mid"}]},
+            BRAND]
+
+
+def f_levels(v):
+    hook, title, ask = v
+    eyebrow = "ARROW PATH · " + hook.upper().replace("*", "")
+    return [{"kind": "game", "title": "Level *3*", "sub": "Warm-up board.", "eyebrow": eyebrow, "label": "LEVEL 3",
+             "gen": {"cols": 5, "rows": 6, "minLen": 3, "maxLen": 6, "minFree": 1, "maxFree": 2, "fill": 0.8},
+             "script": [{"wait": 0.9}, {"clear": True, "from": 0.38, "to": 0.3}, {"wait": 0.4}]},
+            {"kind": "game", "title": title, "sub": "Same rules. Way more arrows.", "eyebrow": eyebrow, "label": "LEVEL 250",
+             "gen": {"cols": 11, "rows": 15, "minLen": 3, "maxLen": 8, "minFree": 1, "maxFree": 4},
+             "script": [{"wait": 1.4}, {"clear": True, "from": 0.24, "to": 0.09, "accel": 0.9}, END],
+             "overlays": [{"from": 0.0, "to": 1.4, "text": "Now *Level 250*…", "pos": "mid"}]},
+            BRAND]
+
+
+def f_calm(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "No rush. Just arrows and a clear path.", "eyebrow": "ARROW PATH · CALM MODE",
+             "label": "DAILY PUZZLE", "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 3},
+             "script": [{"wait": 1.5}, {"clear": True, "from": 0.75, "to": 0.5, "accel": 0.96}, END],
+             "overlays": [{"from": 0.0, "to": 1.5, "text": hook, "pos": "mid", "style": "light"}]},
+            BRAND]
+
+
+def f_pov(v):
+    hook, title, ask = v
+    return [{"kind": "clip", "file": "girl.mp4", "dur": 2.0, "caption": hook, "pos": "top"},
+            {"kind": "game", "title": title, "sub": "Tap an arrow only when its path is clear.", "eyebrow": "ARROW PATH · ONE MORE LEVEL",
+             "label": "LEVEL 112", "level": "LEVEL 112", "gen": {"cols": 9, "rows": 11, "minFree": 1, "maxFree": 2},
+             "script": [{"wait": 0.8}, {"clear": True, "from": 0.42, "to": 0.2}, END]},
+            {"kind": "clip", "file": "boy.mp4", "dur": 1.8, "from": 1.2, "caption": "…okay, *one more*.", "pos": "bottom"},
+            BRAND]
+
+
+def f_daily(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "A new board every day in Arrow Path.", "eyebrow": "ARROW PATH · DAILY PUZZLE",
+             "label": "DAILY PUZZLE", "gen": {"cols": 9, "rows": 12, "minFree": 1, "maxFree": 2},
+             "script": [{"wait": 2.2}, {"clear": True, "from": 0.45, "to": 0.2}, END],
+             "overlays": [{"from": 0.0, "to": 2.2, "text": hook, "pos": "mid"}]},
+            BRAND]
+
+
+def f_iq(v):
+    hook, title, ask = v
+    return [{"kind": "game", "title": title, "sub": "Find the first move before the timer ends.", "eyebrow": "ARROW PATH · 5 SECOND TEST",
+             "label": "5 SECOND TEST", "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 1},
+             "script": [{"wait": 5.4}, {"hint": True, "hold": 1.0}, {"tap": "hinted", "after": 0.7}, CLEAR, END],
+             "overlays": [{"kind": "count", "from": 0.4, "to": 5.4, "label": hook}]},
+            {"kind": "clip", "file": "boy.mp4", "dur": 1.8, "from": 1.0, "caption": "Did you get it?", "pos": "bottom"},
+            BRAND]
+
+
+FORMATS = {
+    "scan": (f_scan, [
+        ("Can you spot the *ONE* arrow that moves?", "Only *one* arrow can move. Find it.", "Did you find it before the hint? 👇"),
+        ("90% tap the wrong arrow first.", "Which arrow has a *clear path*?", "Be honest: did you get it? 👇"),
+        ("Find the *only* free arrow.", "One arrow is free. The rest are *stuck*.", "How fast did you spot it? 👇")]),
+    "wrong": (f_wrong, [
+        ("Wrong tap = lose a *heart*.", "Three hearts. Think it *through*.", "Would you have lost a heart? 👇"),
+        ("Don't tap the *long* one first…", "Make every tap *count*.", "Which arrow would you tap? 👇"),
+        ("I lost 2 hearts on this level.", "Keep your hearts *in play*.", "Could you do it with 3 hearts? 👇")]),
+    "gold": (f_gold, [
+        ("Free the *gold* arrow.", "Gold is your next *clue*.", "Satisfying or stressful? 👇"),
+        ("Follow the gold. *Trust me*.", "Free the *gold* arrow first.", "Would you follow the gold? 👇")]),
+    "speed": (f_speed, [
+        ("Clearing the *whole board* in seconds.", "Unravel the *whole* board.", "What's your best time? 👇"),
+        ("Speedrun: Level *87*.", "So many turns. One *next* move.", "Could you go faster? 👇")]),
+    "comment": (f_comment, [
+        ("Comment 1, 2 or 3", "Which arrow goes *first*?", "Comment 1, 2 or 3 before the reveal 👇"),
+        ("Pick one: 1, 2 or 3", "Only one of these can *escape*.", "Your pick: 1, 2 or 3? 👇")]),
+    "levels": (f_levels, [
+        ("Level 3 vs Level 250", "Level *250*", "Where would you get stuck? 👇"),
+        ("How it starts vs how it's going", "How it's *going*", "Which level are you on? 👇")]),
+    "calm": (f_calm, [
+        ("Your *30-second* reset.", "A little logic in *your* day.", "Calming or stressful? 👇"),
+        ("Watch the tangle *loosen*.", "One move opens *space*.", "Weirdly satisfying, right? 👇")]),
+    "pov": (f_pov, [
+        ("POV: it's 2 AM and you said *'one more level'*", "Just *one* more level.", "Who else does this? 👇"),
+        ("POV: you opened it for *5 minutes*", "Okay, *one* more board.", "How many levels did you play today? 👇")]),
+    "daily": (f_daily, [
+        ("Today's *daily puzzle*.", "Your daily puzzle is *waiting*.", "Did you solve today's puzzle? 👇"),
+        ("New day, *new board*.", "A fresh moment to *focus*.", "How many moves did you need? 👇")]),
+    "iq": (f_iq, [
+        ("5 seconds. Find it.", "Your first move is *hiding*.", "Did you get it in 5 seconds? 👇"),
+        ("Sharp eyes only", "Find your *opening*.", "Be honest: 5 seconds? 👇")]),
+}
+ORDER = ["scan", "speed", "wrong", "calm", "comment", "levels", "gold", "pov", "iq", "daily"]  # 10 slots = 5 days
+TITLES = {
+    "scan": ["Can you spot the ONE arrow that moves? 🧠", "90% tap the wrong arrow first 🤯", "Find the only free arrow 🎯"],
+    "wrong": ["Wrong tap = lose a heart 💔", "Don't tap the long one first…", "I lost 2 hearts on this level 😅"],
+    "gold": ["Free the gold arrow 🟨", "Follow the gold. Trust me."],
+    "speed": ["Clearing a whole board in seconds ⚡", "Arrow puzzle speedrun: Level 87 ⚡"],
+    "comment": ["Which arrow goes first? Comment 1, 2 or 3 👇", "Only one can escape: 1, 2 or 3? 👇"],
+    "levels": ["Level 3 vs Level 250 😳", "How it starts vs how it's going 😅"],
+    "calm": ["Your 30-second reset 😌", "Weirdly satisfying arrow puzzle 😌"],
+    "pov": ["POV: it's 2 AM and you said 'one more level' 😅", "POV: you opened it for 5 minutes ⏰"],
+    "daily": ["Today's daily arrow puzzle 🧩", "New day, new board 🧩"],
+    "iq": ["5 seconds: find the first move ⏱️", "Only sharp eyes get this in 5s 👀"],
+}
+TAGS = ["arrow path", "arrow puzzle", "puzzle game", "brain teaser", "logic puzzle", "tap away", "arrow escape", "mobile game", "android game"]
+HASH = "#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle"
+
+
+def make(date: dt.date, slot_i: int, hold=False, force=False, only=None):
+    k = (date - dt.date(2026, 1, 1)).days * 2 + slot_i
+    fmt = only or ORDER[k % len(ORDER)]
+    builder, variants = FORMATS[fmt]
+    cycle = k // len(ORDER)
+    v = pick(variants, cycle)
+    seed = int(hashlib.sha1(f"{date}-{slot_i}-{fmt}".encode()).hexdigest()[:8], 16)
     name = f"{date}-{SLOTS[slot_i].replace(':', '')}-{fmt}"
     d = QUEUE / name
     if d.exists() and not force:
         print("exists, skipped:", name); return
     d.mkdir(parents=True, exist_ok=True)
-    spec = {"format": fmt, "seed": seed, "grid": grid, "hook": hook}
-    (d / "spec.json").write_text(json.dumps(spec, indent=2) + "\n")
-    subprocess.run(["node", str(ROOT / "studio" / "render.mjs"), str(d / "spec.json"), str(d)], check=True)
+    spec = {"seed": seed, "segments": builder(v)}
+    if fmt == "calm":
+        spec["musicVol"] = 0.22
+    (d / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    subprocess.run(["node", str(ROOT / "studio" / "game.mjs"), str(d / "spec.json"), str(d)], check=True)
     info = json.loads((d / "render.json").read_text())
-    plain = hook.replace("*", "")
-    desc = (f"{plain} {ASK[fmt]}\n\n"
-            "Arrow Path is a relaxing arrow puzzle: tap an arrow only when its path is clear, and clear the board. "
-            "100 starting puzzles plus endless new levels, a daily puzzle and offline play.\n\n" + HASH + " #shorts")
+    hook = v[0].replace("*", ""); ask = v[2]
+    title = pick(TITLES[fmt], cycle)
+    desc = (f"{hook} {ask}\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, "
+            "free every arrow and clear the board. Daily puzzle, hints when you're stuck, plays offline.\n\n" + HASH + " #shorts")
     item = {
         "publish_at": f"{date}T{SLOTS[slot_i]}:00+05:30",
         "platforms": ["youtube", "facebook", "instagram"],
-        "format": fmt, "render": info,
+        "format": fmt, "hook": hook, "render": info,
         "youtube": {"title": f"{title} #shorts"[:100], "description": desc, "tags": TAGS, "categoryId": "20", "privacy": "public"},
-        "caption": f"{plain} {ASK[fmt]}\n\n▶ Play Arrow Path free on Google Play: {{play}}\n\n{HASH}",
-        "ig_caption": f"{plain} {ASK[fmt]}\n\n📲 Play Arrow Path free: link in bio\n\n{HASH} #puzzle #reels",
+        "caption": f"{hook} {ask}\n\n▶ Play Arrow Path free on Google Play: {{play}}\n\n{HASH}",
+        "ig_caption": f"{hook} {ask}\n\n📲 Play Arrow Path free: link in bio\n\n{HASH} #puzzle #reels",
     }
     if hold or json.loads((ROOT / "config" / "channel.json").read_text()).get("require_approval"):
         item["hold"] = True  # waits for the owner's approval; remove "hold" to release
@@ -97,5 +207,6 @@ def make(date: dt.date, slot_i: int, hold: bool, force: bool):
 
 if __name__ == "__main__":
     date = dt.date.fromisoformat(sys.argv[1])
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
     for i in range(len(SLOTS)):
-        make(date, i, "--hold" in sys.argv, "--force" in sys.argv)
+        make(date, i, "--hold" in sys.argv, "--force" in sys.argv, only)

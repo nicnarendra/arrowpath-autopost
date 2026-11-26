@@ -1,0 +1,44 @@
+{
+  "seed": 2045751469,
+  "segments": [
+    {
+      "kind": "game",
+      "title": "A fresh moment to *focus*.",
+      "sub": "A new board every day in Arrow Path.",
+      "eyebrow": "ARROW PATH · DAILY PUZZLE",
+      "label": "DAILY PUZZLE",
+      "gen": {
+        "cols": 9,
+        "rows": 12,
+        "minFree": 1,
+        "maxFree": 2
+      },
+      "script": [
+        {
+          "wait": 2.2
+        },
+        {
+          "clear": true,
+          "from": 0.45,
+          "to": 0.2
+        },
+        {
+          "end": true,
+          "hold": 1.3
+        }
+      ],
+      "overlays": [
+        {
+          "from": 0.0,
+          "to": 2.2,
+          "text": "New day, *new board*.",
+          "pos": "mid"
+        }
+      ]
+    },
+    {
+      "kind": "brand",
+      "dur": 2.2
+    }
+  ]
+}

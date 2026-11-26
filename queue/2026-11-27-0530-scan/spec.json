@@ -1,0 +1,59 @@
+{
+  "seed": 447287489,
+  "segments": [
+    {
+      "kind": "clip",
+      "file": "girl.mp4",
+      "dur": 1.8,
+      "caption": "Can you spot the *ONE* arrow that moves?",
+      "pos": "top"
+    },
+    {
+      "kind": "game",
+      "title": "Only *one* arrow can move. Find it.",
+      "sub": "Tap an arrow only when its path is clear.",
+      "eyebrow": "ARROW PATH · SCAN CHALLENGE",
+      "label": "SCAN CHALLENGE",
+      "gen": {
+        "cols": 8,
+        "rows": 10,
+        "minFree": 1,
+        "maxFree": 1
+      },
+      "script": [
+        {
+          "wait": 3.0
+        },
+        {
+          "hint": true,
+          "hold": 1.0
+        },
+        {
+          "tap": "hinted",
+          "after": 0.7
+        },
+        {
+          "clear": true,
+          "from": 0.5,
+          "to": 0.2
+        },
+        {
+          "end": true,
+          "hold": 1.3
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "count",
+          "from": 0.6,
+          "to": 3.6,
+          "label": "Find it…"
+        }
+      ]
+    },
+    {
+      "kind": "brand",
+      "dur": 2.2
+    }
+  ]
+}

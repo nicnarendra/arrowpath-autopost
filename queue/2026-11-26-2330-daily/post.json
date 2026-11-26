@@ -1,0 +1,41 @@
+{
+  "publish_at": "2026-11-26T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "daily",
+  "hook": "New day, new board.",
+  "render": {
+    "duration": 10.41,
+    "segments": [
+      {
+        "kind": "game",
+        "arrows": 14,
+        "dur": 8.21,
+        "answer": null
+      }
+    ]
+  },
+  "youtube": {
+    "title": "New day, new board 🧩 #shorts",
+    "description": "New day, new board. How many moves did you need? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Daily puzzle, hints when you're stuck, plays offline.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "New day, new board. How many moves did you need? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "New day, new board. How many moves did you need? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

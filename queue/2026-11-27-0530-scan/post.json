@@ -1,0 +1,45 @@
+{
+  "publish_at": "2026-11-27T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "scan",
+  "hook": "Can you spot the ONE arrow that moves?",
+  "render": {
+    "duration": 14.21,
+    "segments": [
+      {
+        "kind": "clip",
+        "file": "girl.mp4"
+      },
+      {
+        "kind": "game",
+        "arrows": 11,
+        "dur": 10.21,
+        "answer": null
+      }
+    ]
+  },
+  "youtube": {
+    "title": "Can you spot the ONE arrow that moves? 🧠 #shorts",
+    "description": "Can you spot the ONE arrow that moves? Did you find it before the hint? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Daily puzzle, hints when you're stuck, plays offline.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Can you spot the ONE arrow that moves? Did you find it before the hint? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Can you spot the ONE arrow that moves? Did you find it before the hint? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

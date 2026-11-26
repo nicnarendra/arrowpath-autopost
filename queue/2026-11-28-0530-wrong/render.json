@@ -1,0 +1,15 @@
+{
+  "duration": 14.26,
+  "segments": [
+    {
+      "kind": "game",
+      "arrows": 11,
+      "dur": 10.46,
+      "answer": null
+    },
+    {
+      "kind": "clip",
+      "file": "boy.mp4"
+    }
+  ]
+}
