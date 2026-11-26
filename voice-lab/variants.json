@@ -1,0 +1,7 @@
+{
+ "v1": {"ref": "ref_A.wav", "lines": "lines_mixed.json", "exaggeration": 0.5, "cfg_weight": 0.5, "note": "Ref A, English words in English, balanced"},
+ "v2": {"ref": "ref_A.wav", "lines": "lines_deva.json",  "exaggeration": 0.5, "cfg_weight": 0.5, "note": "Ref A, all Devanagari (like the current Kokoro script)"},
+ "v3": {"ref": "ref_B.wav", "lines": "lines_mixed.json", "exaggeration": 0.6, "cfg_weight": 0.4, "note": "Ref B, a bit more expressive"},
+ "v4": {"ref": "ref_C.wav", "lines": "lines_mixed.json", "exaggeration": 0.5, "cfg_weight": 0.5, "note": "Ref C, balanced"},
+ "v5": {"ref": "ref_A.wav", "lines": "lines_mixed.json", "exaggeration": 0.75, "cfg_weight": 0.3, "note": "Ref A, most energetic"}
+}
