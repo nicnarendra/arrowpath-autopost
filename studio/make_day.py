@@ -89,8 +89,8 @@ def make(date: dt.date, slot_i: int, hold: bool, force: bool):
         "caption": f"{plain} {ASK[fmt]}\n\n▶ Play Arrow Path free on Google Play: {{play}}\n\n{HASH}",
         "ig_caption": f"{plain} {ASK[fmt]}\n\n📲 Play Arrow Path free: link in bio\n\n{HASH} #puzzle #reels",
     }
-    if hold:
-        item["hold"] = True
+    if hold or json.loads((ROOT / "config" / "channel.json").read_text()).get("require_approval"):
+        item["hold"] = True  # waits for the owner's approval; remove "hold" to release
     (d / "post.json").write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
     print("queued", name, info)
 

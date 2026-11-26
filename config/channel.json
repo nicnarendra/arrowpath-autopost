@@ -8,5 +8,6 @@
   "slots_ist": [
     "05:30",
     "23:30"
-  ]
+  ],
+  "require_approval": true
 }
