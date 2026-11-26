@@ -1,5 +1,7 @@
 // Arrow Path stickman Short #2: "traffic jam" (cars from above are arrows; same rule as the game)
 import { kit } from '../../lib/kit.mjs';
+import { P01, boardCard, order as solveOrder } from '../../lib/apboard.mjs';
+const ORD = solveOrder(P01);
 const K = await kit(import.meta.url, { lead: 0.3, tail: 2.2 });
 const { S, E, at, R } = K;
 const { fig, text, writeText, strokePath, circlePts, box, card, fillPoly, pop, ramp, ss, lerp, clamp, marks, sweat, line, bubble, crossMark } = R;
@@ -62,18 +64,21 @@ function above(ctx, t) { // 2-3
   const ring = t > tSpot && t < tGo + 0.3 ? JAM.order[0] : (t > tNext - 0.2 && t < tNext + 0.6 ? JAM.order[1] : null);
   jam(ctx, t, { gone, ringId: ring });
 }
-function morph(ctx, t) { // 4-5
+function morph(ctx, t) { // 4-5: the jam becomes a real Arrow Path board
   writeText(ctx, t > S(5) ? 'TAP ONLY IF THE PATH IS CLEAR' : "THAT'S ARROW PATH", 540, 200, t > S(5) ? S(5) : S(4), t, { size: t > S(5) ? 64 : 100, c: NAVY, dur: 0.5 });
-  const m = ss(clamp((t - at(4, 'exactly')) / 1.0));
-  const gone = { [JAM.order[0]]: -1, [JAM.order[1]]: -1 }; const t0 = at(5, 'watch');
-  JAM.order.slice(2).forEach((id, i) => { gone[id] = t0 + i * 0.28; });
-  const next = JAM.order.slice(2).find(id => gone[id] > t); jam(ctx, t, { gone, morph: m, ringId: t > S(5) && t < t0 ? JAM.order[2] : null });
-  if (t > t0 + (JAM.order.length - 2) * 0.28 + 0.3) { text(ctx, 'JAM CLEARED!', 540, 920, { size: 110, c: GREEN, scale: lerp(0.6, 1, pop(t, t0 + (JAM.order.length - 2) * 0.28 + 0.3, 0.4)) }); marks(ctx, 540, 800, 1.4, 41); }
+  const m = ss(clamp((t - at(4, 'exactly')) / 0.8));
+  if (m < 1) { ctx.save(); ctx.globalAlpha = 1 - m; jam(ctx, t, { gone: { [JAM.order[0]]: -1, [JAM.order[1]]: -1 } }); ctx.restore(); }
+  const t0 = at(5, 'tap') + 0.4, gone = {}, col = {}; let tt = t0;
+  ORD.forEach((id, i) => { gone[id] = tt; tt += i < 1 ? 0.8 : 0.42; });
+  ORD.forEach(id => { if (t > gone[id] - 0.45) col[id] = MINT; });
+  if (m > 0) { const scale = lerp(0.92, 1, m); ctx.save(); ctx.translate(540, 900); ctx.scale(scale, scale); ctx.translate(-540, -900);
+    boardCard(ctx, P01, 540, 900, 108, t, { gone, col, hearts: 3, alpha: m }); ctx.restore(); }
+  const done = tt + 0.4; if (t > done) { text(ctx, 'BOARD CLEARED!', 540, 920, { size: 100, c: GREEN, scale: lerp(0.6, 1, pop(t, done, 0.4)) }); marks(ctx, 540, 800, 1.4, 41); }
 }
 function outro(ctx, t) { // 6
   writeText(ctx, 'ARROW PATH', 540, 260, S(6), t, { size: 120, c: NAVY, dur: 0.5 });
   const k = pop(t, at(6, 'free'), 0.4); if (k > 0) { ctx.save(); ctx.translate(540, 420); ctx.scale(k, k); box(ctx, -330, -60, 660, 120, { fill: GREEN, lw: 5, seed: 51 }); text(ctx, 'FREE on Google Play', 0, 22, { size: 64, c: '#fff' }); ctx.restore(); }
-  jam(ctx, 0, { morph: 1, cy: 860, c: 92 });
+  boardCard(ctx, P01, 640, 900, 74, 0, { hearts: 3 });
   fig(ctx, { x: 200, y: 1250, s: 0.95, seed: 52, t, mood: 'grin', arms: [[-150, -175], [80, 60]], legs: [[-14, -10], [14, 10]] });
 }
 

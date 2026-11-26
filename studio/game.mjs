@@ -88,6 +88,19 @@ function rich(ctx, line, x, y, accent) { // *word* in accent colour
 }
 function logo(ctx, x, y, size, color = '#000') { ctx.save(); ctx.translate(x, y); ctx.scale(size / 1000, size / 1000); ctx.translate(500, 500); ctx.scale(1.2, 1.2); ctx.translate(-627.5, -510); ctx.fillStyle = color; ctx.fill(LOGO); ctx.restore(); }
 
+
+// snake motion: the arrow slides along its own path, head first, then out through its exit lane
+function polyAlong(P, a, b) { const out = []; let s = 0;
+  for (let i = 1; i < P.length; i++) { const [x0, y0] = P[i - 1], [x1, y1] = P[i], L = Math.hypot(x1 - x0, y1 - y0); if (!L) continue; const s0 = s, s1 = s + L; s = s1;
+    if (s1 <= a || s0 >= b) continue; const t0 = Math.max(0, (a - s0) / L), t1 = Math.min(1, (b - s0) / L);
+    const p0 = [x0 + (x1 - x0) * t0, y0 + (y1 - y0) * t0], p1 = [x0 + (x1 - x0) * t1, y0 + (y1 - y0) * t1]; if (!out.length) out.push(p0); out.push(p1); }
+  return out; }
+function snakePts(a, travel, extra = 40) { // cell coords: shifted window `travel` cells along the path
+  const p = a.points, [dx, dy] = dir(a), h = p.at(-1); const path = [...p, [h[0] + dx * extra, h[1] + dy * extra]];
+  return polyAlong(path, travel, travel + (p.length - 1)); }
+const SNAKE_SPEED = 16; // cells per second once moving
+const snakeTravel = (dt) => dt <= 0 ? 0 : dt < 0.12 ? SNAKE_SPEED * dt * dt / 0.24 : SNAKE_SPEED * (dt - 0.06); // quick ease-in, then constant speed
+
 // crisp arrow: shaft stops at the arrowhead's base, so no rounded blob pokes past the tip
 function drawArrow(ctx, pts, cell, color, alpha = 1) {
   const n = pts.length, [hx, hy] = pts[n - 1], [px, py] = pts[n - 2];
@@ -183,13 +196,13 @@ function buildGame(seg, R) {
     const featuredId = seg.family === 'order' && aliveNow.length ? Math.min(...aliveNow.map(a => a.id)) : null;
     for (const a of arrows) {
       let dx = 0, dy = 0, alpha = 1;
-      if (a.flyAt != null && t >= a.flyAt) { const k = (t - a.flyAt) / 0.28; if (k >= 1) continue; const [ddx, ddy] = dir(a); dx = ddx * easeIn(k) * 60 * s; dy = ddy * easeIn(k) * 60 * s; alpha = 1 - k; }
+      let pts = a.points; if (a.flyAt != null && t >= a.flyAt) { const tr = snakeTravel(t - a.flyAt); if (tr > a.points.length + Math.max(board.cols, board.rows) + 2) continue; pts = snakePts(a, tr); if (pts.length < 2) continue; }
       let col = C.ink;
       if (a.id === featuredId) col = C.gold;
       if (hintFrom != null && a.id === hintId && t >= hintFrom && (a.flyAt == null || t < a.flyAt + 0.3)) { col = C.mint; alpha *= 0.725 + 0.275 * Math.cos((t - hintFrom) * Math.PI * 2); }
       if (seg.mark && seg.mark[a.id] && t >= (seg.markFrom ?? 0)) col = seg.mark[a.id];
       const bl = a.blocked.find(b => t >= b && t < b + 0.24); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) / 0.2 * Math.PI * 4) * 0.15 * s; }
-      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, a.points.map(P), s, col, alpha);
+      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, pts.map(P), s, col, alpha);
       ctx.restore();
     }
     // numbered badges (comment format)
@@ -276,12 +289,13 @@ function buildPlay(seg, R) {
     ctx.fillStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(16,19,44,0.05)'; for (let y = 0; y < board.rows; y++) for (let x = 0; x < board.cols; x++) { ctx.beginPath(); ctx.arc(bx + x * fit, by + y * fit, fit * 0.05, 0, Math.PI * 2); ctx.fill(); }
     for (const a of arrows) {
       let dx = 0, dy = 0, alpha = 1;
-      if (a.flyAt != null && t >= a.flyAt) { const k = (t - a.flyAt) / 0.4; if (k >= 1) continue; const [ex, ey] = dir(a); dx = ex * easeIn(k) * fit * 9; dy = ey * easeIn(k) * fit * 9; alpha = 1 - easeIn(k); }
+      let pts = a.points;
+      if (a.flyAt != null && t >= a.flyAt) { const tr = snakeTravel(t - a.flyAt); if (tr > a.points.length + Math.max(board.cols, board.rows) + 2) continue; pts = snakePts(a, tr); if (pts.length < 2) continue; }
       let col = INKC;
       if (hintFrom != null && a.id === hintId && t >= hintFrom && (a.flyAt == null || t < a.flyAt + 0.4)) col = C.mint;
-      if (seg.preview && a.flyAt != null && t >= a.flyAt - seg.preview && t < a.flyAt + 0.4) col = C.mint;
+      if (seg.preview && a.flyAt != null && t >= a.flyAt - seg.preview) col = C.mint;
       const bl = a.blocked.find(b => t >= b && t < b + 0.45); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) * 55) * fit * 0.06 * (1 - (t - bl) / 0.45); }
-      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, a.points.map(P), fit, col, alpha); ctx.restore();
+      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, pts.map(P), fit, col, alpha); ctx.restore();
     }
     for (const tp of taps) { const k = (t - tp.t + 0.1) / 0.5; if (k < 0 || k > 1) continue; const [x, y] = P(tp.a.points.at(-1)); ctx.save(); ctx.globalAlpha = 0.5 * (1 - k); ctx.beginPath(); ctx.arc(x, y, fit * (0.3 + 0.55 * k), 0, Math.PI * 2); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = tp.a.blocked.includes(tp.t) ? C.pink : C.mint; ctx.stroke(); ctx.restore(); }
     ctx.restore();

@@ -1,5 +1,6 @@
 // Arrow Path stickman Short: "just one level" (board = the real P01 level from the Arrow Path playable)
 import { kit } from '../../lib/kit.mjs';
+import { boardCard } from '../../lib/apboard.mjs';
 const K = await kit(import.meta.url, { lead: 0.3, tail: 2.2 });
 const { S, E, at, R } = K;
 const { fig, text, writeText, strokePath, circlePts, box, card, fillPoly, phone, pop, ramp, ss, lerp, clamp, marks, sweat, line, bubble } = R;
@@ -16,26 +17,8 @@ const LONG = BOARD.arrows.filter(a => !isFree(a, BOARD.arrows)).sort((a, b) => b
 function heart(ctx, x, y, s, fill) { const p = []; for (let i = 0; i <= 40; i++) { const u = i / 40 * Math.PI * 2; p.push([x + s * 16 * Math.sin(u) ** 3 / 16, y - s * (13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u)) / 16]); } fillPoly(ctx, p, fill, 9, 0.2); strokePath(ctx, p, { w: 4, seed: 9, close: true, amp: 0.4 }); }
 function hearts(ctx, x, y, n) { for (let i = 0; i < 3; i++) heart(ctx, x + (i - 1) * 100, y, 34, i < n ? RED : '#e9e9ef'); }
 
-// board: gone = {id: time it left}, col = {id: colour}, shake = {id: time}
-function board(ctx, cx, cy, c, t, { gone = {}, col = {}, shake = {} } = {}) {
-  const w = (BOARD.cols + 1) * c, h = (BOARD.rows + 1) * c, x0 = cx - w / 2 + c, y0 = cy - h / 2 + c;
-  card(ctx, cx - w / 2 - 20, cy - h / 2 - 20, w + 40, h + 40, '#ffffff', 77);
-  ctx.save(); ctx.beginPath(); ctx.rect(cx - w / 2 - 18, cy - h / 2 - 18, w + 36, h + 36); ctx.clip();
-  for (const a of BOARD.arrows) {
-    let k = 0; if (gone[a.id] != null && t >= gone[a.id]) { k = clamp((t - gone[a.id]) / 0.35); if (k >= 1) continue; }
-    const [dx, dy] = dir(a); let ox = dx * k * k * 9 * c, oy = dy * k * k * 9 * c;
-    if (shake[a.id] != null && t >= shake[a.id] && t < shake[a.id] + 0.35) ox += Math.sin((t - shake[a.id]) * 60) * 7;
-    const cc = col[a.id] || INK;
-    const P = ([x, y]) => [x0 + x * c + ox, y0 + y * c + oy];
-    ctx.save(); ctx.globalAlpha = 1 - k;
-    strokePath(ctx, a.points.map(P), { w: c * 0.17, c: cc, seed: 100 + a.id, amp: 0.8 });
-    const hd = a.points.at(-1), b = [hd[0] - dx * 0.4, hd[1] - dy * 0.4];
-    fillPoly(ctx, [P([hd[0] + dx * 0.15, hd[1] + dy * 0.15]), P([b[0] - dy * 0.27, b[1] + dx * 0.27]), P([b[0] + dy * 0.27, b[1] - dx * 0.27])], cc, 120 + a.id, 0.4);
-    ctx.restore();
-  }
-  ctx.restore();
-  return (id) => { const a = BOARD.arrows.find(q => q.id === id), hd = a.points.at(-1); return [x0 + hd[0] * c, y0 + hd[1] * c]; };
-}
+// board: the real level in game style; arrows leave snake-style along their own path
+function board(ctx, cx, cy, c, t, o = {}) { return boardCard(ctx, BOARD, cx, cy, c, t, o); }
 function tap(ctx, x, y, t, t0) { const k = clamp((t - t0) / 0.4); if (t < t0 || k >= 1) return; ctx.save(); ctx.globalAlpha = 1 - k; strokePath(ctx, circlePts(x, y, 30 + k * 50, 30 + k * 50, 30), { w: 6, c: NAVY, seed: 5, close: true }); ctx.restore(); }
 function clock(ctx, x, y, label, seed) { strokePath(ctx, circlePts(x, y, 95, 95, 36), { w: 6, seed, close: true }); text(ctx, label, x, y + 22, { size: 58, c: NAVY }); }
 
