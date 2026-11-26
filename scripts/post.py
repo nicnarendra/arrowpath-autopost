@@ -20,7 +20,13 @@ GRAPH = "https://graph.facebook.com/" + os.environ.get("META_API_VERSION", "v22.
 VER = GRAPH.rsplit("/", 1)[1]
 RUPLOAD = "https://rupload.facebook.com"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
-GRACE = dt.timedelta(minutes=20)  # GitHub's scheduler can start a little early or late
+GRACE = dt.timedelta(minutes=1)  # never post more than a minute early
+# Retry policy for a late post (owner's rule): every 10 min for the first 2 hours,
+# then 2 more tries 30 min apart (around +2:30 and +3:00), then give up and leave it
+# for the owner (the delay alert keeps flagging it until he confirms).
+def retry_allowed(late_min):
+    return late_min <= 125 or 145 <= late_min <= 158 or 175 <= late_min <= 188
+GIVE_UP_AFTER = 190  # minutes
 YT = "https://www.googleapis.com/youtube/v3"
 
 
@@ -265,6 +271,14 @@ def main():
         todo = [p for p in plats if not results.get(p, {}).get("id")]
         need_comment = [p for p in plats if results.get(p, {}).get("id") and not results[p].get("link_comment_id")]
         if not todo and not need_comment: continue
+        late = (now - due).total_seconds() / 60
+        if todo and late > GIVE_UP_AFTER:
+            if not item.get("gave_up_at"):
+                item["gave_up_at"] = now.isoformat(); pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+            log(f"== {d.name}: still not posted to {todo} after {late:.0f} min; stopped retrying, waiting for owner"); continue
+        if todo and not retry_allowed(late):
+            todo = []
+            if not need_comment: continue
         log(f"== {d.name}: due {due.isoformat()} | post: {todo or '-'} | link comment: {need_comment or '-'}")
         if dry: continue
         for p in todo:
