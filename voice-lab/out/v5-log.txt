@@ -1,0 +1,29 @@
+v5: Ref A, most energetic | model ready 72s
+line 1: 11.13s in 170s
+line 2: 7.24s in 89s
+line 3: 8.74s in 105s
+line 4: 5.91s in 88s
+line 5: 9.53s in 116s
+line 6: 8.71s in 108s
+line 7: 7.02s in 103s
+line 8: 7.56s in 103s
+line 9: 6.37s in 87s
+line 10: 5.24s in 74s
+line 11: 7.91s in 102s
+line 12: 2.62s in 55s
+FAILED
+Traceback (most recent call last):
+  File "/home/runner/work/arrowpath-autopost/arrowpath-autopost/voice-lab/run.py", line 38, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/runner/work/arrowpath-autopost/arrowpath-autopost/voice-lab/run.py", line 33, in main
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k",
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+

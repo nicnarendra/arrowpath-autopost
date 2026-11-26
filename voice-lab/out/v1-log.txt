@@ -1,0 +1,29 @@
+v1: Ref A, English words in English, balanced | model ready 52s
+line 1: 9.69s in 194s
+line 2: 0.69s in 44s
+line 3: 8.31s in 132s
+line 4: 5.60s in 102s
+line 5: 6.61s in 132s
+line 6: 8.73s in 143s
+line 7: 6.03s in 106s
+line 8: 5.75s in 103s
+line 9: 6.06s in 105s
+line 10: 4.87s in 93s
+line 11: 8.79s in 141s
+line 12: 3.07s in 73s
+FAILED
+Traceback (most recent call last):
+  File "/home/runner/work/arrowpath-autopost/arrowpath-autopost/voice-lab/run.py", line 38, in <module>
+    try: main()
+         ^^^^^^
+  File "/home/runner/work/arrowpath-autopost/arrowpath-autopost/voice-lab/run.py", line 33, in main
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k",
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+
