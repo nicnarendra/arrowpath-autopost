@@ -233,7 +233,7 @@ def make(date: dt.date, slot_i: int, hold=False, force=False, only=None):
 
 if __name__ == "__main__":
     approved = json.loads((ROOT / "config" / "channel.json").read_text()).get("approved_formats")
-    if approved is not None and not approved and "--only" not in sys.argv:
+    if approved is not None and not [f for f in approved if f in FORMATS] and "--only" not in sys.argv:
         print("No approved video formats yet (config/channel.json approved_formats is empty). Nothing made."); sys.exit(0)
     date = dt.date.fromisoformat(sys.argv[1])
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
