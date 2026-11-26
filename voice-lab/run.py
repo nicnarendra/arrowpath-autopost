@@ -30,9 +30,12 @@ def main():
         log(f"line {i+1}: {len(a)/sr:.2f}s in {time.time()-t1:.0f}s")
     audio = np.concatenate(parts); audio = audio / max(1e-6, np.abs(audio).max()) * 0.9
     wav = os.path.join(OUT, f"{V}.wav"); sf.write(wav, audio, sr)
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k",
-                    os.path.join(OUT, f"{V}.mp3")], check=True)
-    os.remove(wav); json.dump(timing, open(os.path.join(OUT, f"{V}-timing.json"), "w"), indent=1)
+    json.dump(timing, open(os.path.join(OUT, f"{V}-timing.json"), "w"), indent=1)
+    import shutil
+    if shutil.which("ffmpeg"):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", wav, "-af", "loudnorm=I=-14:TP=-1.5", "-b:a", "160k",
+                        os.path.join(OUT, f"{V}.mp3")], check=True)
+        os.remove(wav)
     log(f"done: {t:.1f}s audio, total {time.time()-t0:.0f}s")
 if __name__ == "__main__":
     try: main()
