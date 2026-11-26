@@ -58,6 +58,15 @@ def main():
         y, i, f = r.get("youtube", {}), r.get("instagram", {}), r.get("facebook", {})
         lines.append(f"| {r['video']} | {y.get('views', '-')} | {y.get('likes', '-')} | {i.get('reach', '-')} | {i.get('views', '-')} | "
                      f"{i.get('likes', '-')} | {f.get('blue_reels_play_count', f.get('fb_reels_total_plays', '-'))} |")
+    pj = out / "play.json"
+    if pj.exists():
+        p = json.loads(pj.read_text())
+        days = p.get("installs_daily") or []
+        lines += ["", "## Google Play", f"Installs, last 7 days: {sum(int(float(d.get('new_users') or 0)) for d in days[-7:])}",
+                  f"Installs, last 30 days: {sum(int(float(d.get('new_users') or 0)) for d in days)}",
+                  "Top countries (2 months): " + ", ".join(f"{k} {v}" for k, v in list((p.get('installs_by_country_2m') or {}).items())[:8])]
+        for rv in (p.get("reviews") or [])[:5]:
+            lines.append(f"- {rv['stars']}★ {rv['text'][:150]}")
     (out / "report.md").write_text("\n".join(lines) + "\n")
     log("\n".join(lines))
 

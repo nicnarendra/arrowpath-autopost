@@ -2,11 +2,14 @@ name: Arrow Path autopost
 
 on:
   schedule:
-    # 7:00 PM IST daily = 13:30 UTC. GitHub can start a few minutes late; posts within 20 min of their time go out.
-    - cron: "30 13 * * *"
+    # Two posting slots: 5:30 AM IST (= 7 PM New York) and 11:30 PM IST (= 7 PM Central Europe, 6 PM UK).
+    - cron: "0 0 * * *"
+    - cron: "0 18 * * *"
     # Backup runs in case GitHub starts the main run late or skips it (nothing posts twice)
-    - cron: "42 13 * * *"
-    - cron: "57 13 * * *"
+    - cron: "12 0 * * *"
+    - cron: "27 0 * * *"
+    - cron: "12 18 * * *"
+    - cron: "27 18 * * *"
     # Daily 9:00 AM IST: performance report
     - cron: "30 3 * * *"
   workflow_dispatch:
@@ -14,7 +17,7 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [check, dry-run, post, report]
+        options: [check, dry-run, post, report, play-check, play-listing, play-listing-apply]
         default: check
 
 permissions:
@@ -33,12 +36,14 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+      PLAY_REPORTS_BUCKET: ${{ secrets.PLAY_REPORTS_BUCKET }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q requests
+      - run: pip install -q requests google-auth
       - name: Run
         run: |
           MODE="${{ github.event.inputs.mode }}"
@@ -50,7 +55,10 @@ jobs:
             check)   python scripts/post.py --check ;;
             dry-run) python scripts/post.py --dry-run ;;
             post)    python scripts/post.py ;;
-            report)  python scripts/report.py ;;
+            report)  if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then python scripts/play.py stats || true; fi; python scripts/report.py ;;
+            play-check) python scripts/play.py check ;;
+            play-listing) python scripts/play.py listing ;;
+            play-listing-apply) python scripts/play.py listing --apply ;;
           esac
       - name: Save results
         if: always()

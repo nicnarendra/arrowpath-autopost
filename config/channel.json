@@ -3,5 +3,10 @@
   "youtube_channel_title": "Arrow Path",
   "play_store_url": "https://play.google.com/store/apps/details?id=com.nickgames.arrowpath",
   "play_store_line": "▶ Download Arrow Path free on Google Play: {play}",
-  "link_comment": "🎯 Play Arrow Path free on Google Play 👉 {play}"
+  "link_comment": "🎯 Play Arrow Path free on Google Play 👉 {play}",
+  "credits": "\n\nMusic: \"Decisions\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/",
+  "slots_ist": [
+    "05:30",
+    "23:30"
+  ]
 }

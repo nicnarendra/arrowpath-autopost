@@ -35,8 +35,18 @@ def log(*a):
     print(*a, flush=True)
 
 
-def link_comment():
-    return CFG["link_comment"].replace("{play}", CFG["play_store_url"])
+SOURCES = {"youtube": "youtube", "facebook": "facebook", "instagram": "instagram"}
+
+
+def play(platform, medium="shorts"):
+    """Play Store link tagged with where the install came from (shows in Play Console > Acquisition reports)."""
+    src = SOURCES.get(platform, platform)
+    ref = f"utm_source%3D{src}%26utm_medium%3D{medium}%26utm_campaign%3Dorganic_video"
+    return f"{CFG['play_store_url']}&referrer={ref}"
+
+
+def link_comment(platform="youtube"):
+    return CFG["link_comment"].replace("{play}", play(platform, "comment"))
 
 
 # ---------------- YouTube ----------------
@@ -71,7 +81,7 @@ def guard_channel(tok):
 def post_youtube(item, video):
     tok = yt_token(); guard_channel(tok)
     yt = item["youtube"]
-    desc = CFG["play_store_line"].replace("{play}", CFG["play_store_url"]) + "\n\n" + yt["description"]
+    desc = CFG["play_store_line"].replace("{play}", play("youtube", "description")) + "\n\n" + yt["description"] + CFG.get("credits", "")
     meta = {"snippet": {"title": yt["title"][:100], "description": desc, "tags": yt.get("tags", []),
                         "categoryId": yt.get("categoryId", "20")},
             "status": {"privacyStatus": yt.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
@@ -94,7 +104,7 @@ def post_youtube(item, video):
 def comment_youtube(res):
     tok = yt_token()
     r = requests.post(f"{YT}/commentThreads?part=snippet", headers={"Authorization": f"Bearer {tok}"},
-                      json={"snippet": {"videoId": res["id"], "topLevelComment": {"snippet": {"textOriginal": link_comment()}}}},
+                      json={"snippet": {"videoId": res["id"], "topLevelComment": {"snippet": {"textOriginal": link_comment("youtube")}}}},
                       timeout=30)
     if r.status_code != 200:
         raise RuntimeError(f"{r.status_code} {r.text[:300]}")
@@ -128,7 +138,7 @@ def post_facebook(item, video):
                            headers={"Authorization": f"OAuth {tok}", "offset": "0", "file_size": str(size)}, timeout=600)
     if r2.status_code != 200:
         raise RuntimeError(f"Facebook upload failed: {r2.status_code} {r2.text[:300]}")
-    cap = item["caption"].replace("{play}", CFG["play_store_url"])
+    cap = item["caption"].replace("{play}", play("facebook", "caption"))
     r3 = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "finish", "video_id": vid,
                        "video_state": "PUBLISHED", "description": cap, "access_token": tok}, timeout=60)
     if r3.status_code != 200 or not r3.json().get("success", True):
@@ -136,19 +146,19 @@ def post_facebook(item, video):
     return {"id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
 
 
-def comment_meta(obj_id):
+def comment_meta(obj_id, platform="facebook"):
     m = meta_ids()
-    r = requests.post(f"{GRAPH}/{obj_id}/comments", data={"message": link_comment(), "access_token": m["tok"]}, timeout=30)
+    r = requests.post(f"{GRAPH}/{obj_id}/comments", data={"message": link_comment(platform), "access_token": m["tok"]}, timeout=30)
     if r.status_code != 200:
         raise RuntimeError(f"{r.status_code} {r.text[:300]}")
     return r.json().get("id")
 
 
-def post_instagram(item, video):
+def _post_instagram_once(item, video):
     m = meta_ids(); tok, ig = m["tok"], m["ig"]
     if not ig:
         raise RuntimeError("No Instagram account is linked to this Facebook Page (needs a Professional account linked to the Page).")
-    cap = item.get("ig_caption", item["caption"]).replace("{play}", CFG["play_store_url"])
+    cap = item.get("ig_caption", item["caption"]).replace("{play}", play("instagram", "caption"))
     r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": cap,
                       "share_to_feed": "true", "access_token": tok}, timeout=60)
     if r.status_code != 200:
@@ -174,9 +184,18 @@ def post_instagram(item, video):
     return {"id": mid, "url": link}
 
 
+def post_instagram(item, video):
+    try:
+        return _post_instagram_once(item, video)
+    except RuntimeError as e:
+        log(f"   instagram: first attempt failed ({str(e)[:160]}), retrying in 30s")
+        time.sleep(30)
+        return _post_instagram_once(item, video)
+
+
 PLATFORMS = {"youtube": post_youtube, "facebook": post_facebook, "instagram": post_instagram}
 COMMENTERS = {"youtube": comment_youtube, "facebook": lambda res: comment_meta(res["id"]),
-              "instagram": lambda res: comment_meta(res["id"])}
+              "instagram": lambda res: comment_meta(res["id"], "instagram")}
 
 
 def check():

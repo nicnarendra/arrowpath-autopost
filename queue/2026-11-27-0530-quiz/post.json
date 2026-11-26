@@ -1,0 +1,36 @@
+{
+  "publish_at": "2026-11-27T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "quiz",
+  "render": {
+    "format": "quiz",
+    "seed": 231406817,
+    "duration": 11,
+    "moves": 12,
+    "answer": "B"
+  },
+  "youtube": {
+    "title": "Only ONE arrow can escape. A, B or C? 🧠 #shorts",
+    "description": "Spot the only arrow that can escape Comment A, B or C before the reveal 👇\n\nArrow Path is a relaxing arrow puzzle: tap an arrow only when its path is clear, and clear the board. 100 starting puzzles plus endless new levels, a daily puzzle and offline play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Spot the only arrow that can escape Comment A, B or C before the reveal 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Spot the only arrow that can escape Comment A, B or C before the reveal 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

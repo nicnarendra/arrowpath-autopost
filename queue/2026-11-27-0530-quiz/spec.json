@@ -1,0 +1,9 @@
+{
+  "format": "quiz",
+  "seed": 231406817,
+  "grid": [
+    6,
+    8
+  ],
+  "hook": "Spot the *only* arrow that can escape"
+}
