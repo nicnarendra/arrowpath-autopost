@@ -165,6 +165,28 @@ TITLES = {
     "daily": ["Today's daily arrow puzzle 🧩", "New day, new board 🧩"],
     "iq": ["5 seconds: find the first move ⏱️", "Only sharp eyes get this in 5s 👀"],
 }
+
+# Voiceover per format: (segment index, seconds into that segment, line). Last segment = end screen CTA.
+CTAS = ["Download Arrow Path. It's free on Google Play!", "Get Arrow Path free on Google Play.",
+        "Think you can beat it? Download Arrow Path, free on Google Play.", "Arrow Path. Free on Google Play. Link below!"]
+VO = {
+    "scan": [(0, 0.1, "Only one arrow can move."), (1, 0.7, "Can you find it before the timer runs out?"),
+             (1, 3.7, "There. The mint one."), (1, 5.5, "Now watch the whole board clear.")],
+    "wrong": [(0, 0.1, "Careful. Every wrong tap costs a heart."), (0, 2.9, "Two hearts gone."),
+              (0, 4.3, "The mint arrow is safe."), (0, 5.7, "And the whole board opens up."), (1, 0.1, "Phew.")],
+    "gold": [(0, 0.1, "One rule. Free the gold arrow first."), (0, 2.5, "Then the next one turns gold."),
+             (0, 4.8, "Follow the gold, and the board clears itself.")],
+    "speed": [(0, 0.1, "Speedrun. Watch this."), (0, 2.0, "No hesitation. Only clear lanes."), (0, 4.6, "Every arrow, gone.")],
+    "comment": [(0, 0.3, "Only one of these three arrows can escape."), (0, 2.6, "Comment one, two, or three!"),
+                (0, 5.0, "It was number {answer}!"), (0, 6.6, "Now watch the rest fly out.")],
+    "levels": [(0, 0.1, "Level three. Easy."), (1, 0.1, "Level two fifty."), (1, 1.5, "Same rules. Way more arrows.")],
+    "calm": [(0, 0.2, "Take thirty seconds for yourself."), (0, 2.6, "Tap an arrow only when its path is clear."),
+             (0, 6.0, "One move opens space for the next.")],
+    "pov": [(0, 0.1, "It's two A.M. and you said, one more level."), (1, 2.6, "Yeah. One more."), (2, 0.1, "Okay. One more.")],
+    "iq": [(0, 0.1, "You have five seconds. Find the first move."), (0, 6.1, "Here it is. The mint arrow."), (1, 0.1, "Did you get it?")],
+    "daily": [(0, 0.1, "Today's daily puzzle."), (0, 2.4, "Find the clear lanes, one by one."), (0, 5.2, "A brand new board, every single day.")],
+}
+VOICE = {"calm": ("af_heart", 0.95), "pov": ("af_bella", 1.05)}
 TAGS = ["arrow path", "arrow puzzle", "puzzle game", "brain teaser", "logic puzzle", "tap away", "arrow escape", "mobile game", "android game"]
 HASH = "#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle"
 
@@ -181,7 +203,11 @@ def make(date: dt.date, slot_i: int, hold=False, force=False, only=None):
     if d.exists() and not force:
         print("exists, skipped:", name); return
     d.mkdir(parents=True, exist_ok=True)
-    spec = {"seed": seed, "segments": builder(v)}
+    segs = builder(v)
+    voice, speed = VOICE.get(fmt, ("af_heart", 1.05))
+    vo = [{"seg": s, "t": tt, "text": line} for s, tt, line in VO[fmt]]
+    vo.append({"seg": len(segs) - 1, "t": 0.25, "text": pick(CTAS, k)})
+    spec = {"seed": seed, "segments": segs, "vo": vo, "voice": voice, "voiceSpeed": speed}
     if fmt == "calm":
         spec["musicVol"] = 0.22
     (d / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")

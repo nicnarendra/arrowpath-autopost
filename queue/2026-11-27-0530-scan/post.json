@@ -8,7 +8,7 @@
   "format": "scan",
   "hook": "Can you spot the ONE arrow that moves?",
   "render": {
-    "duration": 14.21,
+    "duration": 15.63,
     "segments": [
       {
         "kind": "clip",

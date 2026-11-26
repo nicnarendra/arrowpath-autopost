@@ -8,7 +8,7 @@
   "format": "calm",
   "hook": "Your 30-second reset.",
   "render": {
-    "duration": 12.73,
+    "duration": 14.39,
     "segments": [
       {
         "kind": "game",

@@ -237,10 +237,23 @@ async function loadClip(seg) {
 }
 
 // ------------------------------------------------------------ assemble
+// ------------------------------------------------------------ voiceover (Kokoro, free)
+const VO = spec.vo || []; let voDur = {};
+if (VO.length) {
+  const lf = path.join(outDir, 'vo-lines.json'); const vd = path.join(outDir, 'vo');
+  const lines = []; VO.forEach((v, i) => { const base = { voice: v.voice || spec.voice || 'af_heart', speed: v.speed || spec.voiceSpeed || 1.05 };
+    if (v.text.includes('{answer}')) for (const n of [1, 2, 3]) lines.push({ id: `l${i}_${n}`, text: v.text.replace('{answer}', ['one', 'two', 'three'][n - 1]), ...base });
+    else lines.push({ id: 'l' + i, text: v.text, ...base }); });
+  fs.writeFileSync(lf, JSON.stringify(lines));
+  const r = spawnSync('python3', [path.join(HERE, 'vo.py'), lf, vd], { encoding: 'utf8', env: { ...process.env, KOKORO_DIR: process.env.KOKORO_DIR || '/home/claude/tts' } });
+  if (r.status !== 0) { console.error(r.stderr); process.exit(1); }
+  voDur = JSON.parse(r.stdout.trim().split('\n').at(-1));
+}
 const R = rng(spec.seed || 1); const parts = []; let T = 0; const allSfx = []; const meta = { segments: [] };
-for (const seg of spec.segments) {
+for (const [si, seg] of spec.segments.entries()) {
+  for (const [i, v] of VO.entries()) if (v.seg === si && seg.kind === 'brand') seg.dur = Math.max(seg.dur || 2.2, (v.t || 0) + voDur['l' + i] + 0.7);
   let p;
-  if (seg.kind === 'game') { const g = buildGame(seg, R); p = { dur: g.dur, draw: (ctx, t) => { g.draw(ctx, t); if (seg.caption && t < (seg.captionUntil ?? 1e9)) captionBox(ctx, seg.caption, seg.captionPos || 'mid', ease((t - (seg.captionFrom ?? 0)) / 0.15) * (t >= (seg.captionFrom ?? 0) ? 1 : 0), seg.captionStyle); for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label); else if (o.kind === 'timer') timerTag(ctx, t - o.from, o.label); else captionBox(ctx, (o.text || '').replace('{answer}', g.answer ?? ''), o.pos || 'mid', ease((t - o.from) / 0.15), o.style); } } }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'game', arrows: g.total, dur: +g.dur.toFixed(2), answer: g.answer ?? null }); }
+  if (seg.kind === 'game') { const g = buildGame(seg, R); p = { answer: g.answer, dur: g.dur, draw: (ctx, t) => { g.draw(ctx, t); if (seg.caption && t < (seg.captionUntil ?? 1e9)) captionBox(ctx, seg.caption, seg.captionPos || 'mid', ease((t - (seg.captionFrom ?? 0)) / 0.15) * (t >= (seg.captionFrom ?? 0) ? 1 : 0), seg.captionStyle); for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label); else if (o.kind === 'timer') timerTag(ctx, t - o.from, o.label); else captionBox(ctx, (o.text || '').replace('{answer}', g.answer ?? ''), o.pos || 'mid', ease((t - o.from) / 0.15), o.style); } } }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'game', arrows: g.total, dur: +g.dur.toFixed(2), answer: g.answer ?? null }); }
   else if (seg.kind === 'clip') { const c = await loadClip(seg); p = { dur: seg.dur, draw: (ctx, t) => { const im = c.imgs[Math.min(c.imgs.length - 1, Math.floor(t * FPS))]; if (im) ctx.drawImage(im, 0, 0, W, H); captionBox(ctx, seg.caption, seg.pos || 'top', 1, seg.style); }, cleanup: () => fs.rmSync(c.dir, { recursive: true }) }; meta.segments.push({ kind: 'clip', file: seg.file }); if (seg.sfx) allSfx.push({ t: T + 0.05, s: seg.sfx }); }
   else if (seg.kind === 'brand') { p = { dur: seg.dur || 2.2, draw: (ctx, t) => brandCard(ctx, t, seg) }; allSfx.push({ t: T + 0.05, s: 'whoosh' }); }
   p.start = T; T += p.dur; parts.push(p);
@@ -254,17 +267,24 @@ const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', '
 for (let n = 0; n < Math.round(DUR * FPS); n++) { drawAt(n / FPS); const buf = Buffer.from(ctx.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
 ff.stdin.end(); await new Promise(r => ff.on('close', r)); parts.forEach(p => p.cleanup?.());
 // audio: sfx + music
-const decode = (f) => { const r = spawnSync('ffmpeg', ['-v', 'error', '-i', A('audio/' + f), '-f', 'f32le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 28 }); return new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length / 4); };
+const decode = (f) => { const src = f.startsWith('__vo__/') ? path.join(outDir, 'vo', f.slice(7)) : A('audio/' + f); const r = spawnSync('ffmpeg', ['-v', 'error', '-i', src, '-f', 'f32le', '-ac', '1', '-ar', String(SR), '-'], { maxBuffer: 1 << 28 }); return new Float32Array(r.stdout.buffer, r.stdout.byteOffset, r.stdout.length / 4); };
 const SFX = { pop: ['bubble_01.ogg', 0.5], tick: ['click_002.ogg', 0.6], error: ['error_002.ogg', 0.5], win: ['impactBell_heavy_001.ogg', 0.4], whoosh: ['swish-1.wav', 0.45], drop: ['drop_002.ogg', 0.5] };
 const out = new Float32Array(Math.ceil((DUR + 0.5) * SR)); const cache = {}; let seed = 7;
 for (const e of allSfx) { const [f, vol] = SFX[e.s]; const s = cache[f] ||= decode(f); const o = Math.floor(e.t * SR); seed = (seed * 9301 + 49297) % 233280; const pitch = e.s === 'pop' ? 0.9 + (seed / 233280) * 0.25 : 1; for (let i = 0; i < s.length / pitch && o + i < out.length; i++) out[o + i] += s[Math.floor(i * pitch)] * vol; }
 const sfxFile = path.join(outDir, 'sfx.f32'); fs.writeFileSync(sfxFile, Buffer.from(out.buffer));
+const vo = new Float32Array(out.length);
+for (const [i, v] of VO.entries()) { const id = v.text.includes('{answer}') ? `l${i}_${parts[v.seg].answer || 1}` : 'l' + i; const a = decode('__vo__/' + id + '.wav'); const o = Math.floor((parts[v.seg].start + (v.t || 0)) * SR); for (let j = 0; j < a.length && o + j < vo.length; j++) vo[o + j] += a[j]; }
+const voFile = path.join(outDir, 'vo.f32'); fs.writeFileSync(voFile, Buffer.from(vo.buffer));
 const music = spec.music === false ? null : (spec.music || 'bgm-decisions.mp3');
-const args = ['-v', 'error', '-y', '-i', pic, '-f', 'f32le', '-ar', String(SR), '-ac', '1', '-i', sfxFile];
-let fc = '[1:a]anull[a]';
-if (music) { args.push('-stream_loop', '-1', '-i', A('audio/' + music)); fc = `[2:a]atrim=0:${DUR.toFixed(2)},volume=${spec.musicVol ?? 0.17},afade=t=in:d=0.3,afade=t=out:st=${(DUR - 0.7).toFixed(2)}:d=0.7[m];[1:a][m]amix=inputs=2:normalize=0,alimiter=limit=0.9[a]`; }
+const args = ['-v', 'error', '-y', '-i', pic, '-f', 'f32le', '-ar', String(SR), '-ac', '1', '-i', sfxFile, '-f', 'f32le', '-ar', String(SR), '-ac', '1', '-i', voFile];
+const hasVo = VO.length > 0, sfxVol = hasVo ? 0.7 : 1.0;
+let fc = `[1:a]volume=${sfxVol}[s];[2:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=0.08:ratio=3:attack=6:release=150:makeup=2,volume=1.15[v];[v][s]amix=inputs=2:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]`;
+if (music) { args.push('-stream_loop', '-1', '-i', A('audio/' + music)); const mv = (spec.musicVol ?? 0.17) * (hasVo ? 0.8 : 1);
+  fc = `[2:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=0.08:ratio=3:attack=6:release=150:makeup=2,volume=1.15,asplit=2[v][vk];` +
+       `[3:a]atrim=0:${DUR.toFixed(2)},volume=${mv.toFixed(3)},afade=t=in:d=0.3,afade=t=out:st=${(DUR - 0.7).toFixed(2)}:d=0.7[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=600[m];` +
+       `[1:a]volume=${sfxVol}[s];[v][m][s]amix=inputs=3:normalize=0,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]`; }
 const r = spawnSync('ffmpeg', [...args, '-filter_complex', fc, '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', '-t', DUR.toFixed(2), '-map_metadata', '-1', '-map_chapters', '-1', '-movflags', '+faststart', path.join(outDir, 'video.mp4')], { stdio: 'inherit' });
 if (r.status !== 0) process.exit(1);
-fs.rmSync(pic); fs.rmSync(sfxFile);
+fs.rmSync(pic); fs.rmSync(sfxFile); fs.rmSync(voFile); fs.rmSync(path.join(outDir, 'vo'), { recursive: true, force: true }); fs.rmSync(path.join(outDir, 'vo-lines.json'), { force: true });
 fs.writeFileSync(path.join(outDir, 'render.json'), JSON.stringify({ duration: +DUR.toFixed(2), ...meta }, null, 2));
 console.log(`rendered ${DUR.toFixed(1)}s`, JSON.stringify(meta.segments));

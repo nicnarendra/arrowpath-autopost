@@ -55,5 +55,34 @@
       "kind": "brand",
       "dur": 2.2
     }
-  ]
+  ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.1,
+      "text": "Only one arrow can move."
+    },
+    {
+      "seg": 1,
+      "t": 0.7,
+      "text": "Can you find it before the timer runs out?"
+    },
+    {
+      "seg": 1,
+      "t": 3.7,
+      "text": "There. The mint one."
+    },
+    {
+      "seg": 1,
+      "t": 5.5,
+      "text": "Now watch the whole board clear."
+    },
+    {
+      "seg": 2,
+      "t": 0.25,
+      "text": "Download Arrow Path. It's free on Google Play!"
+    }
+  ],
+  "voice": "af_heart",
+  "voiceSpeed": 1.05
 }

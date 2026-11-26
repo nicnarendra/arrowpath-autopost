@@ -50,5 +50,29 @@
       "kind": "brand",
       "dur": 2.2
     }
-  ]
+  ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.1,
+      "text": "Speedrun. Watch this."
+    },
+    {
+      "seg": 0,
+      "t": 2.0,
+      "text": "No hesitation. Only clear lanes."
+    },
+    {
+      "seg": 0,
+      "t": 4.6,
+      "text": "Every arrow, gone."
+    },
+    {
+      "seg": 1,
+      "t": 0.25,
+      "text": "Get Arrow Path free on Google Play."
+    }
+  ],
+  "voice": "af_heart",
+  "voiceSpeed": 1.05
 }

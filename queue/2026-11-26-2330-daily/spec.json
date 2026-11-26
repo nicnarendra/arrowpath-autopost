@@ -40,5 +40,29 @@
       "kind": "brand",
       "dur": 2.2
     }
-  ]
+  ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.1,
+      "text": "Today's daily puzzle."
+    },
+    {
+      "seg": 0,
+      "t": 2.4,
+      "text": "Find the clear lanes, one by one."
+    },
+    {
+      "seg": 0,
+      "t": 5.2,
+      "text": "A brand new board, every single day."
+    },
+    {
+      "seg": 1,
+      "t": 0.25,
+      "text": "Arrow Path. Free on Google Play. Link below!"
+    }
+  ],
+  "voice": "af_heart",
+  "voiceSpeed": 1.05
 }

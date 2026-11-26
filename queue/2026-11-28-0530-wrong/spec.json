@@ -69,5 +69,39 @@
       "kind": "brand",
       "dur": 2.2
     }
-  ]
+  ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.1,
+      "text": "Careful. Every wrong tap costs a heart."
+    },
+    {
+      "seg": 0,
+      "t": 2.9,
+      "text": "Two hearts gone."
+    },
+    {
+      "seg": 0,
+      "t": 4.3,
+      "text": "The mint arrow is safe."
+    },
+    {
+      "seg": 0,
+      "t": 5.7,
+      "text": "And the whole board opens up."
+    },
+    {
+      "seg": 1,
+      "t": 0.1,
+      "text": "Phew."
+    },
+    {
+      "seg": 2,
+      "t": 0.25,
+      "text": "Think you can beat it? Download Arrow Path, free on Google Play."
+    }
+  ],
+  "voice": "af_heart",
+  "voiceSpeed": 1.05
 }

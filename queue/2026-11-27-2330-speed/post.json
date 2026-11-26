@@ -8,7 +8,7 @@
   "format": "speed",
   "hook": "Clearing the whole board in seconds.",
   "render": {
-    "duration": 8.7,
+    "duration": 9.25,
     "segments": [
       {
         "kind": "game",

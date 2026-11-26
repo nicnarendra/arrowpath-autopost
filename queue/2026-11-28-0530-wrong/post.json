@@ -8,7 +8,7 @@
   "format": "wrong",
   "hook": "Wrong tap = lose a heart.",
   "render": {
-    "duration": 14.26,
+    "duration": 16.41,
     "segments": [
       {
         "kind": "game",

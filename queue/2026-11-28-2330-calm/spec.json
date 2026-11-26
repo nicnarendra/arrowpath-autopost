@@ -43,5 +43,29 @@
       "dur": 2.2
     }
   ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.2,
+      "text": "Take thirty seconds for yourself."
+    },
+    {
+      "seg": 0,
+      "t": 2.6,
+      "text": "Tap an arrow only when its path is clear."
+    },
+    {
+      "seg": 0,
+      "t": 6.0,
+      "text": "One move opens space for the next."
+    },
+    {
+      "seg": 1,
+      "t": 0.25,
+      "text": "Arrow Path. Free on Google Play. Link below!"
+    }
+  ],
+  "voice": "af_heart",
+  "voiceSpeed": 0.95,
   "musicVol": 0.22
 }

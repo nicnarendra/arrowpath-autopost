@@ -8,7 +8,7 @@
   "format": "daily",
   "hook": "New day, new board.",
   "render": {
-    "duration": 10.41,
+    "duration": 11.83,
     "segments": [
       {
         "kind": "game",
