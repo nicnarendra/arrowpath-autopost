@@ -10,6 +10,10 @@
     "23:30"
   ],
   "require_approval": true,
-  "approved_formats": [],
+  "approved_formats": [
+    "brain-break",
+    "watch-closely",
+    "stickman"
+  ],
   "approved_formats_note": "Only these formats are auto-made by studio/make_day.py. Empty until the owner approves styles; rejected so far: the 10 app-UI formats and level-vs-level."
 }
