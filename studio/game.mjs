@@ -88,6 +88,22 @@ function rich(ctx, line, x, y, accent) { // *word* in accent colour
 }
 function logo(ctx, x, y, size, color = '#000') { ctx.save(); ctx.translate(x, y); ctx.scale(size / 1000, size / 1000); ctx.translate(500, 500); ctx.scale(1.2, 1.2); ctx.translate(-627.5, -510); ctx.fillStyle = color; ctx.fill(LOGO); ctx.restore(); }
 
+// crisp arrow: shaft stops at the arrowhead's base, so no rounded blob pokes past the tip
+function drawArrow(ctx, pts, cell, color, alpha = 1) {
+  const n = pts.length, [hx, hy] = pts[n - 1], [px, py] = pts[n - 2];
+  const L = Math.hypot(hx - px, hy - py) || 1, ux = (hx - px) / L, uy = (hy - py) / L;
+  const tipX = hx + ux * cell * 0.16, tipY = hy + uy * cell * 0.16;     // tip just past the cell centre
+  const baseX = hx - ux * cell * 0.36, baseY = hy - uy * cell * 0.36;   // where the shaft ends
+  const half = cell * 0.25;
+  ctx.save(); ctx.globalAlpha *= alpha; ctx.strokeStyle = color; ctx.fillStyle = color;
+  ctx.lineWidth = cell * 0.16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < n - 1; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.lineTo(baseX + ux * cell * 0.04, baseY + uy * cell * 0.04); ctx.stroke();
+  ctx.lineCap = 'butt'; ctx.beginPath(); ctx.moveTo(baseX - ux * cell * 0.02, baseY - uy * cell * 0.02); ctx.lineTo(baseX + ux * cell * 0.06, baseY + uy * cell * 0.06); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(baseX - uy * half, baseY + ux * half); ctx.lineTo(baseX + uy * half, baseY - ux * half); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
 // ------------------------------------------------------------ game segment
 function buildGame(seg, R) {
   const board = seg.board || generate(R, seg.gen || {});
@@ -173,10 +189,7 @@ function buildGame(seg, R) {
       if (hintFrom != null && a.id === hintId && t >= hintFrom && (a.flyAt == null || t < a.flyAt + 0.3)) { col = C.mint; alpha *= 0.725 + 0.275 * Math.cos((t - hintFrom) * Math.PI * 2); }
       if (seg.mark && seg.mark[a.id] && t >= (seg.markFrom ?? 0)) col = seg.mark[a.id];
       const bl = a.blocked.find(b => t >= b && t < b + 0.24); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) / 0.2 * Math.PI * 4) * 0.15 * s; }
-      ctx.save(); ctx.globalAlpha = alpha; ctx.translate(dx, dy); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 0.16 * s; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      ctx.beginPath(); a.points.forEach((p, i) => { const [x, y] = P(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
-      const h = a.points.at(-1), [ex, ey] = dir(a), bxh = h[0] - ex * 0.4, byh = h[1] - ey * 0.4;
-      ctx.beginPath(); ctx.moveTo(...P([h[0] + ex * 0.13, h[1] + ey * 0.13])); ctx.lineTo(...P([bxh - ey * 0.235, byh + ex * 0.235])); ctx.lineTo(...P([bxh + ey * 0.235, byh - ex * 0.235])); ctx.closePath(); ctx.fill();
+      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, a.points.map(P), s, col, alpha);
       ctx.restore();
     }
     // numbered badges (comment format)
@@ -196,6 +209,88 @@ function buildGame(seg, R) {
     }
   }
   return { dur, draw, sfx, board, total, hearts: heartsAt.at(-1).n, answer: seg.answer, clearedAt, start: seg.start ?? 0.6 };
+}
+
+
+// ------------------------------------------------------------ clean high-res play screen (no fake app chrome)
+// seg: { kind:"play", board|gen, script:[...same steps as game...], camera:"fit"|"follow", follow:N, title, texts:[{from,to,text}], dark }
+function buildPlay(seg, R) {
+  const board = seg.board || generate(R, seg.gen || {});
+  const arrows = board.arrows.map(a => ({ ...a, flyAt: null, blocked: [] }));
+  const lives = seg.lives ?? 3, total = arrows.length, sfx = [];
+  let t = seg.start ?? 0.5; const alive = [...arrows]; let hearts = lives; const heartsAt = [{ t: 0, n: lives }], clearedAt = [], taps = [];
+  let hintFrom = null, hintId = null, endAt = null;
+  const doTap = (a, when) => { taps.push({ t: when, a });
+    if (isFree(a, alive)) { a.flyAt = when; alive.splice(alive.indexOf(a), 1); clearedAt.push(when); sfx.push({ t: when, s: 'pop' }); }
+    else { a.blocked.push(when); hearts--; heartsAt.push({ t: when, n: hearts }); sfx.push({ t: when, s: 'error' }); } };
+  const nextFree = () => alive.find(a => isFree(a, alive));
+  for (const st of seg.script || []) {
+    if (st.wait) { t += st.wait; continue; }
+    if (st.hint) { const f = nextFree(); hintFrom = t; hintId = f.id; sfx.push({ t, s: 'tick' }); t += st.hold ?? 1.0; continue; }
+    if (st.wrong) { const b = alive.filter(a => !isFree(a, alive)).sort((a, b) => b.points.length - a.points.length)[0]; if (b) { doTap(b, t); t += st.after ?? 0.9; } continue; }
+    if (st.tap) { const f = st.tap === 'hinted' && hintId != null ? alive.find(a => a.id === hintId) : nextFree(); if (f) { doTap(f, t); t += st.after ?? 0.6; } continue; }
+    if (st.clear) { let g = st.from ?? 0.45; const lim = st.max ?? 1e9; let n = 0; while (alive.length && n++ < lim) { const f = nextFree(); if (!f) break; doTap(f, t); t += g; g = Math.max(st.to ?? 0.16, g * (st.accel ?? 0.9)); } continue; }
+    if (st.end) { endAt = t + 0.3; sfx.push({ t: endAt, s: 'win' }); t = endAt + (st.hold ?? 1.4); continue; }
+  }
+  const dur = seg.dur ?? t;
+  // layout
+  const top = seg.top ?? 560, bot = seg.bottom ?? 1660, mX = 48;
+  const cardX = mX, cardY = top, cardW = W - 2 * mX, cardH = bot - top;
+  const fit = Math.min((cardW - 60) / (board.cols + 0.6), (cardH - 150) / (board.rows + 0.6));
+  const bw = fit * (board.cols - 1), bh = fit * (board.rows - 1);
+  const bx = cardX + (cardW - bw) / 2, by = cardY + 120 + (cardH - 150 - bh) / 2;
+  // camera keyframes: follow the first N taps up close, then pull back to the whole board
+  const cam = [];
+  if (seg.camera === 'follow') {
+    const fz = seg.zoom ?? 2.3, N = seg.follow ?? 5;
+    const tp = taps.filter(x => x.a.flyAt != null).slice(0, N);
+    const head = a => a.points.at(-1);
+    if (tp.length) cam.push({ t: 0, z: fz, c: head(tp[0].a) });
+    tp.forEach((x, i) => { cam.push({ t: x.t - 0.35, z: fz, c: head(x.a) }); cam.push({ t: x.t + 0.3, z: fz, c: head(x.a) }); });
+    const after = tp.length ? tp.at(-1).t + 0.5 : 0; cam.push({ t: after + 0.2, z: fz, c: tp.length ? head(tp.at(-1).a) : [board.cols / 2, board.rows / 2] }); cam.push({ t: after + 1.4, z: 1, c: [(board.cols - 1) / 2, (board.rows - 1) / 2] });
+  }
+  const camAt = (t) => { if (!cam.length) return { z: 1, c: [(board.cols - 1) / 2, (board.rows - 1) / 2] };
+    if (t <= cam[0].t) return cam[0]; for (let i = 1; i < cam.length; i++) if (t <= cam[i].t) { const a = cam[i - 1], b = cam[i], k = ease((t - a.t) / Math.max(1e-3, b.t - a.t)); return { z: a.z + (b.z - a.z) * k, c: [a.c[0] + (b.c[0] - a.c[0]) * k, a.c[1] + (b.c[1] - a.c[1]) * k] }; } return cam.at(-1); };
+  const dark = !!seg.dark, BG = dark ? '#0f1226' : C.bg, CARD = dark ? '#171b3a' : '#ffffff', INKC = dark ? '#eef1ff' : C.ink;
+  function draw(ctx, t) {
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+    // title
+    const tx = (seg.texts || []).filter(x => t >= x.from && t < x.to).at(-1); const title = tx ? tx.text : seg.title;
+    if (title) { ctx.save(); ctx.font = 'bold 82px AB, DJ'; const lines = wrap(ctx, title, 940); const k = tx ? ease((t - tx.from) / 0.2) : 1; ctx.globalAlpha = k;
+      const y0 = 150 + (3 - Math.min(3, lines.length)) * 44 + (1 - k) * 20; lines.slice(0, 3).forEach((l, i) => { ctx.save(); ctx.font = 'bold 82px AB, DJ'; ctx.textAlign = 'left'; const w = ctx.measureText(l.replace(/\*/g, '')).width; let x = (W - w) / 2;
+        for (const part of l.split(/(\*[^*]+\*)/).filter(Boolean)) { const hl = part.startsWith('*'); const sp = part.replace(/\*/g, ''); ctx.fillStyle = hl ? C.mint : INKC; ctx.fillText(sp, x, y0 + i * 92); x += ctx.measureText(sp).width; } ctx.restore(); }); ctx.restore(); }
+    // card
+    ctx.save(); ctx.shadowColor = 'rgba(16,19,44,0.10)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 18; rr(ctx, cardX, cardY, cardW, cardH, 56); ctx.fillStyle = CARD; ctx.fill(); ctx.restore();
+    // HUD
+    const hearts = heartsAt.filter(h => h.t <= t).at(-1).n, cleared = clearedAt.filter(x => x <= t).length;
+    ctx.save(); ctx.font = '56px AB, DJ'; ctx.textBaseline = 'middle'; for (let i = 0; i < lives; i++) { ctx.fillStyle = i < hearts ? C.pink : (dark ? '#2c3160' : '#e6e6ee'); ctx.fillText('♥', cardX + 50 + i * 66, cardY + 62); }
+    ctx.textAlign = 'right'; ctx.font = 'bold 40px AB, DJ'; ctx.fillStyle = dark ? '#aab0d6' : '#8b90a0'; ctx.fillText(`${cleared} / ${total}`, cardX + cardW - 50, cardY + 64); ctx.restore();
+    ctx.fillStyle = dark ? '#262b55' : '#f0f1f5'; rr(ctx, cardX + 50, cardY + 104, cardW - 100, 10, 5); ctx.fill();
+    const last = clearedAt.filter(x => x <= t); const fk = last.length ? (last.length - 1 + Math.min(1, (t - last.at(-1)) / 0.2)) / total : 0;
+    ctx.fillStyle = C.mint; if (fk > 0) { rr(ctx, cardX + 50, cardY + 104, Math.max(10, (cardW - 100) * fk), 10, 5); ctx.fill(); }
+    // board with camera
+    const cm = camAt(t); const cx0 = bx + cm.c[0] * fit, cy0 = by + cm.c[1] * fit; const vx = bx + bw / 2, vy = by + bh / 2;
+    ctx.save(); rr(ctx, cardX + 6, cardY + 128, cardW - 12, cardH - 134, 50); ctx.clip();
+    ctx.translate(vx, vy); ctx.scale(cm.z, cm.z); ctx.translate(-cx0, -cy0);
+    const P = ([x, y]) => [bx + x * fit, by + y * fit];
+    ctx.fillStyle = dark ? 'rgba(255,255,255,0.06)' : 'rgba(16,19,44,0.05)'; for (let y = 0; y < board.rows; y++) for (let x = 0; x < board.cols; x++) { ctx.beginPath(); ctx.arc(bx + x * fit, by + y * fit, fit * 0.05, 0, Math.PI * 2); ctx.fill(); }
+    for (const a of arrows) {
+      let dx = 0, dy = 0, alpha = 1;
+      if (a.flyAt != null && t >= a.flyAt) { const k = (t - a.flyAt) / 0.4; if (k >= 1) continue; const [ex, ey] = dir(a); dx = ex * easeIn(k) * fit * 9; dy = ey * easeIn(k) * fit * 9; alpha = 1 - easeIn(k); }
+      let col = INKC;
+      if (hintFrom != null && a.id === hintId && t >= hintFrom && (a.flyAt == null || t < a.flyAt + 0.4)) col = C.mint;
+      if (seg.preview && a.flyAt != null && t >= a.flyAt - seg.preview && t < a.flyAt + 0.4) col = C.mint;
+      const bl = a.blocked.find(b => t >= b && t < b + 0.45); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) * 55) * fit * 0.06 * (1 - (t - bl) / 0.45); }
+      ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, a.points.map(P), fit, col, alpha); ctx.restore();
+    }
+    for (const tp of taps) { const k = (t - tp.t + 0.1) / 0.5; if (k < 0 || k > 1) continue; const [x, y] = P(tp.a.points.at(-1)); ctx.save(); ctx.globalAlpha = 0.5 * (1 - k); ctx.beginPath(); ctx.arc(x, y, fit * (0.3 + 0.55 * k), 0, Math.PI * 2); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = tp.a.blocked.includes(tp.t) ? C.pink : C.mint; ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+    if (endAt != null && t >= endAt) { const k = ease((t - endAt) / 0.35); ctx.save(); ctx.globalAlpha = k; const my = cardY + cardH / 2;
+      ctx.beginPath(); ctx.arc(W / 2, my - 60, 90 * (0.7 + 0.3 * k), 0, Math.PI * 2); ctx.fillStyle = C.mint; ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(W / 2 - 40, my - 58); ctx.lineTo(W / 2 - 8, my - 26); ctx.lineTo(W / 2 + 46, my - 92); ctx.stroke();
+      ctx.font = 'bold 76px AB, DJ'; ctx.fillStyle = INKC; ctx.textAlign = 'center'; ctx.fillText(seg.win || 'Board cleared!', W / 2, my + 120); ctx.restore(); }
+  }
+  return { dur, draw, sfx, total, answer: null };
 }
 
 // ------------------------------------------------------------ overlays
@@ -254,6 +349,7 @@ for (const [si, seg] of spec.segments.entries()) {
   for (const [i, v] of VO.entries()) if (v.seg === si && seg.kind === 'brand') seg.dur = Math.max(seg.dur || 2.2, (v.t || 0) + voDur['l' + i] + 0.7);
   let p;
   if (seg.kind === 'game') { const g = buildGame(seg, R); p = { answer: g.answer, dur: g.dur, draw: (ctx, t) => { g.draw(ctx, t); if (seg.caption && t < (seg.captionUntil ?? 1e9)) captionBox(ctx, seg.caption, seg.captionPos || 'mid', ease((t - (seg.captionFrom ?? 0)) / 0.15) * (t >= (seg.captionFrom ?? 0) ? 1 : 0), seg.captionStyle); for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label); else if (o.kind === 'timer') timerTag(ctx, t - o.from, o.label); else captionBox(ctx, (o.text || '').replace('{answer}', g.answer ?? ''), o.pos || 'mid', ease((t - o.from) / 0.15), o.style); } } }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'game', arrows: g.total, dur: +g.dur.toFixed(2), answer: g.answer ?? null }); }
+  else if (seg.kind === 'play') { const g = buildPlay(seg, R); p = { answer: null, dur: g.dur, draw: g.draw }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'play', arrows: g.total, dur: +g.dur.toFixed(2) }); }
   else if (seg.kind === 'clip') { const c = await loadClip(seg); p = { dur: seg.dur, draw: (ctx, t) => { const im = c.imgs[Math.min(c.imgs.length - 1, Math.floor(t * FPS))]; if (im) ctx.drawImage(im, 0, 0, W, H); captionBox(ctx, seg.caption, seg.pos || 'top', 1, seg.style); }, cleanup: () => fs.rmSync(c.dir, { recursive: true }) }; meta.segments.push({ kind: 'clip', file: seg.file }); if (seg.sfx) allSfx.push({ t: T + 0.05, s: seg.sfx }); }
   else if (seg.kind === 'brand') { p = { dur: seg.dur || 2.2, draw: (ctx, t) => brandCard(ctx, t, seg) }; allSfx.push({ t: T + 0.05, s: 'whoosh' }); }
   p.start = T; T += p.dur; parts.push(p);
@@ -263,7 +359,7 @@ const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
 const drawAt = (t) => { const p = parts.find(q => t < q.start + q.dur) || parts.at(-1); p.draw(ctx, t - p.start); };
 if (stillsArg) { for (const t of stillsArg.split(',').map(Number)) { drawAt(t); fs.writeFileSync(path.join(outDir, `st-${t.toFixed(1)}.png`), canvas.toBuffer('image/png')); } parts.forEach(p => p.cleanup?.()); process.exit(0); }
 const pic = path.join(outDir, 'picture.mp4');
-const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', pic], { stdio: ['pipe', 'inherit', 'inherit'] });
+const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '15', '-pix_fmt', 'yuv420p', pic], { stdio: ['pipe', 'inherit', 'inherit'] });
 for (let n = 0; n < Math.round(DUR * FPS); n++) { drawAt(n / FPS); const buf = Buffer.from(ctx.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
 ff.stdin.end(); await new Promise(r => ff.on('close', r)); parts.forEach(p => p.cleanup?.());
 // audio: sfx + music
