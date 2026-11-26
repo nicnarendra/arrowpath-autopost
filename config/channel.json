@@ -9,5 +9,7 @@
     "05:30",
     "23:30"
   ],
-  "require_approval": true
+  "require_approval": true,
+  "approved_formats": [],
+  "approved_formats_note": "Only these formats are auto-made by studio/make_day.py. Empty until the owner approves styles; rejected so far: the 10 app-UI formats and level-vs-level."
 }
