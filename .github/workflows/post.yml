@@ -2,16 +2,16 @@ name: Arrow Path autopost
 
 on:
   schedule:
-    # Two posting slots: 5:30 AM IST (= 7 PM New York) and 11:30 PM IST (= 7 PM Central Europe, 6 PM UK).
-    - cron: "0 0 * * *"
-    - cron: "0 18 * * *"
-    # Backup runs in case GitHub starts the main run late or skips it (nothing posts twice)
-    - cron: "12 0 * * *"
-    - cron: "27 0 * * *"
-    - cron: "12 18 * * *"
-    - cron: "27 18 * * *"
-    # Daily 9:00 AM IST: performance report
+    # Two posting slots: 5:30 AM IST (00:00 UTC) and 11:30 PM IST (18:00 UTC).
+    # GitHub often starts scheduled runs late or skips them, so each slot is retried
+    # every 10 minutes for 2 hours. Nothing posts twice; idle runs make no commits.
+    - cron: "*/10 0-1 * * *"
+    - cron: "*/10 18-19 * * *"
+    # Safety sweep every 6 hours
+    - cron: "50 */6 * * *"
+    # Daily 9:00 AM IST performance report, with a backup at 9:45 AM IST
     - cron: "30 3 * * *"
+    - cron: "15 4 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -48,7 +48,7 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode }}"
           if [ -z "$MODE" ]; then
-            if [ "${{ github.event.schedule }}" = "30 3 * * *" ]; then MODE=report; else MODE=post; fi
+            case "${{ github.event.schedule }}" in "30 3 * * *"|"15 4 * * *") MODE=report ;; *) MODE=post ;; esac
           fi
           echo "Mode: $MODE"
           case "$MODE" in
