@@ -52,7 +52,9 @@ def play(platform, medium="shorts"):
 
 
 def link_comment(platform="youtube"):
-    return CFG["link_comment"].replace("{play}", play(platform, "comment"))
+    # Instagram never makes links in comments clickable, and YouTube Shorts hasn't since Aug 2023,
+    # so those platforms can get their own wording (config: link_comment_<platform>).
+    return CFG.get(f"link_comment_{platform}", CFG["link_comment"]).replace("{play}", play(platform, "comment"))
 
 
 # ---------------- YouTube ----------------

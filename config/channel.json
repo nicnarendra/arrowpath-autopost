@@ -11,9 +11,9 @@
   ],
   "require_approval": true,
   "approved_formats": [
-    "brain-break",
-    "watch-closely",
     "stickman"
   ],
-  "approved_formats_note": "Only these formats are auto-made by studio/make_day.py. Empty until the owner approves styles; rejected so far: the 10 app-UI formats and level-vs-level."
+  "approved_formats_note": "27 Nov: owner rejected brain-break and watch-closely for new videos (low views, same girl clip). Only hand-made stickman remains until new formats are approved. Earlier rejected: the 10 app-UI formats and level-vs-level.",
+  "link_comment_instagram": "🎯 Arrow Path is free on Google Play. Tap the link in our bio (@arrowpath profile) to download!",
+  "link_comment_youtube": "🎯 Play Arrow Path free: search \"Arrow Path\" on Google Play, or tap the link on our channel page. {play}"
 }
