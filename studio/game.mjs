@@ -228,10 +228,12 @@ function buildGame(seg, R) {
 
 // ------------------------------------------------------------ clean high-res play screen (no fake app chrome)
 // seg: { kind:"play", board|gen, script:[...same steps as game...], camera:"fit"|"follow", follow:N, title, texts:[{from,to,text}], dark }
+let LAST_BOARD = null;
 function buildPlay(seg, R) {
-  const board = seg.board || generate(R, seg.gen || {});
+  const board = seg.board === 'prev' ? LAST_BOARD : (seg.board || generate(R, seg.gen || {})); LAST_BOARD = board;
   const arrows = board.arrows.map(a => ({ ...a, flyAt: null, blocked: [] }));
   const lives = seg.lives ?? 3, total = arrows.length, sfx = [];
+  if (seg.badgesAuto) { const fr = arrows.filter(a => isFree(a, arrows)); const bl = arrows.filter(a => !isFree(a, arrows)).sort((a, b) => b.points.length - a.points.length).slice(0, 2); const pick = [fr[0], ...bl].filter(Boolean); for (let i = pick.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [pick[i], pick[j]] = [pick[j], pick[i]]; } if (seg.answerAt) { const cur = pick.indexOf(fr[0]); const want = seg.answerAt - 1; [pick[cur], pick[want]] = [pick[want], pick[cur]]; } seg.badges = pick.map(a => a.id); seg.answer = pick.indexOf(fr[0]) + 1; }
   let t = seg.start ?? 0.5; const alive = [...arrows]; let hearts = lives; const heartsAt = [{ t: 0, n: lives }], clearedAt = [], taps = [];
   let hintFrom = null, hintId = null, endAt = null;
   const doTap = (a, when) => { taps.push({ t: when, a });
@@ -241,7 +243,7 @@ function buildPlay(seg, R) {
   for (const st of seg.script || []) {
     if (st.wait) { t += st.wait; continue; }
     if (st.hint) { const f = nextFree(); hintFrom = t; hintId = f.id; sfx.push({ t, s: 'tick' }); t += st.hold ?? 1.0; continue; }
-    if (st.wrong) { const b = alive.filter(a => !isFree(a, alive)).sort((a, b) => b.points.length - a.points.length)[0]; if (b) { doTap(b, t); t += st.after ?? 0.9; } continue; }
+    if (st.wrong) { const pool = alive.filter(a => !isFree(a, alive)).sort((a, b) => b.points.length - a.points.length); const b = pool[(st.nth ?? 0) % Math.max(1, pool.length)]; if (b) { doTap(b, t); t += st.after ?? 0.9; } continue; }
     if (st.tap) { const f = st.tap === 'hinted' && hintId != null ? alive.find(a => a.id === hintId) : nextFree(); if (f) { doTap(f, t); t += st.after ?? 0.6; } continue; }
     if (st.clear) { let g = st.from ?? 0.45; const lim = st.max ?? 1e9; let n = 0; while (alive.length && n++ < lim) { const f = nextFree(); if (!f) break; doTap(f, t); t += g; g = Math.max(st.to ?? 0.16, g * (st.accel ?? 0.9)); } continue; }
     if (st.end) { endAt = t + 0.3; sfx.push({ t: endAt, s: 'win' }); t = endAt + (st.hold ?? 1.4); continue; }
@@ -298,14 +300,23 @@ function buildPlay(seg, R) {
       const bl = a.blocked.find(b => t >= b && t < b + 0.45); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) * 55) * fit * 0.06 * (1 - (t - bl) / 0.45); }
       ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, pts.map(P), fit, col, alpha); ctx.restore();
     }
+    if (seg.badges && t >= (seg.badgesFrom ?? 0) && t < (seg.badgesUntil ?? 1e9)) seg.badges.forEach((id, i) => { const a = arrows.find(x => x.id === id); if (!a || (a.flyAt != null && t > a.flyAt)) return; const m = a.points[Math.floor((a.points.length - 1) / 2)]; const [x, y] = P(m); const k = ease((t - (seg.badgesFrom ?? 0)) / 0.25); ctx.save(); ctx.beginPath(); ctx.arc(x, y, 0.42 * fit * (0.6 + 0.4 * k), 0, Math.PI * 2); ctx.fillStyle = '#ff9f1c'; ctx.fill(); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(0.52 * fit)}px AB, DJ`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 2); ctx.restore(); });
     for (const tp of taps) { const k = (t - tp.t + 0.1) / 0.5; if (k < 0 || k > 1) continue; const [x, y] = P(tp.a.points.at(-1)); ctx.save(); ctx.globalAlpha = 0.5 * (1 - k); ctx.beginPath(); ctx.arc(x, y, fit * (0.3 + 0.55 * k), 0, Math.PI * 2); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = tp.a.blocked.includes(tp.t) ? C.pink : C.mint; ctx.stroke(); ctx.restore(); }
     ctx.restore();
     if (endAt != null && t >= endAt) { const k = ease((t - endAt) / 0.35); ctx.save(); ctx.globalAlpha = k; const my = cardY + cardH / 2;
       ctx.beginPath(); ctx.arc(W / 2, my - 60, 90 * (0.7 + 0.3 * k), 0, Math.PI * 2); ctx.fillStyle = C.mint; ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(W / 2 - 40, my - 58); ctx.lineTo(W / 2 - 8, my - 26); ctx.lineTo(W / 2 + 46, my - 92); ctx.stroke();
       ctx.font = 'bold 76px AB, DJ'; ctx.fillStyle = INKC; ctx.textAlign = 'center'; ctx.fillText(seg.win || 'Board cleared!', W / 2, my + 120); ctx.restore(); }
+    for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { const txt = (o.text || '').replace('{answer}', seg.answer ?? ''); if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label, o.y ?? 1790); else if (o.kind === 'timer') timerTag(ctx, Math.min(t, o.stop ?? 1e9) - o.from, o.label); else if (o.kind === 'stamp') stamp(ctx, txt, t - o.from, o); else captionBox(ctx, txt, o.pos || 'mid', ease((t - o.from) / 0.15), o.style); }
   }
-  return { dur, draw, sfx, total, answer: null };
+  const draw2 = (ctx, t) => { const b = seg.shake === false ? null : taps.find(x => x.a.blocked.includes(x.t) && t >= x.t && t < x.t + 0.35); if (b) { const k = 1 - (t - b.t) / 0.35; ctx.save(); ctx.translate(Math.sin(t * 90) * 16 * k, Math.cos(t * 70) * 10 * k); draw(ctx, t); ctx.restore(); if (t - b.t < 0.12) { ctx.fillStyle = 'rgba(255,60,80,0.18)'; ctx.fillRect(0, 0, W, H); } } else draw(ctx, t); };
+  return { dur, draw: draw2, sfx, total, answer: seg.answer ?? null };
+}
+function stamp(ctx, text, dt, o) {
+  const k = dt < 0.18 ? 1.6 - 0.6 * ease(dt / 0.18) : 1; ctx.save(); ctx.translate(W / 2, o.y ?? 1000); ctx.rotate(o.rot ?? -0.08); ctx.scale(k, k); ctx.globalAlpha = Math.min(1, dt / 0.08);
+  ctx.font = `bold ${o.size || 130}px AB, DJ`; const lines = String(text).split('\n'); const lh = (o.size || 130) * 1.1; const w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 90, h = lines.length * lh + 50;
+  rr(ctx, -w / 2, -h / 2, w, h, 30); ctx.fillStyle = o.bg || '#ff3b5c'; ctx.fill(); ctx.fillStyle = o.color || '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, 0, -h / 2 + 25 + lh * (i + 0.5) + 4)); ctx.restore();
 }
 
 // ------------------------------------------------------------ overlays
@@ -317,8 +328,8 @@ function captionBox(ctx, text, pos = 'top', k = 1, style = 'dark') {
   lines.forEach((l, i) => { let xx = x + pad; for (const p of l.split(/(\*[^*]+\*)/).filter(Boolean)) { const hl = p.startsWith('*'); const s = p.replace(/\*/g, ''); ctx.fillStyle = hl ? '#7fe0bd' : '#fff'; ctx.fillText(s, xx, y + pad * 0.7 + lh * i + 58); xx += ctx.measureText(s).width; } });
   ctx.restore();
 }
-function countBubble(ctx, n, label) {
-  ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 1560, 80, 0, Math.PI * 2); ctx.fillStyle = 'rgba(16,19,44,0.9)'; ctx.fill();
+function countBubble(ctx, n, label, Y = 1560) {
+  ctx.save(); ctx.translate(0, Y - 1560); ctx.beginPath(); ctx.arc(W / 2, 1560, 80, 0, Math.PI * 2); ctx.fillStyle = 'rgba(16,19,44,0.9)'; ctx.fill();
   ctx.fillStyle = '#fff'; ctx.font = 'bold 104px AB, DJ'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(n), W / 2, 1566);
   if (label) { ctx.font = 'bold 46px AB, DJ'; ctx.fillStyle = C.ink; const w = ctx.measureText(label).width + 50; rr(ctx, W / 2 - w / 2, 1418, w, 74, 37); ctx.fillStyle = 'rgba(10,12,28,0.86)'; ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(label, W / 2, 1457); }
   ctx.restore();
@@ -364,7 +375,7 @@ for (const [si, seg] of spec.segments.entries()) {
   for (const [i, v] of VO.entries()) if (v.seg === si && seg.kind === 'brand') seg.dur = Math.max(seg.dur || 2.2, (v.t || 0) + voDur['l' + i] + 0.7);
   let p;
   if (seg.kind === 'game') { const g = buildGame(seg, R); p = { answer: g.answer, dur: g.dur, draw: (ctx, t) => { g.draw(ctx, t); if (seg.caption && t < (seg.captionUntil ?? 1e9)) captionBox(ctx, seg.caption, seg.captionPos || 'mid', ease((t - (seg.captionFrom ?? 0)) / 0.15) * (t >= (seg.captionFrom ?? 0) ? 1 : 0), seg.captionStyle); for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label); else if (o.kind === 'timer') timerTag(ctx, t - o.from, o.label); else captionBox(ctx, (o.text || '').replace('{answer}', g.answer ?? ''), o.pos || 'mid', ease((t - o.from) / 0.15), o.style); } } }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'game', arrows: g.total, dur: +g.dur.toFixed(2), answer: g.answer ?? null }); }
-  else if (seg.kind === 'play') { const g = buildPlay(seg, R); p = { answer: null, dur: g.dur, draw: g.draw }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'play', arrows: g.total, dur: +g.dur.toFixed(2) }); }
+  else if (seg.kind === 'play') { const g = buildPlay(seg, R); p = { answer: g.answer, dur: g.dur, draw: g.draw }; g.sfx.forEach(e => allSfx.push({ ...e, t: e.t + T })); meta.segments.push({ kind: 'play', arrows: g.total, dur: +g.dur.toFixed(2) }); }
   else if (seg.kind === 'clip') { const c = await loadClip(seg); p = { dur: seg.dur, draw: (ctx, t) => { const im = c.imgs[Math.min(c.imgs.length - 1, Math.floor(t * FPS))]; if (im) ctx.drawImage(im, 0, 0, W, H); captionBox(ctx, seg.caption, seg.pos || 'top', 1, seg.style); }, cleanup: () => fs.rmSync(c.dir, { recursive: true }) }; meta.segments.push({ kind: 'clip', file: seg.file }); if (seg.sfx) allSfx.push({ t: T + 0.05, s: seg.sfx }); }
   else if (seg.kind === 'brand') { p = { dur: seg.dur || 2.2, draw: (ctx, t) => brandCard(ctx, t, seg) }; allSfx.push({ t: T + 0.05, s: 'whoosh' }); }
   p.start = T; T += p.dur; parts.push(p);

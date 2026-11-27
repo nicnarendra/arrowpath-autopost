@@ -1,0 +1,156 @@
+{
+ "seed": 44021,
+ "voice": "af_bella",
+ "voiceSpeed": 1.1,
+ "segments": [
+  {
+   "kind": "play",
+   "top": 430,
+   "title": "Brain age test: *Round 1*",
+   "gen": {
+    "cols": 5,
+    "rows": 6,
+    "minLen": 3,
+    "maxLen": 5,
+    "minFree": 1,
+    "maxFree": 2
+   },
+   "script": [
+    {
+     "wait": 3.6
+    },
+    {
+     "hint": true,
+     "hold": 0.5
+    },
+    {
+     "tap": "hinted",
+     "after": 0.6
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "count",
+     "from": 0.6,
+     "to": 3.6,
+     "label": "Find a free arrow"
+    }
+   ],
+   "bottom": 1590
+  },
+  {
+   "kind": "play",
+   "top": 430,
+   "title": "Round 2: *harder*",
+   "gen": {
+    "cols": 7,
+    "rows": 9,
+    "minFree": 1,
+    "maxFree": 2
+   },
+   "script": [
+    {
+     "wait": 3.0
+    },
+    {
+     "hint": true,
+     "hold": 0.5
+    },
+    {
+     "tap": "hinted",
+     "after": 0.6
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "count",
+     "from": 0.5,
+     "to": 3.5,
+     "label": "3 seconds"
+    }
+   ],
+   "bottom": 1590
+  },
+  {
+   "kind": "play",
+   "top": 430,
+   "title": "Round 3: *genius only*",
+   "gen": {
+    "cols": 10,
+    "rows": 13,
+    "minLen": 3,
+    "maxLen": 7,
+    "minFree": 1,
+    "maxFree": 2
+   },
+   "script": [
+    {
+     "wait": 3.0
+    },
+    {
+     "hint": true,
+     "hold": 0.5
+    },
+    {
+     "tap": "hinted",
+     "after": 0.4
+    },
+    {
+     "wait": 3.4
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "count",
+     "from": 0.5,
+     "to": 3.5,
+     "label": "3 seconds"
+    },
+    {
+     "kind": "stamp",
+     "text": "3/3  →  brain age 18\n2/3  →  brain age 30\n1/3  →  brain age 50",
+     "from": 4.5,
+     "to": 99,
+     "y": 1060,
+     "size": 74,
+     "bg": "#10132c",
+     "rot": 0
+    }
+   ],
+   "bottom": 1590
+  },
+  {
+   "kind": "brand",
+   "dur": 2.2,
+   "line": "Comment your brain age below.",
+   "cta": "Search \"Arrow Path\" on Google Play"
+  }
+ ],
+ "vo": [
+  {
+   "seg": 0,
+   "t": 0.1,
+   "text": "Brain age test. Find an arrow that can move, before the timer hits zero."
+  },
+  {
+   "seg": 1,
+   "t": 0.1,
+   "text": "Round two. Harder."
+  },
+  {
+   "seg": 2,
+   "t": 0.1,
+   "text": "Round three. Only geniuses get this one."
+  },
+  {
+   "seg": 2,
+   "t": 4.5,
+   "text": "Three out of three? Your brain age is eighteen. Comment yours!"
+  },
+  {
+   "seg": 3,
+   "t": 0.25,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ]
+}
