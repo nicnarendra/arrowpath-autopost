@@ -10,6 +10,7 @@ import { createCanvas, GlobalFonts, Path2D, loadImage } from '@napi-rs/canvas';
 import { spawn, spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
+import os from 'os';
 import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -354,7 +355,7 @@ if (VO.length) {
     if (v.text.includes('{answer}')) for (const n of [1, 2, 3]) lines.push({ id: `l${i}_${n}`, text: v.text.replace('{answer}', ['one', 'two', 'three'][n - 1]), ...base });
     else lines.push({ id: 'l' + i, text: v.text, ...base }); });
   fs.writeFileSync(lf, JSON.stringify(lines));
-  const r = spawnSync('python3', [path.join(HERE, 'vo.py'), lf, vd], { encoding: 'utf8', env: { ...process.env, KOKORO_DIR: process.env.KOKORO_DIR || '/home/claude/tts' } });
+  const r = spawnSync('python3', [path.join(HERE, 'vo.py'), lf, vd], { encoding: 'utf8', env: { ...process.env, KOKORO_DIR: process.env.KOKORO_DIR || ['/home/claude/tts', path.join(os.homedir(), '.cache/kokoro')].find(d => fs.existsSync(path.join(d, 'kokoro-v1.0.onnx'))) || '/home/claude/tts' } });
   if (r.status !== 0) { console.error(r.stderr); process.exit(1); }
   voDur = JSON.parse(r.stdout.trim().split('\n').at(-1));
 }

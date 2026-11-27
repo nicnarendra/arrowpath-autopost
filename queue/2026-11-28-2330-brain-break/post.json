@@ -1,0 +1,44 @@
+{
+  "publish_at": "2026-11-28T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "brain-break",
+  "hook": "Brain feeling foggy? Clear it with a 60-second arrow puzzle. Did it help? 👇",
+  "render": {
+    "duration": 14.93,
+    "segments": [
+      {
+        "kind": "clip",
+        "file": "girl.mp4"
+      },
+      {
+        "kind": "play",
+        "arrows": 8,
+        "dur": 9.01
+      }
+    ]
+  },
+  "youtube": {
+    "title": "Brain feeling foggy? Clear it in 60 seconds 🧠 #shorts",
+    "description": "Brain feeling foggy? Clear it with a 60-second arrow puzzle. Did it help? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Brain feeling foggy? Clear it with a 60-second arrow puzzle. Did it help? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Brain feeling foggy? Clear it with a 60-second arrow puzzle. Did it help? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

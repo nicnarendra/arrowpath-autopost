@@ -1,0 +1,40 @@
+{
+  "publish_at": "2026-11-29T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "watch-closely",
+  "hook": "Oddly satisfying: each arrow follows its own path out. Calming or stressful? 👇",
+  "render": {
+    "duration": 14.7,
+    "segments": [
+      {
+        "kind": "play",
+        "arrows": 10,
+        "dur": 11.83
+      }
+    ]
+  },
+  "youtube": {
+    "title": "Oddly satisfying arrow puzzle 😌 #shorts",
+    "description": "Oddly satisfying: each arrow follows its own path out. Calming or stressful? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Oddly satisfying: each arrow follows its own path out. Calming or stressful? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Oddly satisfying: each arrow follows its own path out. Calming or stressful? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

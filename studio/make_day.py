@@ -191,8 +191,76 @@ TAGS = ["arrow path", "arrow puzzle", "puzzle game", "brain teaser", "logic puzz
 HASH = "#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle"
 
 
+# ---- Owner-approved styles (26 Nov): spec builders modelled on studio/examples/*.json ----
+BRAND_LINE = "A calm arrow puzzle. Free on Android."
+BB = [  # (clip caption, board title, text1, text2, vo lines, yt title, post text)
+    ("Doomscrolling *again*?", "Try this *60-second* brain break", "Free one arrow… the next can *move*", "Your brain, but *clearer*",
+     ["Doomscrolling again? Try this instead.", "One rule. Tap an arrow only when its path is clear.", "This one is free. Now the next one can move.", "Sixty seconds, and your brain feels clearer."],
+     "Doomscrolling again? Try this 60-second brain break 🧠", "Doomscrolling again? Try a 60-second brain break instead. Did it work? 👇"),
+    ("Brain feeling *foggy*?", "Clear it in *60 seconds*", "One free arrow opens the *next*", "Fog *lifting*…",
+     ["Brain feeling foggy? Try this.", "Tap an arrow only when its path is clear.", "Free one, and the next one opens up.", "One minute later, the fog is lifting."],
+     "Brain feeling foggy? Clear it in 60 seconds 🧠", "Brain feeling foggy? Clear it with a 60-second arrow puzzle. Did it help? 👇"),
+    ("Too many tabs open in your *head*?", "Close them *one by one*", "One clear lane at a *time*", "Ahh. *Quiet*.",
+     ["Too many tabs open in your head?", "Close them one by one. Only tap an arrow with a clear lane.", "One leaves, and there's room for the next.", "Ahh. Quiet."],
+     "Too many tabs open in your head? Try this 🧠", "Too many tabs open in your head? Close them one arrow at a time. Feel better? 👇"),
+    ("Phone break? Make it *count*.", "A *1-minute* puzzle reset", "Find the arrow with a *clear path*", "Reset *complete*",
+     ["On a phone break? Make it count.", "Find the arrow with a clear path.", "That's the one. Now the next can move.", "One minute. Reset complete."],
+     "Phone break? Make it a 1-minute puzzle reset 🧩", "On a phone break? Make it a 1-minute puzzle reset. How long did it take you? 👇"),
+]
+WC = [  # (title, t1, t2, t3, opening vo, yt title, post text)
+    ("Watch *closely*", "Every arrow waits for a *clear lane*", "One leaves. The next can *move*", "Until the whole board is *clear*",
+     "Watch closely.", "Watch closely: every arrow waits for a clear lane 👀", "Watch closely: every arrow waits for a clear lane. Satisfying? 👇"),
+    ("Wait for the *last* arrow", "Nothing moves until its lane is *clear*", "Then the next one *slides* out", "And the last one goes *free*",
+     "Wait for the last arrow.", "Wait for the last arrow… 😌", "Wait for the last arrow. Nothing moves until its lane is clear. Did you watch to the end? 👇"),
+    ("Oddly *satisfying*", "Each arrow follows its own *path*", "One exit makes *room*", "Board *clear*",
+     "This is oddly satisfying.", "Oddly satisfying arrow puzzle 😌", "Oddly satisfying: each arrow follows its own path out. Calming or stressful? 👇"),
+    ("Every arrow waits its *turn*", "Blocked arrows *wait*", "Free ones *glide* out", "Until every lane is *open*",
+     "Every arrow waits its turn.", "Every arrow waits its turn ⏳", "Every arrow waits its turn, then glides out. Could you solve it? 👇"),
+]
+
+
+def s_brain_break(v, cta):
+    cap, title, t1, t2, lines, _, _ = v
+    segs = [{"kind": "clip", "file": "girl.mp4", "dur": 2.3, "caption": cap, "pos": "top"},
+            {"kind": "play", "title": title, "top": 430, "gen": {"cols": 7, "rows": 9, "minFree": 1, "maxFree": 1},
+             "script": [{"wait": 1.5}, {"hint": True, "hold": 1.1}, {"tap": "hinted", "after": 0.9},
+                        {"clear": True, "from": 0.6, "to": 0.3, "accel": 0.93}, {"end": True, "hold": 1.3}],
+             "texts": [{"from": 3.1, "to": 6.0, "text": t1}, {"from": 6.0, "to": 99, "text": t2}]},
+            {"kind": "brand", "dur": 2.4, "line": BRAND_LINE}]
+    vo = [{"seg": 0, "t": 0.15, "text": lines[0]}, {"seg": 1, "t": 0.3, "text": lines[1]},
+          {"seg": 1, "t": 3.2, "text": lines[2]}, {"seg": 1, "t": 6.3, "text": lines[3]}, {"seg": 2, "t": 0.25, "text": cta}]
+    return {"voice": "af_heart", "voiceSpeed": 1.05, "segments": segs, "vo": vo}
+
+
+def s_watch_closely(v, cta):
+    title, t1, t2, t3, open_line, _, _ = v
+    segs = [{"kind": "play", "dark": False, "camera": "follow", "follow": 5, "zoom": 1.75, "preview": 0.55, "top": 430, "title": title,
+             "gen": {"cols": 8, "rows": 10, "minFree": 1, "maxFree": 2},
+             "script": [{"wait": 1.3}, {"clear": True, "from": 1.3, "to": 1.3, "accel": 1, "max": 5}, {"wait": 0.7},
+                        {"clear": True, "from": 0.3, "to": 0.14}, {"end": True, "hold": 1.3}],
+             "texts": [{"from": 1.7, "to": 4.3, "text": t1}, {"from": 4.3, "to": 7.6, "text": t2}, {"from": 7.6, "to": 99, "text": t3}]},
+            {"kind": "brand", "dur": 2.6, "line": BRAND_LINE}]
+    plain = lambda x: x.replace("*", "")
+    vo = [{"seg": 0, "t": 0.2, "text": open_line}, {"seg": 0, "t": 1.7, "text": plain(t1) + "."},
+          {"seg": 0, "t": 4.4, "text": plain(t2) + "."}, {"seg": 0, "t": 7.7, "text": plain(t3) + "."}, {"seg": 1, "t": 0.25, "text": cta}]
+    return {"voice": "af_heart", "voiceSpeed": 0.95, "musicVol": 0.2, "segments": segs, "vo": vo}
+
+
+SPEC_FORMATS = {"brain-break": (s_brain_break, BB), "watch-closely": (s_watch_closely, WC)}
+
+
 def make(date: dt.date, slot_i: int, hold=False, force=False, only=None):
     k = (date - dt.date(2026, 1, 1)).days * 2 + slot_i
+    slot_tag = f"{date}-{SLOTS[slot_i].replace(':', '')}-"
+    taken = [p.name for p in QUEUE.glob(slot_tag + "*") if (p / "post.json").exists()]  # half-rendered folders are redone
+    if taken and not force and not only:
+        print("slot already filled, skipped:", taken[0]); return
+    approved = [f for f in json.loads((ROOT / "config" / "channel.json").read_text()).get("approved_formats", []) if f in SPEC_FORMATS]
+    if not only and approved:  # alternate approved styles; each day gets both, swapping slots
+        fmt = approved[((date - dt.date(2026, 1, 1)).days + slot_i) % len(approved)]
+        return make_spec(date, slot_i, fmt, hold, force, k)
+    if only in SPEC_FORMATS:
+        return make_spec(date, slot_i, only, hold, force, k)
     fmt = only or ORDER[k % len(ORDER)]
     builder, variants = FORMATS[fmt]
     cycle = k // len(ORDER)
@@ -231,9 +299,39 @@ def make(date: dt.date, slot_i: int, hold=False, force=False, only=None):
     print("queued", name, info)
 
 
+def make_spec(date, slot_i, fmt, hold, force, k):
+    builder, variants = SPEC_FORMATS[fmt]
+    v = pick(variants, (date - dt.date(2026, 11, 27)).days)  # variant 0 was posted 27 Nov
+    name = f"{date}-{SLOTS[slot_i].replace(':', '')}-{fmt}"
+    d = QUEUE / name
+    if d.exists() and not force:
+        print("exists, skipped:", name); return
+    d.mkdir(parents=True, exist_ok=True)
+    spec = {"seed": int(hashlib.sha1(f"{date}-{slot_i}-{fmt}".encode()).hexdigest()[:8], 16), **builder(v, pick(CTAS, k))}
+    (d / "spec.json").write_text(json.dumps(spec, indent=2, ensure_ascii=False) + "\n")
+    subprocess.run(["node", str(ROOT / "studio" / "game.mjs"), str(d / "spec.json"), str(d)], check=True)
+    info = json.loads((d / "render.json").read_text())
+    yt_title, text = v[-2], v[-1]
+    item = {
+        "publish_at": f"{date}T{SLOTS[slot_i]}:00+05:30",
+        "platforms": ["youtube", "facebook", "instagram"],
+        "format": fmt, "hook": text, "render": info,
+        "youtube": {"title": f"{yt_title} #shorts"[:100],
+                    "description": text + "\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, "
+                                   "free every arrow and clear the board.\n\n" + HASH + " #shorts",
+                    "tags": TAGS, "categoryId": "20", "privacy": "public"},
+        "caption": f"{text}\n\n▶ Play Arrow Path free on Google Play: {{play}}\n\n{HASH}",
+        "ig_caption": f"{text}\n\n📲 Play Arrow Path free: link in bio\n\n{HASH} #puzzle #reels",
+    }
+    if hold or json.loads((ROOT / "config" / "channel.json").read_text()).get("require_approval"):
+        item["hold"] = True  # waits for the owner's approval; remove "hold" to release
+    (d / "post.json").write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+    print("queued", name, info)
+
+
 if __name__ == "__main__":
     approved = json.loads((ROOT / "config" / "channel.json").read_text()).get("approved_formats")
-    if approved is not None and not [f for f in approved if f in FORMATS] and "--only" not in sys.argv:
+    if approved is not None and not [f for f in approved if f in FORMATS or f in SPEC_FORMATS] and "--only" not in sys.argv:
         print("No approved video formats yet (config/channel.json approved_formats is empty). Nothing made."); sys.exit(0)
     date = dt.date.fromisoformat(sys.argv[1])
     only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None

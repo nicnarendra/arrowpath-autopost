@@ -1,0 +1,14 @@
+{
+  "duration": 14.93,
+  "segments": [
+    {
+      "kind": "clip",
+      "file": "girl.mp4"
+    },
+    {
+      "kind": "play",
+      "arrows": 8,
+      "dur": 9.01
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "seed": 928584363,
+  "voice": "af_heart",
+  "voiceSpeed": 1.05,
+  "segments": [
+    {
+      "kind": "clip",
+      "file": "girl.mp4",
+      "dur": 2.3,
+      "caption": "Too many tabs open in your *head*?",
+      "pos": "top"
+    },
+    {
+      "kind": "play",
+      "title": "Close them *one by one*",
+      "top": 430,
+      "gen": {
+        "cols": 7,
+        "rows": 9,
+        "minFree": 1,
+        "maxFree": 1
+      },
+      "script": [
+        {
+          "wait": 1.5
+        },
+        {
+          "hint": true,
+          "hold": 1.1
+        },
+        {
+          "tap": "hinted",
+          "after": 0.9
+        },
+        {
+          "clear": true,
+          "from": 0.6,
+          "to": 0.3,
+          "accel": 0.93
+        },
+        {
+          "end": true,
+          "hold": 1.3
+        }
+      ],
+      "texts": [
+        {
+          "from": 3.1,
+          "to": 6.0,
+          "text": "One clear lane at a *time*"
+        },
+        {
+          "from": 6.0,
+          "to": 99,
+          "text": "Ahh. *Quiet*."
+        }
+      ]
+    },
+    {
+      "kind": "brand",
+      "dur": 2.4,
+      "line": "A calm arrow puzzle. Free on Android."
+    }
+  ],
+  "vo": [
+    {
+      "seg": 0,
+      "t": 0.15,
+      "text": "Too many tabs open in your head?"
+    },
+    {
+      "seg": 1,
+      "t": 0.3,
+      "text": "Close them one by one. Only tap an arrow with a clear lane."
+    },
+    {
+      "seg": 1,
+      "t": 3.2,
+      "text": "One leaves, and there's room for the next."
+    },
+    {
+      "seg": 1,
+      "t": 6.3,
+      "text": "Ahh. Quiet."
+    },
+    {
+      "seg": 2,
+      "t": 0.25,
+      "text": "Download Arrow Path. It's free on Google Play!"
+    }
+  ]
+}
