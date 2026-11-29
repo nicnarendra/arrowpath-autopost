@@ -165,6 +165,19 @@ def comment_meta(obj_id, platform="facebook"):
 def _post_instagram_once(item, video):
     m = meta_ids(); tok, ig = m["tok"], m["ig"]
     if not ig:
+        # Meta sometimes omits the linked account for a moment; drop the cached lookup and
+        # ask again (also via connected_instagram_account) before giving up.
+        _META.clear(); m = meta_ids(); tok, ig = m["tok"], m["ig"]
+    if not ig:
+        try:
+            j = requests.get(f"{GRAPH}/{m['page']}", params={"fields": "instagram_business_account{id,username},connected_instagram_account{id,username}",
+                                                         "access_token": tok}, timeout=30).json()
+            acct = j.get("instagram_business_account") or j.get("connected_instagram_account") or {}
+            if acct.get("id"):
+                ig = acct["id"]; _META.update(ig=ig, ig_name=acct.get("username"))
+        except (requests.RequestException, ValueError):
+            pass
+    if not ig:
         raise RuntimeError("No Instagram account is linked to this Facebook Page (needs a Professional account linked to the Page).")
     cap = item.get("ig_caption", item["caption"]).replace("{play}", play("instagram", "caption"))
     r = requests.post(f"{GRAPH}/{ig}/media", data={"media_type": "REELS", "upload_type": "resumable", "caption": cap,
@@ -198,6 +211,7 @@ def post_instagram(item, video):
     except RuntimeError as e:
         log(f"   instagram: first attempt failed ({str(e)[:160]}), retrying in 30s")
         time.sleep(30)
+        _META.clear()  # re-read the Page/Instagram link; a cached empty lookup made the retry useless
         return _post_instagram_once(item, video)
 
 
