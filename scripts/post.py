@@ -270,6 +270,23 @@ def check():
     return ok
 
 
+def yt_channel_settings(apply=False):
+    """Show the channel's description/keywords and the proposed ones in config/youtube_channel.json; --apply writes them."""
+    tok = yt_token(); cid, title = guard_channel(tok)
+    sc = requests.get("https://oauth2.googleapis.com/tokeninfo", params={"access_token": tok}, timeout=30).json().get("scope", "")
+    log("token scopes:", sc)
+    r = requests.get(f"{YT}/channels", params={"part": "brandingSettings", "id": cid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    bs = r.json()["items"][0]["brandingSettings"]; ch = bs.get("channel", {})
+    log("CURRENT description:\n" + ch.get("description", "(empty)")); log("CURRENT keywords:", ch.get("keywords", "(empty)"))
+    want = json.loads((ROOT / "config" / "youtube_channel.json").read_text())
+    if not apply:
+        log("Not applied (run yt-channel-apply after the owner approves)."); return True
+    ch.update({k: want[k] for k in ("description", "keywords", "country", "defaultLanguage") if k in want})
+    u = requests.put(f"{YT}/channels", params={"part": "brandingSettings"}, headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                     data=json.dumps({"id": cid, "brandingSettings": {"channel": ch}}), timeout=30)
+    log("apply:", u.status_code, "" if u.status_code == 200 else u.text[:300]); return u.status_code == 200
+
+
 def yt_kids():
     """List every posted YouTube Short's made-for-kids status and set it to not-for-kids where needed."""
     tok = yt_token(); guard_channel(tok); ok = True
@@ -295,6 +312,8 @@ def yt_kids():
 
 
 def main():
+    if "--yt-channel" in sys.argv:
+        sys.exit(0 if yt_channel_settings("--apply" in sys.argv) else 1)
     if "--yt-kids" in sys.argv:
         sys.exit(0 if yt_kids() else 1)
     if "--check" in sys.argv:
