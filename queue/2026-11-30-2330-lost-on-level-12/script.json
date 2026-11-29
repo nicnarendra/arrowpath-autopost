@@ -1,0 +1,126 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "badge": false,
+ "takes": [
+  {
+   "level": 12,
+   "actions": [
+    {
+     "wait": 0.7
+    },
+    {
+     "tap": "blocked",
+     "nth": 0,
+     "after": 0.9
+    },
+    {
+     "tap": "blocked",
+     "nth": 1,
+     "after": 0.9
+    },
+    {
+     "tap": "blocked",
+     "nth": 2,
+     "after": 2.6
+    }
+   ]
+  },
+  {
+   "level": 12,
+   "actions": [
+    {
+     "wait": 3.6
+    },
+    {
+     "click": "#hint",
+     "after": 1.0
+    },
+    {
+     "click": "#buy-hint",
+     "after": 1.1
+    },
+    {
+     "tap": "hinted",
+     "after": 0.5
+    },
+    {
+     "clear": true,
+     "gap": 0.3,
+     "accel": 0.92,
+     "min": 0.11,
+     "after": 1.3
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.15,
+   "text": "I lost all three hearts on level twelve.",
+   "caption": "I lost all 3 hearts on level 12."
+  },
+  {
+   "take": 1,
+   "t": 0.2,
+   "text": "The answer was right there. Can you see it?"
+  },
+  {
+   "take": 1,
+   "t": 5.0,
+   "text": "This one."
+  },
+  {
+   "take": 1,
+   "t": 6.3,
+   "text": "Then the whole board falls apart."
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Level twelve is waiting. Arrow Path. Free on Google Play."
+  }
+ ],
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 99,
+   "text": "Lost ALL 3 hearts on *level 12*",
+   "pos": "head",
+   "size": 62
+  },
+  {
+   "take": 1,
+   "from": 0.0,
+   "to": 3.6,
+   "text": "Can you spot the *free* arrow?",
+   "pos": "head",
+   "size": 62
+  }
+ ],
+ "count": [
+  {
+   "take": 1,
+   "from": 0.6,
+   "to": 3.6,
+   "x": 860,
+   "y": 1380,
+   "r": 78
+  }
+ ],
+ "end": {
+  "dur": 4.4,
+  "line": "Calm arrow puzzle · No timer · Plays offline",
+  "cta": "Level 12 is waiting · Search \"Arrow Path\""
+ },
+ "post": {
+  "code": "N1",
+  "date": "2026-11-30",
+  "slot": "23:30",
+  "name": "lost-on-level-12",
+  "yt_title": "I lost all 3 hearts on level 12... can you see the move?",
+  "text": "I lost all 3 hearts on level 12. The answer was right there. Can you see it before the reveal?"
+ }
+}

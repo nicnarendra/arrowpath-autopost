@@ -1,0 +1,75 @@
+{
+ "voice": "af_heart",
+ "speed": 0.98,
+ "badge": false,
+ "music_vol": 0.2,
+ "takes": [
+  {
+   "level": 30,
+   "actions": [
+    {
+     "wait": 1.2
+    },
+    {
+     "clear": true,
+     "gap": 0.55,
+     "accel": 0.97,
+     "min": 0.24,
+     "after": 0.8
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.2,
+   "text": "P O V: you found a puzzle game with no timer, no Wi-Fi, and no pressure.",
+   "caption": "POV: no timer, no Wi-Fi, no pressure."
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ],
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 4.6,
+   "text": "POV: a puzzle game with *no timer*, *no Wi-Fi* and *no pressure*",
+   "pos": "head",
+   "size": 52
+  },
+  {
+   "take": 0,
+   "from": 4.6,
+   "to": 9.0,
+   "text": "Just you and the arrows.",
+   "pos": "head",
+   "size": 62
+  },
+  {
+   "take": 0,
+   "from": 9.0,
+   "to": 99,
+   "text": "Tap an arrow when its path is *clear*",
+   "pos": "head",
+   "size": 60
+  }
+ ],
+ "end": {
+  "dur": 3.4,
+  "line": "No timer · Plays offline · Free",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "post": {
+  "code": "N2",
+  "date": "2026-12-01",
+  "slot": "05:30",
+  "name": "pov-no-timer",
+  "yt_title": "POV: a puzzle game with no timer and no Wi-Fi",
+  "text": "POV: you found a puzzle game with no timer, no Wi-Fi and no pressure. Just you and the arrows."
+ }
+}
