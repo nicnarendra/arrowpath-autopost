@@ -17,7 +17,7 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [check, dry-run, post, report, play-check, play-listing, play-listing-apply]
+        options: [check, dry-run, post, report, yt-kids, play-check, play-listing, play-listing-apply]
         default: check
 
 permissions:
@@ -55,6 +55,7 @@ jobs:
             check)   python scripts/post.py --check ;;
             dry-run) python scripts/post.py --dry-run ;;
             post)    python scripts/post.py ;;
+            yt-kids) python scripts/post.py --yt-kids ;;
             report)  if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then python scripts/play.py stats || true; fi; python scripts/report.py ;;
             play-check) python scripts/play.py check ;;
             play-listing) python scripts/play.py listing ;;

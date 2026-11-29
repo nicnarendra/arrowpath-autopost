@@ -270,7 +270,33 @@ def check():
     return ok
 
 
+def yt_kids():
+    """List every posted YouTube Short's made-for-kids status and set it to not-for-kids where needed."""
+    tok = yt_token(); guard_channel(tok); ok = True
+    for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()):
+        pj = d / "post.json"
+        if not pj.exists(): continue
+        vid = json.loads(pj.read_text()).get("results", {}).get("youtube", {}).get("id")
+        if not vid: continue
+        r = requests.get(f"{YT}/videos", params={"part": "status", "id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        items = r.json().get("items", []) if r.status_code == 200 else []
+        if not items:
+            log(f"{d.name}: {vid} not readable ({r.status_code} {r.text[:150]})"); ok = False; continue
+        st = items[0]["status"]
+        log(f"{d.name}: {vid} madeForKids={st.get('madeForKids')} selfDeclared={st.get('selfDeclaredMadeForKids')} privacy={st.get('privacyStatus')}")
+        if st.get("madeForKids") or st.get("selfDeclaredMadeForKids"):
+            body = {"id": vid, "status": {"privacyStatus": st.get("privacyStatus", "public"), "selfDeclaredMadeForKids": False,
+                                          "embeddable": st.get("embeddable", True), "publicStatsViewable": st.get("publicStatsViewable", True)}}
+            u = requests.put(f"{YT}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"},
+                             data=json.dumps(body), timeout=30)
+            log(f"   -> set not-for-kids: {u.status_code} {'' if u.status_code == 200 else u.text[:200]}")
+            ok = ok and u.status_code == 200
+    return ok
+
+
 def main():
+    if "--yt-kids" in sys.argv:
+        sys.exit(0 if yt_kids() else 1)
     if "--check" in sys.argv:
         sys.exit(0 if check() else 1)
     dry = "--dry-run" in sys.argv
