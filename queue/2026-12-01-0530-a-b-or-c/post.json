@@ -1,0 +1,42 @@
+{
+  "publish_at": "2026-12-01T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "plan-a2-a-b-or-c",
+  "plan_code": "A2",
+  "hook": "Tap the wrong arrow and you lose a heart. A, B or C? Answer before the end 👇",
+  "render": {
+    "duration": 15.88,
+    "segments": [
+      {
+        "kind": "play",
+        "arrows": 12,
+        "dur": 12.95
+      }
+    ]
+  },
+  "youtube": {
+    "title": "A, B or C? Wrong tap costs a heart #shorts",
+    "description": "Tap the wrong arrow and you lose a heart. A, B or C? Answer before the end 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Search \"Arrow Path\" on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game",
+      "puzzle challenge"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Tap the wrong arrow and you lose a heart. A, B or C? Answer before the end 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Tap the wrong arrow and you lose a heart. A, B or C? Answer before the end 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

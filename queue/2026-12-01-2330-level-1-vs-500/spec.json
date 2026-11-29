@@ -1,0 +1,123 @@
+{
+ "seed": 30333,
+ "voice": "am_michael",
+ "voiceSpeed": 1.05,
+ "segments": [
+  {
+   "kind": "play",
+   "dark": false,
+   "top": 430,
+   "bottom": 1600,
+   "title": "Level *1*",
+   "gen": {
+    "cols": 4,
+    "rows": 5,
+    "minLen": 2,
+    "maxLen": 4,
+    "fill": 0.8,
+    "minFree": 1,
+    "maxFree": 3
+   },
+   "script": [
+    {
+     "wait": 0.9
+    },
+    {
+     "clear": true,
+     "from": 0.32,
+     "to": 0.22
+    },
+    {
+     "wait": 0.5
+    }
+   ],
+   "texts": [
+    {
+     "from": 0.0,
+     "to": 99,
+     "text": "Level *1*: easy"
+    }
+   ]
+  },
+  {
+   "kind": "play",
+   "dark": true,
+   "top": 430,
+   "bottom": 1600,
+   "title": "Level *500*",
+   "gen": {
+    "cols": 11,
+    "rows": 15,
+    "minLen": 3,
+    "maxLen": 6,
+    "minFree": 1,
+    "maxFree": 4
+   },
+   "script": [
+    {
+     "wait": 2.6
+    },
+    {
+     "hint": true,
+     "hold": 0.9
+    },
+    {
+     "tap": "hinted",
+     "after": 0.5
+    },
+    {
+     "clear": true,
+     "from": 0.18,
+     "to": 0.055,
+     "accel": 0.9
+    },
+    {
+     "end": true,
+     "hold": 1.2
+    }
+   ],
+   "texts": [
+    {
+     "from": 0.0,
+     "to": 3.0,
+     "text": "Level *500*: find the first move"
+    },
+    {
+     "from": 3.0,
+     "to": 99,
+     "text": "Which level are *you* on?"
+    }
+   ]
+  },
+  {
+   "kind": "brand",
+   "dur": 2.4,
+   "line": "Easy at level 1. Not at level 500.",
+   "cta": "Search \"Arrow Path\" on Google Play"
+  }
+ ],
+ "vo": [
+  {
+   "seg": 0,
+   "t": 0.1,
+   "text": "Level one versus level five hundred.",
+   "caption": "Level 1 vs level 500."
+  },
+  {
+   "seg": 1,
+   "t": 0.15,
+   "text": "Level five hundred. Where do you even start?",
+   "caption": "Level 500. Where do you even start?"
+  },
+  {
+   "seg": 1,
+   "t": 3.3,
+   "text": "Which level are you on? Tell me below."
+  },
+  {
+   "seg": 2,
+   "t": 0.25,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "publish_at": "2026-12-01T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "plan-a3-level-1-vs-500",
+  "plan_code": "A3",
+  "hook": "Level 1 vs level 500. Which level are you on? 👇",
+  "render": {
+    "duration": 14.79,
+    "segments": [
+      {
+        "kind": "play",
+        "arrows": 6,
+        "dur": 3.44
+      },
+      {
+        "kind": "play",
+        "arrows": 30,
+        "dur": 8.23
+      }
+    ]
+  },
+  "youtube": {
+    "title": "Level 1 vs Level 500 😳 #shorts",
+    "description": "Level 1 vs level 500. Which level are you on? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Search \"Arrow Path\" on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game",
+      "puzzle challenge"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Level 1 vs level 500. Which level are you on? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Level 1 vs level 500. Which level are you on? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}

@@ -1,0 +1,20 @@
+{
+  "duration": 16.11,
+  "segments": [
+    {
+      "kind": "play",
+      "arrows": 40,
+      "dur": 4.86
+    },
+    {
+      "kind": "play",
+      "arrows": 37,
+      "dur": 3.32
+    },
+    {
+      "kind": "play",
+      "arrows": 45,
+      "dur": 4.93
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+ "seed": 30555,
+ "voice": "af_heart",
+ "voiceSpeed": 1.07,
+ "segments": [
+  {
+   "kind": "play",
+   "dark": true,
+   "top": 430,
+   "bottom": 1500,
+   "title": "Beat my time",
+   "gen": {
+    "cols": 10,
+    "rows": 13,
+    "minLen": 3,
+    "maxLen": 6,
+    "minFree": 1,
+    "maxFree": 4
+   },
+   "script": [
+    {
+     "wait": 1.8
+    },
+    {
+     "clear": true,
+     "from": 0.55,
+     "to": 0.28,
+     "accel": 0.95
+    },
+    {
+     "end": true,
+     "hold": 1.6
+    }
+   ],
+   "texts": [
+    {
+     "from": 0.0,
+     "to": 99,
+     "text": "I cleared this in *8.2s*. Beat it."
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "timer",
+     "from": 2.3,
+     "to": 99,
+     "stop": 10.46,
+     "label": "TIME"
+    }
+   ]
+  },
+  {
+   "kind": "brand",
+   "dur": 2.4,
+   "line": "No timer in the game. Just you and the board.",
+   "cta": "Search \"Arrow Path\" on Google Play"
+  }
+ ],
+ "vo": [
+  {
+   "seg": 0,
+   "t": 0.1,
+   "text": "I cleared this in eight point two seconds. Beat it.",
+   "caption": "I cleared this in 8.2 seconds. Beat it."
+  },
+  {
+   "seg": 0,
+   "t": 10.85,
+   "text": "Comment your time."
+  },
+  {
+   "seg": 1,
+   "t": 0.25,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ],
+ "post": {
+  "code": "A5",
+  "date": "2026-12-02",
+  "slot": "23:30",
+  "name": "beat-my-time",
+  "yt_title": "I cleared this in 8.2 seconds. Beat it ⏱",
+  "text": "I cleared this board in 8.2 seconds. Beat it and comment your time 👇"
+ }
+}

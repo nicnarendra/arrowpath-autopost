@@ -1,0 +1,147 @@
+{
+ "seed": 30222,
+ "voice": "af_bella",
+ "voiceSpeed": 1.08,
+ "segments": [
+  {
+   "kind": "play",
+   "dark": false,
+   "top": 430,
+   "bottom": 1600,
+   "title": "*A*, *B* or *C*?",
+   "gen": {
+    "cols": 8,
+    "rows": 10,
+    "minFree": 1,
+    "maxFree": 1
+   },
+   "badgesAuto": true,
+   "badgeLabels": [
+    "A",
+    "B",
+    "C"
+   ],
+   "badgesUntil": 99,
+   "script": [
+    {
+     "wait": 6.0
+    },
+    {
+     "wrong": true,
+     "nth": 0,
+     "after": 1.0
+    },
+    {
+     "wrong": true,
+     "nth": 1,
+     "after": 1.0
+    },
+    {
+     "hint": true,
+     "hold": 0.1
+    },
+    {
+     "tap": "hinted",
+     "after": 1.4
+    },
+    {
+     "clear": true,
+     "from": 0.24,
+     "to": 0.09,
+     "accel": 0.88
+    },
+    {
+     "end": true,
+     "hold": 1.1
+    }
+   ],
+   "texts": [
+    {
+     "from": 0.0,
+     "to": 2.4,
+     "text": "Wrong tap = lose a *heart*"
+    },
+    {
+     "from": 2.4,
+     "to": 6.5,
+     "text": "*A*, *B* or *C*? Answer now"
+    },
+    {
+     "from": 6.5,
+     "to": 7.5,
+     "text": "*Blocked.*"
+    },
+    {
+     "from": 7.5,
+     "to": 8.5,
+     "text": "*Blocked* again…"
+    },
+    {
+     "from": 8.5,
+     "to": 99,
+     "text": "Did you get it *right*?"
+    }
+   ],
+   "overlays": [
+    {
+     "kind": "count",
+     "from": 2.5,
+     "to": 6.5,
+     "label": "Comment A, B or C"
+    },
+    {
+     "kind": "stamp",
+     "text": "It's {answer}!",
+     "from": 8.6,
+     "to": 10.2,
+     "y": 1790,
+     "size": 90,
+     "bg": "#409f85",
+     "rot": 0
+    }
+   ]
+  },
+  {
+   "kind": "brand",
+   "dur": 2.4,
+   "line": "A calm arrow puzzle. Free on Android.",
+   "cta": "Search \"Arrow Path\" on Google Play"
+  }
+ ],
+ "vo": [
+  {
+   "seg": 0,
+   "t": 0.1,
+   "text": "Tap the wrong one, and you lose a heart."
+  },
+  {
+   "seg": 0,
+   "t": 2.5,
+   "text": "A, B, or C? Answer before the end."
+  },
+  {
+   "seg": 0,
+   "t": 8.7,
+   "text": "It was {answer}!",
+   "answers": [
+    "A",
+    "B",
+    "C"
+   ],
+   "caption": "It was {answer}!"
+  },
+  {
+   "seg": 1,
+   "t": 0.25,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ],
+ "post": {
+  "code": "A2",
+  "date": "2026-12-01",
+  "slot": "05:30",
+  "name": "a-b-or-c",
+  "yt_title": "A, B or C? Wrong tap costs a heart",
+  "text": "Tap the wrong arrow and you lose a heart. A, B or C? Answer before the end 👇"
+ }
+}

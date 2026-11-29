@@ -1,0 +1,34 @@
+{
+  "publish_at": "2026-12-02T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "plan-a4-stickman-2am",
+  "plan_code": "A4",
+  "hook": "Me at 2 AM: just one more level. Tag someone who does this 👇",
+  "render": {
+    "duration": 22.33,
+    "source": "studio/stickman/two-am"
+  },
+  "youtube": {
+    "title": "Me at 2 AM: just one more level 😅 #shorts",
+    "description": "Me at 2 AM: just one more level. Tag someone who does this 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Search \"Arrow Path\" on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "one more level",
+      "mobile game",
+      "android game",
+      "relatable"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Me at 2 AM: just one more level. Tag someone who does this 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Me at 2 AM: just one more level. Tag someone who does this 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+  "hold": true
+}

@@ -44,12 +44,12 @@ function solveOrder(arrows) {
 function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 function generate(R, opts = {}) {
-  let { cols = 8, rows = 10, minLen = 4, maxLen = 11, fill = 0.86, minFree = 1, maxFree = 2, turn = 0.42 } = opts;
+  let { cols = 8, rows = 10, minLen = 4, maxLen = 11, fill = 0.86, minFree = 1, maxFree = 2, turn = 0.42, tries: maxTries = 900 } = opts;
   for (let attempt = 0; attempt < 12000; attempt++) {
     if (attempt && attempt % 2000 === 0) fill = Math.max(0.6, fill - 0.04); // relax density if a board is hard to find
     const grid = Array.from({ length: rows }, () => Array(cols).fill(-1)), arrows = [];
     let filled = 0, tries = 0;
-    while (filled < fill * cols * rows && tries++ < 900) {
+    while (filled < fill * cols * rows && tries++ < maxTries) {
       const sx = Math.floor(R() * cols), sy = Math.floor(R() * rows); if (grid[sy][sx] >= 0) continue;
       const len = minLen + Math.floor(R() * (maxLen - minLen + 1));
       const pts = [[sx, sy]], used = new Set([sx + ',' + sy]); let d = Math.floor(R() * 4);
@@ -300,14 +300,14 @@ function buildPlay(seg, R) {
       const bl = a.blocked.find(b => t >= b && t < b + 0.45); if (bl != null) { col = C.pink; dx += Math.sin((t - bl) * 55) * fit * 0.06 * (1 - (t - bl) / 0.45); }
       ctx.save(); ctx.translate(dx, dy); drawArrow(ctx, pts.map(P), fit, col, alpha); ctx.restore();
     }
-    if (seg.badges && t >= (seg.badgesFrom ?? 0) && t < (seg.badgesUntil ?? 1e9)) seg.badges.forEach((id, i) => { const a = arrows.find(x => x.id === id); if (!a || (a.flyAt != null && t > a.flyAt)) return; const m = a.points[Math.floor((a.points.length - 1) / 2)]; const [x, y] = P(m); const k = ease((t - (seg.badgesFrom ?? 0)) / 0.25); ctx.save(); ctx.beginPath(); ctx.arc(x, y, 0.42 * fit * (0.6 + 0.4 * k), 0, Math.PI * 2); ctx.fillStyle = '#ff9f1c'; ctx.fill(); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(0.52 * fit)}px AB, DJ`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(i + 1), x, y + 2); ctx.restore(); });
+    if (seg.badges && t >= (seg.badgesFrom ?? 0) && t < (seg.badgesUntil ?? 1e9)) seg.badges.forEach((id, i) => { const a = arrows.find(x => x.id === id); if (!a || (a.flyAt != null && t > a.flyAt)) return; const m = a.points[Math.floor((a.points.length - 1) / 2)]; const [x, y] = P(m); const k = ease((t - (seg.badgesFrom ?? 0)) / 0.25); ctx.save(); ctx.beginPath(); ctx.arc(x, y, 0.42 * fit * (0.6 + 0.4 * k), 0, Math.PI * 2); ctx.fillStyle = '#ff9f1c'; ctx.fill(); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.round(0.52 * fit)}px AB, DJ`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText((seg.badgeLabels?.[i] ?? String(i + 1)), x, y + 2); ctx.restore(); });
     for (const tp of taps) { const k = (t - tp.t + 0.1) / 0.5; if (k < 0 || k > 1) continue; const [x, y] = P(tp.a.points.at(-1)); ctx.save(); ctx.globalAlpha = 0.5 * (1 - k); ctx.beginPath(); ctx.arc(x, y, fit * (0.3 + 0.55 * k), 0, Math.PI * 2); ctx.lineWidth = fit * 0.06; ctx.strokeStyle = tp.a.blocked.includes(tp.t) ? C.pink : C.mint; ctx.stroke(); ctx.restore(); }
     ctx.restore();
     if (endAt != null && t >= endAt) { const k = ease((t - endAt) / 0.35); ctx.save(); ctx.globalAlpha = k; const my = cardY + cardH / 2;
       ctx.beginPath(); ctx.arc(W / 2, my - 60, 90 * (0.7 + 0.3 * k), 0, Math.PI * 2); ctx.fillStyle = C.mint; ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(W / 2 - 40, my - 58); ctx.lineTo(W / 2 - 8, my - 26); ctx.lineTo(W / 2 + 46, my - 92); ctx.stroke();
       ctx.font = 'bold 76px AB, DJ'; ctx.fillStyle = INKC; ctx.textAlign = 'center'; ctx.fillText(seg.win || 'Board cleared!', W / 2, my + 120); ctx.restore(); }
-    for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { const txt = (o.text || '').replace('{answer}', seg.answer ?? ''); if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label, o.y ?? 1790); else if (o.kind === 'timer') timerTag(ctx, Math.min(t, o.stop ?? 1e9) - o.from, o.label); else if (o.kind === 'stamp') stamp(ctx, txt, t - o.from, o); else captionBox(ctx, txt, o.pos || 'mid', ease((t - o.from) / 0.15), o.style); }
+    for (const o of seg.overlays || []) if (t >= o.from && t < o.to) { const txt = (o.text || '').replace('{answer}', seg.badgeLabels?.[(seg.answer ?? 1) - 1] ?? seg.answer ?? ''); if (o.kind === 'count') countBubble(ctx, Math.ceil(o.to - t), o.label, o.y ?? 1790); else if (o.kind === 'timer') timerTag(ctx, Math.min(t, o.stop ?? 1e9) - o.from, o.label); else if (o.kind === 'stamp') stamp(ctx, txt, t - o.from, o); else captionBox(ctx, txt, o.pos || 'mid', ease((t - o.from) / 0.15), o.style); }
   }
   const draw2 = (ctx, t) => { const b = seg.shake === false ? null : taps.find(x => x.a.blocked.includes(x.t) && t >= x.t && t < x.t + 0.35); if (b) { const k = 1 - (t - b.t) / 0.35; ctx.save(); ctx.translate(Math.sin(t * 90) * 16 * k, Math.cos(t * 70) * 10 * k); draw(ctx, t); ctx.restore(); if (t - b.t < 0.12) { ctx.fillStyle = 'rgba(255,60,80,0.18)'; ctx.fillRect(0, 0, W, H); } } else draw(ctx, t); };
   return { dur, draw: draw2, sfx, total, answer: seg.answer ?? null };
@@ -363,7 +363,7 @@ const VO = spec.vo || []; let voDur = {};
 if (VO.length) {
   const lf = path.join(outDir, 'vo-lines.json'); const vd = path.join(outDir, 'vo');
   const lines = []; VO.forEach((v, i) => { const base = { voice: v.voice || spec.voice || 'af_heart', speed: v.speed || spec.voiceSpeed || 1.05 };
-    if (v.text.includes('{answer}')) for (const n of [1, 2, 3]) lines.push({ id: `l${i}_${n}`, text: v.text.replace('{answer}', ['one', 'two', 'three'][n - 1]), ...base });
+    if (v.text.includes('{answer}')) for (const n of [1, 2, 3]) lines.push({ id: `l${i}_${n}`, text: v.text.replace('{answer}', (v.answers || ['one', 'two', 'three'])[n - 1]), ...base });
     else lines.push({ id: 'l' + i, text: v.text, ...base }); });
   fs.writeFileSync(lf, JSON.stringify(lines));
   const r = spawnSync('python3', [path.join(HERE, 'vo.py'), lf, vd], { encoding: 'utf8', env: { ...process.env, KOKORO_DIR: process.env.KOKORO_DIR || ['/home/claude/tts', path.join(os.homedir(), '.cache/kokoro')].find(d => fs.existsSync(path.join(d, 'kokoro-v1.0.onnx'))) || '/home/claude/tts' } });
@@ -381,8 +381,28 @@ for (const [si, seg] of spec.segments.entries()) {
   p.start = T; T += p.dur; parts.push(p);
 }
 const DUR = T;
+// burned-in Shorts captions: 3 words at a time, timed across each voice line, numbers in gold (retention rules)
+const CAPS = [];
+if (spec.captions !== false) for (const [i, v] of VO.entries()) {
+  const part = parts[v.seg], seg = spec.segments[v.seg]; if (!part || seg.kind === 'brand' || seg.kind === 'clip') continue;
+  const id = v.text.includes('{answer}') ? `l${i}_${part.answer || 1}` : 'l' + i; const d = voDur[id]; if (!d) continue;
+  const words = (v.caption || v.text).replace('{answer}', seg.badgeLabels?.[(part.answer || 1) - 1] ?? String(part.answer || 1)).split(/\s+/).filter(Boolean);
+  const groups = []; for (let k = 0; k < words.length; k += 3) groups.push(words.slice(k, k + 3).join(' '));
+  const tot = groups.reduce((a, g) => a + g.length + 2, 0); let t0 = part.start + (v.t || 0);
+  for (const g of groups) { const gd = d * (g.length + 2) / tot; CAPS.push({ s: t0, e: t0 + gd, text: g, seg: v.seg }); t0 += gd; }
+}
+function capBusy(seg, lt) { return (seg.overlays || []).some(o => lt >= o.from && lt < o.to && ((o.kind === 'count' && (o.y ?? 1790) > 1600) || (o.kind === 'stamp' && (o.y ?? 1000) > 1550))); }
+function drawCap(ctx, t) {
+  const c = CAPS.find(c => t >= c.s && t < c.e); if (!c) return; const part = parts[c.seg], seg = spec.segments[c.seg]; if (capBusy(seg, t - part.start)) return;
+  const k = Math.min(1, (t - c.s) / 0.08), sc = 0.82 + 0.18 * ease(k); const Y = seg.capY ?? spec.capY ?? 1720;
+  ctx.save(); ctx.translate(W / 2, Y); ctx.scale(sc, sc); ctx.font = 'bold 78px AB, DJ'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const parts2 = c.text.toUpperCase().split(/(\s+)/); const w = ctx.measureText(c.text.toUpperCase()).width; if (w > 880) ctx.scale(880 / w, 880 / w); let x = -w / 2;
+  rr(ctx, -w / 2 - 34, -62, w + 68, 124, 30); ctx.fillStyle = 'rgba(10,12,28,0.88)'; ctx.fill();
+  for (const p of parts2) { const num = /[0-9%]/.test(p); ctx.fillStyle = num ? '#ffc93c' : '#ffffff'; ctx.fillText(p, x, 4); x += ctx.measureText(p).width; }
+  ctx.restore();
+}
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
-const drawAt = (t) => { const p = parts.find(q => t < q.start + q.dur) || parts.at(-1); p.draw(ctx, t - p.start); };
+const drawAt = (t) => { const p = parts.find(q => t < q.start + q.dur) || parts.at(-1); p.draw(ctx, t - p.start); drawCap(ctx, t); };
 if (stillsArg) { for (const t of stillsArg.split(',').map(Number)) { drawAt(t); fs.writeFileSync(path.join(outDir, `st-${t.toFixed(1)}.png`), canvas.toBuffer('image/png')); } parts.forEach(p => p.cleanup?.()); process.exit(0); }
 const pic = path.join(outDir, 'picture.mp4');
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-tune', 'animation', '-crf', '15', '-pix_fmt', 'yuv420p', pic], { stdio: ['pipe', 'inherit', 'inherit'] });

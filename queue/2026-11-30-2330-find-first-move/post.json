@@ -1,0 +1,42 @@
+{
+  "publish_at": "2026-11-30T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "plan-a1-find-first-move",
+  "plan_code": "A1",
+  "hook": "Only 3% find the first move. You get 3 seconds. Did you get it? Be honest 👇",
+  "render": {
+    "duration": 13.25,
+    "segments": [
+      {
+        "kind": "play",
+        "arrows": 15,
+        "dur": 10.38
+      }
+    ]
+  },
+  "youtube": {
+    "title": "Only 3% find the first move (3 seconds) #shorts",
+    "description": "Only 3% find the first move. You get 3 seconds. Did you get it? Be honest 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear, free every arrow and clear the board. Search \"Arrow Path\" on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "tap away",
+      "arrow escape",
+      "mobile game",
+      "android game",
+      "puzzle challenge"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Only 3% find the first move. You get 3 seconds. Did you get it? Be honest 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Only 3% find the first move. You get 3 seconds. Did you get it? Be honest 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true
+}
