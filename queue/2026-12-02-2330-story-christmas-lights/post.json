@@ -1,0 +1,34 @@
+{
+  "publish_at": "2026-12-02T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-s7-story-christmas-lights",
+  "plan_code": "S7",
+  "hook": "Every December, the same fight: pull the wrong strand and the knot gets tighter. Find the one end that's free. How long did your lights take this year? 👇",
+  "render": {
+    "duration": 22.0,
+    "source": "studio/stickman/lights"
+  },
+  "youtube": {
+    "title": "Every December, the same fight 🎄 #shorts",
+    "description": "Every December, the same fight: pull the wrong strand and the knot gets tighter. Find the one end that's free. How long did your lights take this year? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "funny",
+      "relatable",
+      "mobile game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Every December, the same fight: pull the wrong strand and the knot gets tighter. Find the one end that's free. How long did your lights take this year? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Every December, the same fight: pull the wrong strand and the knot gets tighter. Find the one end that's free. How long did your lights take this year? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+  "hold": true
+}
