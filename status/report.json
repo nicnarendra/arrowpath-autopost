@@ -3,7 +3,7 @@
     "video": "2026-11-25-ap001",
     "published": "2026-11-25T19:00:00+05:30",
     "youtube": {
-      "views": 21,
+      "views": 22,
       "likes": 1,
       "comments": 1,
       "privacy": "public"
@@ -13,8 +13,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 3,
-      "fb_reels_total_plays": 3
+      "blue_reels_play_count": 4,
+      "fb_reels_total_plays": 4
     },
     "instagram": {
       "reach": 111,
@@ -39,8 +39,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 2,
-      "fb_reels_total_plays": 2
+      "blue_reels_play_count": 3,
+      "fb_reels_total_plays": 3
     },
     "instagram": {
       "reach": 41,
@@ -65,11 +65,11 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 2
     },
     "instagram": {
-      "reach": 105,
+      "reach": 106,
       "views": 121,
       "likes": 3,
       "comments": 1,
@@ -95,12 +95,12 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 101,
-      "views": 109,
+      "reach": 102,
+      "views": 111,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -109,11 +109,45 @@
   },
   {
     "video": "2026-11-28-2330-only-3-percent",
-    "published": "2026-11-28T23:30:00+05:30"
+    "published": "2026-11-28T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 2
+    },
+    "instagram": {
+      "reach": 101,
+      "views": 106,
+      "likes": 3,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-11-29-0530-brain-age",
-    "published": "2026-11-29T05:30:00+05:30"
+    "published": "2026-11-29T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 2,
+      "fb_reels_total_plays": 5
+    }
   },
   {
     "video": "2026-11-29-2330-stickman-earphones",
