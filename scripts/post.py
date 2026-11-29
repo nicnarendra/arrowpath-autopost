@@ -287,6 +287,15 @@ def yt_channel_settings(apply=False):
     log("apply:", u.status_code, "" if u.status_code == 200 else u.text[:300]); return u.status_code == 200
 
 
+def fb_about():
+    """Set the Facebook Page About text and website from config/facebook_page.json."""
+    m = meta_ids(); want = json.loads((ROOT / "config" / "facebook_page.json").read_text())
+    r = requests.post(f"{GRAPH}/{m['page']}", data={**want, "access_token": m["tok"]}, timeout=30)
+    log("facebook about:", r.status_code, r.text[:300])
+    g = requests.get(f"{GRAPH}/{m['page']}", params={"fields": "about,website", "access_token": m["tok"]}, timeout=30).json()
+    log("now:", json.dumps(g, ensure_ascii=False)[:400]); return r.status_code == 200
+
+
 def yt_kids():
     """List every posted YouTube Short's made-for-kids status and set it to not-for-kids where needed."""
     tok = yt_token(); guard_channel(tok); ok = True
@@ -314,6 +323,8 @@ def yt_kids():
 def main():
     if "--yt-channel" in sys.argv:
         sys.exit(0 if yt_channel_settings("--apply" in sys.argv) else 1)
+    if "--fb-about" in sys.argv:
+        sys.exit(0 if fb_about() else 1)
     if "--yt-kids" in sys.argv:
         sys.exit(0 if yt_kids() else 1)
     if "--check" in sys.argv:
