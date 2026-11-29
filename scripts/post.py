@@ -296,6 +296,20 @@ def fb_about():
     log("now:", json.dumps(g, ensure_ascii=False)[:400]); return r.status_code == 200
 
 
+def verify_profiles():
+    """Read back the public profile settings: YouTube channel audience + links text, Instagram bio, Facebook about."""
+    tok = yt_token(); cid, title = guard_channel(tok)
+    r = requests.get(f"{YT}/channels", params={"part": "status,brandingSettings,snippet", "id": cid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30).json()["items"][0]
+    log("YT channel:", title, "| madeForKids:", r["status"].get("madeForKids"), "| selfDeclaredMadeForKids:", r["status"].get("selfDeclaredMadeForKids"),
+        "| country:", r["snippet"].get("country"), "| handle:", r["snippet"].get("customUrl"))
+    m = meta_ids()
+    if m.get("ig"):
+        ig = requests.get(f"{GRAPH}/{m['ig']}", params={"fields": "username,biography,website", "access_token": m["tok"]}, timeout=30).json()
+        log("IG:", json.dumps(ig, ensure_ascii=False))
+    fb = requests.get(f"{GRAPH}/{m['page']}", params={"fields": "name,about,website,category", "access_token": m["tok"]}, timeout=30).json()
+    log("FB:", json.dumps(fb, ensure_ascii=False)); return True
+
+
 def yt_kids():
     """List every posted YouTube Short's made-for-kids status and set it to not-for-kids where needed."""
     tok = yt_token(); guard_channel(tok); ok = True
@@ -323,6 +337,8 @@ def yt_kids():
 def main():
     if "--yt-channel" in sys.argv:
         sys.exit(0 if yt_channel_settings("--apply" in sys.argv) else 1)
+    if "--verify" in sys.argv:
+        sys.exit(0 if verify_profiles() else 1)
     if "--fb-about" in sys.argv:
         sys.exit(0 if fb_about() else 1)
     if "--yt-kids" in sys.argv:
