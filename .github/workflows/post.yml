@@ -12,6 +12,9 @@ on:
     # Daily 9:00 AM IST performance report, with a backup at 9:45 AM IST
     - cron: "30 3 * * *"
     - cron: "15 4 * * *"
+  # Apply channel description/keywords and the Facebook About text whenever they change
+  push:
+    paths: ["config/youtube_channel.json", "config/facebook_page.json"]
   workflow_dispatch:
     inputs:
       mode:
@@ -47,6 +50,7 @@ jobs:
       - name: Run
         run: |
           MODE="${{ github.event.inputs.mode }}"
+          if [ -z "$MODE" ] && [ "${{ github.event_name }}" = "push" ]; then MODE=profiles; fi
           if [ -z "$MODE" ]; then
             case "${{ github.event.schedule }}" in "30 3 * * *"|"15 4 * * *") MODE=report ;; *) MODE=post ;; esac
           fi
@@ -59,6 +63,7 @@ jobs:
             yt-channel) python scripts/post.py --yt-channel ;;
             yt-channel-apply) python scripts/post.py --yt-channel --apply ;;
             fb-about) python scripts/post.py --fb-about ;;
+            profiles) python scripts/post.py --yt-channel --apply; python scripts/post.py --fb-about ;;
             verify) python scripts/post.py --verify ;;
             report)  if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then python scripts/play.py stats || true; fi; python scripts/report.py ;;
             play-check) python scripts/play.py check ;;
