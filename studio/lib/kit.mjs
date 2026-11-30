@@ -26,11 +26,11 @@ export async function kit(sceneUrl, { lead = 0.3, tail = 1.8 } = {}) {
     flush(); cues.forEach((c, i) => { const nx = cues[i + 1]; c.end = Math.min(nx ? nx.start - 0.02 : c.end + 0.8, c.end + 0.6); }); return cues; })();
   const dir = new URL('./', sceneUrl).pathname;
 
-  async function run(SCENES, { end, disclaimer } = {}) {
+  async function run(SCENES, { end, disclaimer, bg, caption } = {}) {
     const { text, paper, pop, ramp, ss, lerp, clamp } = R;
     const last = SEG.length - 1, GREEN = '#2f9a5a', GREY = '#9aa0a6';
     function drawFrame(ctx, t) {
-      paper(ctx);
+      if (bg) bg(ctx, t); else paper(ctx);
       let idx = 0; for (let i = 0; i < SCENES.length; i++) if (t >= SCENES[i][0]) idx = i;
       const [t0, fn] = SCENES[idx]; const k = idx ? ss((t - t0) / 0.18) : 1;
       ctx.save(); ctx.globalAlpha = k; ctx.translate(0, (1 - k) * 30); fn(ctx, t); ctx.restore();
@@ -38,7 +38,7 @@ export async function kit(sceneUrl, { lead = 0.3, tail = 1.8 } = {}) {
       if (end && t > E(last) - 1.2) { const kk = pop(t, E(last) - 1.2, 0.4); text(ctx, end, 540, 1420, { size: 70, c: GREEN, alpha: clamp(kk * 2), scale: lerp(0.7, 1, kk) }); }
       if (disclaimer && t > E(last) + 0.3) text(ctx, disclaimer, 540, 1490, { size: 40, c: GREY, weight: 'normal', alpha: ramp(t, E(last) + 0.3, 0.3) });
       const c = CUES.find(c => t >= c.start - 0.05 && t <= c.end);
-      if (c) text(ctx, c.text, 540, 1565, { size: 76, c: '#2b2b2b', weight: 'bold' });
+      if (c) { if (caption) caption(ctx, c, t); else if (caption !== false) text(ctx, c.text, 540, 1565, { size: 76, c: '#2b2b2b', weight: 'bold' }); }
     }
     const canvas = createCanvas(W, H); const ctx = canvas.getContext('2d');
     const args = process.argv.slice(2);
@@ -51,5 +51,5 @@ export async function kit(sceneUrl, { lead = 0.3, tail = 1.8 } = {}) {
     for (let n = 0; n < Math.round(END * FPS); n++) { drawFrame(ctx, n / FPS); const buf = Buffer.from(ctx.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
     ff.stdin.end(); await new Promise(r => ff.on('close', r)); console.log('done', out, END.toFixed(2));
   }
-  return { R, W, H, SEG, WORDS, S, E, at, END, run };
+  return { R, W, H, SEG, WORDS, CUES, S, E, at, END, run };
 }

@@ -13,6 +13,7 @@ const { createCanvas, GlobalFonts, Path2D } = require('@napi-rs/canvas');
 const F = (n) => path.join(HERE, '..', 'assets', 'fonts', n);
 GlobalFonts.registerFromPath(F('Inter-Black.otf'), 'IB'); GlobalFonts.registerFromPath(F('Inter-Bold.otf'), 'IBo');
 GlobalFonts.registerFromPath(F('DejaVuSans-Bold.ttf'), 'DJ');
+GlobalFonts.registerFromPath(F('DejaVuSerif-Italic.ttf'), 'SerifI'); GlobalFonts.registerFromPath(F('DejaVuSerif-Bold.ttf'), 'SerifB');
 
 const [tlPath, out] = process.argv.slice(2);
 const TL = JSON.parse(fs.readFileSync(tlPath, 'utf8'));
@@ -71,6 +72,13 @@ function endCard(ctx, t) { // t from endAt
   ctx.restore();
 }
 
+// documentary style: letterbox, grain, vignette, serif subtitles and lower thirds
+function docLook(ctx, t) { const v = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1250); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(20,12,0,0.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,200,120,0.06)'; ctx.fillRect(0, 0, W, H); let s = Math.floor(t * 30) * 7919; for (let i = 0; i < 900; i++) { s = (s * 1103515245 + 12345) & 0x7fffffff; const x = s % W; s = (s * 1103515245 + 12345) & 0x7fffffff; const y = s % H; ctx.fillStyle = (i % 2) ? 'rgba(0,0,0,0.18)' : 'rgba(255,255,255,0.14)'; ctx.fillRect(x, y, 2, 2); }
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 170); ctx.fillRect(0, H - 250, W, 250); }
+function docCaption(ctx, c, t) { ctx.save(); ctx.font = '50px SerifI, DJ'; ctx.textAlign = 'center'; ctx.fillStyle = '#f3ead8'; const lines = wrap(ctx, c.text, 960); lines.forEach((l, i) => ctx.fillText(l, W / 2, H - 150 + i * 60 - (lines.length - 1) * 30)); ctx.restore(); }
+function lowerThird(ctx, o, t) { const k = ease((t - o.from) / 0.4) * Math.min(1, (o.to - t) / 0.4); ctx.save(); ctx.globalAlpha = k; ctx.font = '64px SerifB, DJ'; const bw = Math.max(ctx.measureText(o.text).width, (ctx.font = '44px SerifI, DJ', ctx.measureText(o.sub || '').width)) + 90; rr(ctx, 50, (o.y || 1420) - 25, bw, 190, 14); ctx.fillStyle = 'rgba(14,10,4,0.78)'; ctx.fill(); ctx.fillStyle = '#e8c27a'; ctx.fillRect(70, o.y || 1420, 6, 150); ctx.fillStyle = '#f3ead8';
+  ctx.font = '64px SerifB, DJ'; ctx.fillText(o.text, 100, (o.y || 1420) + 62); ctx.font = '44px SerifI, DJ'; ctx.fillText(o.sub || '', 100, (o.y || 1420) + 128); ctx.restore(); }
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'qtrle', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const N = Math.round(TL.dur * FPS);
@@ -79,10 +87,13 @@ for (let n = 0; n < N; n++) {
   if (TL.endAt != null && t >= TL.endAt) endCard(ctx, t - TL.endAt);
   else {
     frame(ctx);
+    if (TL.style === 'doc') { docLook(ctx, t); for (const o of TL.texts || []) if (t >= o.from && t < o.to) lowerThird(ctx, o, t); const c = (TL.caps || []).find(c => t >= c.s && t < c.e); if (c) docCaption(ctx, c, t); }
+    else {
     if (TL.badge && t >= TL.badge.from && t < TL.badge.to) badge(ctx, t);
     for (const o of TL.texts || []) if (t >= o.from && t < o.to) textBox(ctx, o, t);
     for (const o of TL.count || []) if (t >= o.from && t < o.to) countdown(ctx, o, t);
     const c = (TL.caps || []).find(c => t >= c.s && t < c.e); if (c) caption(ctx, c, t);
+    }
   }
   const buf = Buffer.from(ctx.getImageData(0, 0, W, H).data.buffer); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
 }

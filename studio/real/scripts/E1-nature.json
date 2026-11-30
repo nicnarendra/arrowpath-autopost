@@ -1,0 +1,97 @@
+{
+ "style": "doc",
+ "frame": null,
+ "voice": "bm_george",
+ "speed": 0.92,
+ "music_vol": 0.13,
+ "takes": [
+  {
+   "level": 23,
+   "actions": [
+    {
+     "wait": 10.2
+    },
+    {
+     "tap": "blocked",
+     "nth": 0,
+     "after": 5.6
+    },
+    {
+     "tap": "free",
+     "after": 1.6
+    },
+    {
+     "clear": true,
+     "gap": 0.28,
+     "accel": 0.92,
+     "min": 0.1,
+     "after": 1.4
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.3,
+   "text": "Here, in the quiet of level twenty-three, we find the common arrow."
+  },
+  {
+   "take": 0,
+   "t": 4.7,
+   "text": "Shy creatures. Not one of them will leave until the path ahead is clear."
+  },
+  {
+   "take": 0,
+   "t": 8.9,
+   "text": "A young player approaches. He taps too soon."
+  },
+  {
+   "take": 0,
+   "t": 12.4,
+   "text": "Patience. The first to leave is always the one with nothing in its way."
+  },
+  {
+   "take": 0,
+   "t": 17.6,
+   "text": "And then, the great migration."
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Arrow Path. Free on Google Play."
+  }
+ ],
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.6,
+   "to": 4.6,
+   "text": "Arrowus communis",
+   "sub": "the common arrow · level 23",
+   "y": 1350
+  },
+  {
+   "take": 0,
+   "from": 17.4,
+   "to": 21.0,
+   "text": "The great migration",
+   "sub": "every arrow, one after another",
+   "y": 1350
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle · No timer · Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "post": {
+  "code": "D1",
+  "date": "2026-12-07",
+  "slot": "05:30",
+  "name": "nature-doc-common-arrow",
+  "yt_title": "The common arrow, in its natural habitat (level 23)",
+  "text": "Here, in the quiet of level 23, we find the common arrow. Shy creatures. Not one will leave until the path ahead is clear. Would you have tapped too soon? 👇"
+ },
+ "cap_words": 7
+}

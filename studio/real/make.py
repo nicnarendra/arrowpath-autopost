@@ -68,8 +68,9 @@ def main():
         t += d
     end = spec.get("end", {"dur": 3.0}); end_at = t; total = t + end["dur"]
     lst = work / "takes.txt"; lst.write_text("".join(f"file 'take{i}.mp4'\n" for i in range(len(spec["takes"]))))
-    FR = spec.get("frame", {"x": 97, "y": 300, "w": 886, "h": 1575})
-    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"tpad=stop_mode=clone:stop_duration={end['dur']},fps={FPS},scale={FR['w']}:{FR['h']},pad=1080:1920:{FR['x']}:{FR['y']}:color=0x10132c,format=yuv420p",
+    FR = spec.get("frame", {"x": 97, "y": 300, "w": 886, "h": 1575})  # null = full screen (e.g. the documentary style)
+    place = f",scale={FR['w']}:{FR['h']},pad=1080:1920:{FR['x']}:{FR['y']}:color=0x10132c" if FR else ""
+    sh("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-vf", f"tpad=stop_mode=clone:stop_duration={end['dur']},fps={FPS}{place},format=yuv420p",
        "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", work / "base.mp4")
     T = lambda take, x: (end_at if take == "end" else starts[take]) + x
     take_end = lambda take: end_at if take == "end" else (starts[take + 1] if take + 1 < len(starts) else end_at)
@@ -82,14 +83,14 @@ def main():
     for i, v in enumerate(vo):
         s0 = T(v["take"], v["t"]); d = durs[f"v{i}"]
         if v["take"] == "end": continue
-        words = (v.get("caption") or v["text"]).split(); groups = [" ".join(words[k:k + 3]) for k in range(0, len(words), 3)]
+        words = (v.get("caption") or v["text"]).split(); gs = spec.get("cap_words", 3); groups = [" ".join(words[k:k + gs]) for k in range(0, len(words), gs)]
         tot = sum(len(g) + 2 for g in groups); x = s0
         for g in groups:
             gd = d * (len(g) + 2) / tot; caps.append({"s": round(x, 3), "e": round(x + gd, 3), "text": g}); x += gd
     # 3) overlay track
     tl = {"dur": total, "endAt": end_at, "caps": caps, "end": end,
           "texts": [{**o, "from": T(o["take"], o["from"]), "to": min(T(o["take"], o["to"]), take_end(o["take"]))} for o in spec.get("texts", [])],
-          "frame": FR, "capY": spec.get("capY", 1500),
+          "frame": FR, "capY": spec.get("capY", 1500), "style": spec.get("style"),
           "count": [{**o, "from": T(o["take"], o["from"]), "to": T(o["take"], o["to"])} for o in spec.get("count", [])],
           "badge": {"from": 0, "to": end_at} if spec.get("badge") else None}
     (work / "timeline.json").write_text(json.dumps(tl, indent=1))

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Build one Arrow Path stickman skit: Kokoro voice -> segments/words timings -> scene render -> mix.
+"""Build one Arrow Path story skit (stickman or any styles/ scene): Kokoro voice -> segments/words timings -> scene render -> mix.
 
-usage: python3 studio/stickman/build.py studio/stickman/<episode> [--voice af_heart] [--speed 1.0] [--stills 1,5,9]
+usage: python3 studio/stickman/build.py studio/stickman/<episode> [--voice af_heart] [--speed 1.0] [--stills 1,5,9] [--gap 0.9]
 The episode folder holds lines.json (one string per voice line) and scene.mjs (uses studio/lib/kit.mjs).
 Writes <episode>/video.mp4 (music bed ducked under the voice, -14 LUFS).
 """
@@ -9,7 +9,8 @@ import json, pathlib, subprocess, sys, wave
 
 HERE = pathlib.Path(__file__).resolve().parent
 STUDIO = HERE.parent
-LEAD, GAP, HOOK_GAP = 0.3, 0.32, 0.45  # seconds: kit lead-in, pause between lines, pause after the hook
+LEAD, GAP, HOOK_GAP = 0.3, 0.32, 0.45
+if "--gap" in sys.argv: GAP = HOOK_GAP = float(sys.argv[sys.argv.index("--gap") + 1])  # seconds: kit lead-in, pause between lines, pause after the hook
 
 
 def arg(name, default):

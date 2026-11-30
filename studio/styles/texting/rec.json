@@ -1,0 +1,1 @@
+{"level": 40, "actions": [{"wait": 1.2}, {"clear": true, "gap": 0.22, "accel": 0.9, "min": 0.09, "after": 0.8}]}

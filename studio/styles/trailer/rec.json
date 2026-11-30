@@ -1,0 +1,1 @@
+{"level": 33, "actions": [{"wait": 0.8}, {"click": "#hint", "after": 0.8}, {"click": "#buy-hint", "after": 1.0}, {"tap": "hinted", "after": 0.4}, {"clear": true, "gap": 0.2, "accel": 0.9, "min": 0.08, "after": 0.8}]}
