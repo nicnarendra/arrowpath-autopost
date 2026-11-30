@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-11-29 13:19 UTC
+Updated 2026-11-30 14:15 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -8,6 +8,21 @@ Updated 2026-11-29 13:19 UTC
 | 2026-11-27-2330-stickman-just-one-level | 1 | 0 | 106 | 121 | 3 | 1 |
 | 2026-11-27-2330-watch-closely | - | - | - | - | - | - |
 | 2026-11-28-0530-stickman-traffic | 1 | 0 | 102 | 111 | 0 | 1 |
-| 2026-11-28-2330-only-3-percent | 0 | 0 | 101 | 106 | 3 | 1 |
-| 2026-11-29-0530-brain-age | 0 | 0 | 47 | 98 | 0 | 2 |
-| 2026-11-29-2330-stickman-earphones | - | - | - | - | - | - |
+| 2026-11-28-2330-only-3-percent | 2 | 0 | 103 | 108 | 3 | 1 |
+| 2026-11-29-0530-brain-age | 0 | 0 | 122 | 142 | 0 | 2 |
+| 2026-11-29-2330-stickman-earphones | 5 | 0 | 136 | 148 | 0 | 1 |
+| 2026-11-30-2330-lost-on-level-12 | - | - | - | - | - | - |
+| 2026-12-01-0530-text-mom-2am | - | - | - | - | - | - |
+| 2026-12-01-2330-story-plane | - | - | - | - | - | - |
+| 2026-12-02-0530-cartoon-free-pip | - | - | - | - | - | - |
+| 2026-12-02-2330-story-christmas-lights | - | - | - | - | - | - |
+| 2026-12-03-0530-pov-no-timer | - | - | - | - | - | - |
+| 2026-12-03-2330-story-laser-vault | - | - | - | - | - | - |
+| 2026-12-04-0530-news-stuck-level-47 | - | - | - | - | - | - |
+| 2026-12-04-2330-story-who-left-first | - | - | - | - | - | - |
+| 2026-12-05-0530-sports-final-one-heart | - | - | - | - | - | - |
+| 2026-12-05-2330-story-grandpa | - | - | - | - | - | - |
+| 2026-12-06-0530-quiz-million-coins | - | - | - | - | - | - |
+| 2026-12-06-2330-story-escape-room | - | - | - | - | - | - |
+| 2026-12-07-0530-trailer-clear-the-board | - | - | - | - | - | - |
+| 2026-12-07-2330-story-monday-list | - | - | - | - | - | - |
