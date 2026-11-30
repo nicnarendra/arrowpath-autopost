@@ -79,6 +79,13 @@ function docLook(ctx, t) { const v = ctx.createRadialGradient(W / 2, H / 2, 500,
 function docCaption(ctx, c, t) { ctx.save(); ctx.font = '50px SerifI, DJ'; ctx.textAlign = 'center'; ctx.fillStyle = '#f3ead8'; const lines = wrap(ctx, c.text, 960); lines.forEach((l, i) => ctx.fillText(l, W / 2, H - 150 + i * 60 - (lines.length - 1) * 30)); ctx.restore(); }
 function lowerThird(ctx, o, t) { const k = ease((t - o.from) / 0.4) * Math.min(1, (o.to - t) / 0.4); ctx.save(); ctx.globalAlpha = k; ctx.font = '64px SerifB, DJ'; const bw = Math.max(ctx.measureText(o.text).width, (ctx.font = '44px SerifI, DJ', ctx.measureText(o.sub || '').width)) + 90; rr(ctx, 50, (o.y || 1420) - 25, bw, 190, 14); ctx.fillStyle = 'rgba(14,10,4,0.78)'; ctx.fill(); ctx.fillStyle = '#e8c27a'; ctx.fillRect(70, o.y || 1420, 6, 150); ctx.fillStyle = '#f3ead8';
   ctx.font = '64px SerifB, DJ'; ctx.fillText(o.text, 100, (o.y || 1420) + 62); ctx.font = '44px SerifI, DJ'; ctx.fillText(o.sub || '', 100, (o.y || 1420) + 128); ctx.restore(); }
+// sports-broadcast style: scoreboard strip in the header, LIVE tag, big replay/stamp words
+function scoreboard(ctx, t) { const sb = TL.scoreboard || {}; ctx.save(); rr(ctx, 30, 40, 1020, 200, 26); ctx.fillStyle = '#0b1d3a'; ctx.fill();
+  rr(ctx, 30, 40, 250, 200, 26); ctx.fillStyle = '#e63946'; ctx.fill(); ctx.font = '50px IB, DJ'; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText(sb.tag || 'FINAL', 155, 122);
+  if (Math.floor(t * 2) % 2 === 0) { ctx.beginPath(); ctx.arc(95, 180, 12, 0, Math.PI * 2); ctx.fill(); } ctx.font = '40px IB, DJ'; ctx.fillText('LIVE', 170, 194);
+  ctx.textAlign = 'left'; ctx.font = '48px IB, DJ'; ctx.fillText(sb.title || 'ARROW PATH CHAMPIONSHIP', 310, 118); ctx.font = '42px IBo, DJ'; ctx.fillStyle = '#ffd166'; ctx.fillText(sb.sub || '', 310, 190); ctx.restore(); }
+function stampWord(ctx, o, t) { const k = back((t - o.from) / 0.3); if (k <= 0) return; ctx.save(); ctx.translate(W / 2, o.y || 900); ctx.rotate(-0.06); ctx.scale(k, k); ctx.font = `${o.size || 130}px IB, DJ`; const w = ctx.measureText(o.text).width + 80;
+  rr(ctx, -w / 2, -95, w, 170, 24); ctx.fillStyle = o.bg || '#ffd166'; ctx.fill(); ctx.fillStyle = o.color || '#0b1d3a'; ctx.textAlign = 'center'; ctx.fillText(o.text, 0, 40); ctx.restore(); }
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
 const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'qtrle', out], { stdio: ['pipe', 'inherit', 'inherit'] });
 const N = Math.round(TL.dur * FPS);
@@ -87,7 +94,8 @@ for (let n = 0; n < N; n++) {
   if (TL.endAt != null && t >= TL.endAt) endCard(ctx, t - TL.endAt);
   else {
     frame(ctx);
-    if (TL.style === 'doc') { docLook(ctx, t); for (const o of TL.texts || []) if (t >= o.from && t < o.to) lowerThird(ctx, o, t); const c = (TL.caps || []).find(c => t >= c.s && t < c.e); if (c) docCaption(ctx, c, t); }
+    if (TL.style === 'sports') { frame(ctx); scoreboard(ctx, t); for (const o of TL.texts || []) if (t >= o.from && t < o.to) stampWord(ctx, o, t); const c = (TL.caps || []).find(c => t >= c.s && t < c.e); if (c) caption(ctx, c, t); }
+    else if (TL.style === 'doc') { docLook(ctx, t); for (const o of TL.texts || []) if (t >= o.from && t < o.to) lowerThird(ctx, o, t); const c = (TL.caps || []).find(c => t >= c.s && t < c.e); if (c) docCaption(ctx, c, t); }
     else {
     if (TL.badge && t >= TL.badge.from && t < TL.badge.to) badge(ctx, t);
     for (const o of TL.texts || []) if (t >= o.from && t < o.to) textBox(ctx, o, t);

@@ -48,6 +48,10 @@ fs.mkdirSync(path.join(out, 'frames'), { recursive: true });
   for (const st of plan.actions) {
     if (st.wait) { await p.waitForTimeout(st.wait * 1000); continue; }
     if (st.mark) { events.push({ t: now(), kind: 'mark', name: st.mark }); continue; }
+    if (st.options) { // screen points (1080x1920) of the free arrow the 'tap free' step will pick, plus the longest blocked ones
+      const all = await arrows(); const fr = all.filter(a => isFree(a, all)).sort((x, y) => y.len - x.len)[0]; const bl = all.filter(a => !isFree(a, all)).sort((x, y) => y.len - x.len).slice(0, st.options - 1);
+      const pt = async (a) => p.evaluate((cell) => { const svg = document.querySelector('#board'); const m = svg.getScreenCTM(); const P = svg.createSVGPoint(); P.x = cell[0]; P.y = cell[1]; const s = P.matrixTransform(m); return [s.x * 1080 / 405, s.y * 1920 / 720]; }, a.cells.at(-1));
+      events.push({ t: now(), kind: 'options', free: { id: fr.id, at: await pt(fr) }, blocked: await Promise.all(bl.map(async a => ({ id: a.id, at: await pt(a) }))) }); continue; }
     if (st.click) { await p.evaluate((sel) => document.querySelector(sel)?.click(), st.click); events.push({ t: now(), kind: st.sound || 'tick', name: st.click }); await p.waitForTimeout((st.after ?? 0.6) * 1000); continue; }
     if (st.tap === 'hinted') {
       const id = await p.evaluate(() => document.querySelector('#arrows g.arrow.hinted')?.id);

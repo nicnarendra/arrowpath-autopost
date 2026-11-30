@@ -1,0 +1,98 @@
+{
+ "style": "sports",
+ "voice": "am_michael",
+ "speed": 1.12,
+ "cap_words": 3,
+ "scoreboard": {
+  "tag": "FINAL",
+  "title": "ARROW PATH CHAMPIONSHIP",
+  "sub": "LEVEL 35 · 1 HEART LEFT"
+ },
+ "takes": [
+  {
+   "level": 35,
+   "hearts": 1,
+   "actions": [
+    {
+     "wait": 8.6
+    },
+    {
+     "tap": "free",
+     "after": 1.0
+    },
+    {
+     "clear": true,
+     "gap": 0.26,
+     "accel": 0.9,
+     "min": 0.09,
+     "after": 1.8
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.2,
+   "text": "Welcome to the final. One heart left, and the whole crowd has gone silent."
+  },
+  {
+   "take": 0,
+   "t": 4.3,
+   "text": "He's looking at the long one. He's going for it. No! He stops!"
+  },
+  {
+   "take": 0,
+   "t": 8.0,
+   "text": "He's found it! The little one, with nothing in its way!"
+  },
+  {
+   "take": 0,
+   "t": 11.2,
+   "text": "And there they go! One after another! What a run!"
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Arrow Path. Free on Google Play. Could you do it with one heart?"
+  }
+ ],
+ "texts": [
+  {
+   "take": 0,
+   "from": 6.6,
+   "to": 7.9,
+   "text": "NO!",
+   "bg": "#e63946",
+   "color": "#fff",
+   "y": 860
+  },
+  {
+   "take": 0,
+   "from": 8.6,
+   "to": 9.9,
+   "text": "FOUND IT!",
+   "y": 860
+  },
+  {
+   "take": 0,
+   "from": "CLEAR",
+   "to": 99,
+   "text": "CHAMPION!",
+   "y": 860
+  }
+ ],
+ "end": {
+  "dur": 4.4,
+  "line": "Calm arrow puzzle · No timer · Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "post": {
+  "code": "F1",
+  "date": "2026-12-05",
+  "slot": "05:30",
+  "name": "sports-final-one-heart",
+  "yt_title": "The Arrow Path final: one heart left 😱",
+  "text": "The Arrow Path Championship final. One heart left, the whole crowd silent... Could you do it with one heart? 👇"
+ }
+}

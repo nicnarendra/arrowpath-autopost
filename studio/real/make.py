@@ -89,8 +89,8 @@ def main():
             gd = d * (len(g) + 2) / tot; caps.append({"s": round(x, 3), "e": round(x + gd, 3), "text": g}); x += gd
     # 3) overlay track
     tl = {"dur": total, "endAt": end_at, "caps": caps, "end": end,
-          "texts": [{**o, "from": T(o["take"], o["from"]), "to": min(T(o["take"], o["to"]), take_end(o["take"]))} for o in spec.get("texts", [])],
-          "frame": FR, "capY": spec.get("capY", 1500), "style": spec.get("style"),
+          "texts": [{**o, "from": T(o["take"], o["from"] if o["from"] != "CLEAR" else next((e["t"] - starts[o["take"]] for e in events if e["kind"] == "cleared"), 0)), "to": min(T(o["take"], o["to"]), take_end(o["take"]))} for o in spec.get("texts", [])],
+          "frame": FR, "capY": spec.get("capY", 1500), "style": spec.get("style"), "scoreboard": spec.get("scoreboard"),
           "count": [{**o, "from": T(o["take"], o["from"]), "to": T(o["take"], o["to"])} for o in spec.get("count", [])],
           "badge": {"from": 0, "to": end_at} if spec.get("badge") else None}
     (work / "timeline.json").write_text(json.dumps(tl, indent=1))
