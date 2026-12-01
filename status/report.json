@@ -161,7 +161,7 @@
     "video": "2026-11-29-2330-stickman-earphones",
     "published": "2026-11-29T23:30:00+05:30",
     "youtube": {
-      "views": 5,
+      "views": 10,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -185,7 +185,29 @@
   },
   {
     "video": "2026-11-30-2330-lost-on-level-12",
-    "published": "2026-11-30T23:30:00+05:30"
+    "published": "2026-11-30T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 27,
+      "views": 25,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-01-0530-text-mom-2am",
@@ -193,7 +215,29 @@
   },
   {
     "video": "2026-12-01-2330-story-plane",
-    "published": "2026-12-01T23:30:00+05:30"
+    "published": "2026-12-01T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 134,
+      "views": 159,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-02-0530-cartoon-free-pip",

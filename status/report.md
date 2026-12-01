@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-11-30 15:20 UTC
+Updated 2026-12-01 21:51 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -10,10 +10,10 @@ Updated 2026-11-30 15:20 UTC
 | 2026-11-28-0530-stickman-traffic | 1 | 0 | 102 | 111 | 0 | 1 |
 | 2026-11-28-2330-only-3-percent | 2 | 0 | 103 | 108 | 3 | 1 |
 | 2026-11-29-0530-brain-age | 0 | 0 | 122 | 142 | 0 | 2 |
-| 2026-11-29-2330-stickman-earphones | 5 | 0 | 136 | 148 | 0 | 1 |
-| 2026-11-30-2330-lost-on-level-12 | - | - | - | - | - | - |
+| 2026-11-29-2330-stickman-earphones | 10 | 0 | 136 | 148 | 0 | 1 |
+| 2026-11-30-2330-lost-on-level-12 | 0 | 0 | 27 | 25 | 1 | 0 |
 | 2026-12-01-0530-text-mom-2am | - | - | - | - | - | - |
-| 2026-12-01-2330-story-plane | - | - | - | - | - | - |
+| 2026-12-01-2330-story-plane | 0 | 0 | 134 | 159 | 1 | 0 |
 | 2026-12-02-0530-cartoon-free-pip | - | - | - | - | - | - |
 | 2026-12-02-2330-story-christmas-lights | - | - | - | - | - | - |
 | 2026-12-03-0530-pov-no-timer | - | - | - | - | - | - |
