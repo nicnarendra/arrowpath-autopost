@@ -161,7 +161,7 @@
     "video": "2026-11-29-2330-stickman-earphones",
     "published": "2026-11-29T23:30:00+05:30",
     "youtube": {
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -231,8 +231,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 134,
-      "views": 159,
+      "reach": 139,
+      "views": 168,
       "likes": 1,
       "comments": 1,
       "saved": 0,
@@ -241,15 +241,81 @@
   },
   {
     "video": "2026-12-02-0530-cartoon-free-pip",
-    "published": "2026-12-02T05:30:00+05:30"
+    "published": "2026-12-02T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
+    },
+    "instagram": {
+      "reach": 109,
+      "views": 118,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-02-2330-story-christmas-lights",
-    "published": "2026-12-02T23:30:00+05:30"
+    "published": "2026-12-02T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 30,
+      "views": 38,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-03-0530-pov-no-timer",
-    "published": "2026-12-03T05:30:00+05:30"
+    "published": "2026-12-03T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 1,
+      "views": 2,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-03-2330-story-laser-vault",
