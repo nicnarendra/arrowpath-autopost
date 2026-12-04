@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-03 03:45 UTC
+Updated 2026-12-04 04:43 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -15,10 +15,10 @@ Updated 2026-12-03 03:45 UTC
 | 2026-12-01-0530-text-mom-2am | - | - | - | - | - | - |
 | 2026-12-01-2330-story-plane | 0 | 0 | 139 | 168 | 1 | 0 |
 | 2026-12-02-0530-cartoon-free-pip | 0 | 0 | 109 | 118 | 1 | 1 |
-| 2026-12-02-2330-story-christmas-lights | 0 | 0 | 32 | 38 | 0 | 0 |
-| 2026-12-03-0530-pov-no-timer | 0 | 0 | 3 | 5 | 0 | 0 |
-| 2026-12-03-2330-story-laser-vault | - | - | - | - | - | - |
-| 2026-12-04-0530-news-stuck-level-47 | - | - | - | - | - | - |
+| 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
+| 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
+| 2026-12-03-2330-story-laser-vault | 0 | 0 | 35 | 38 | 1 | 0 |
+| 2026-12-04-0530-news-stuck-level-47 | 0 | 0 | 3 | 5 | 0 | 0 |
 | 2026-12-04-2330-story-who-left-first | - | - | - | - | - | - |
 | 2026-12-05-0530-sports-final-one-heart | - | - | - | - | - | - |
 | 2026-12-05-2330-story-grandpa | - | - | - | - | - | - |
