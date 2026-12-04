@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-04 04:43 UTC
+Updated 2026-12-04 05:10 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -18,7 +18,7 @@ Updated 2026-12-04 04:43 UTC
 | 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
 | 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
 | 2026-12-03-2330-story-laser-vault | 0 | 0 | 35 | 38 | 1 | 0 |
-| 2026-12-04-0530-news-stuck-level-47 | 0 | 0 | 3 | 5 | 0 | 0 |
+| 2026-12-04-0530-news-stuck-level-47 | 0 | 0 | 5 | 5 | 0 | 0 |
 | 2026-12-04-2330-story-who-left-first | - | - | - | - | - | - |
 | 2026-12-05-0530-sports-final-one-heart | - | - | - | - | - | - |
 | 2026-12-05-2330-story-grandpa | - | - | - | - | - | - |
