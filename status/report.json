@@ -29,7 +29,7 @@
     "video": "2026-11-27-0530-brain-break",
     "published": "2026-11-27T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -137,7 +137,7 @@
     "video": "2026-11-29-0530-brain-age",
     "published": "2026-11-29T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -335,8 +335,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 35,
-      "views": 38,
+      "reach": 88,
+      "views": 99,
       "likes": 1,
       "comments": 1,
       "saved": 0,
@@ -357,13 +357,13 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 5,
-      "views": 5,
-      "likes": 0,
+      "reach": 16,
+      "views": 17,
+      "likes": 1,
       "comments": 1,
       "saved": 0,
       "shares": 0
@@ -371,11 +371,55 @@
   },
   {
     "video": "2026-12-04-2330-story-who-left-first",
-    "published": "2026-12-04T23:30:00+05:30"
+    "published": "2026-12-04T23:30:00+05:30",
+    "youtube": {
+      "views": 3,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 97,
+      "views": 108,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-05-0530-sports-final-one-heart",
-    "published": "2026-12-05T05:30:00+05:30"
+    "published": "2026-12-05T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 26,
+      "views": 29,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-05-2330-story-grandpa",
