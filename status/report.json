@@ -321,7 +321,7 @@
     "video": "2026-12-03-2330-story-laser-vault",
     "published": "2026-12-03T23:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -335,8 +335,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 88,
-      "views": 99,
+      "reach": 89,
+      "views": 100,
       "likes": 1,
       "comments": 1,
       "saved": 0,
@@ -347,7 +347,7 @@
     "video": "2026-12-04-0530-news-stuck-level-47",
     "published": "2026-12-04T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -399,7 +399,7 @@
     "video": "2026-12-05-0530-sports-final-one-heart",
     "published": "2026-12-05T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 3,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -413,8 +413,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 27,
-      "views": 29,
+      "reach": 33,
+      "views": 35,
       "likes": 1,
       "comments": 1,
       "saved": 0,
@@ -423,11 +423,55 @@
   },
   {
     "video": "2026-12-05-2330-story-grandpa",
-    "published": "2026-12-05T23:30:00+05:30"
+    "published": "2026-12-05T23:30:00+05:30",
+    "youtube": {
+      "views": 2,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 107,
+      "views": 129,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-06-0530-quiz-million-coins",
-    "published": "2026-12-06T05:30:00+05:30"
+    "published": "2026-12-06T05:30:00+05:30",
+    "youtube": {
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 10,
+      "views": 10,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-06-2330-story-escape-room",

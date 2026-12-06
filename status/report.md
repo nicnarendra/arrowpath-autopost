@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-05 13:16 UTC
+Updated 2026-12-06 12:25 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -17,12 +17,12 @@ Updated 2026-12-05 13:16 UTC
 | 2026-12-02-0530-cartoon-free-pip | 0 | 0 | 109 | 118 | 1 | 1 |
 | 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
 | 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
-| 2026-12-03-2330-story-laser-vault | 0 | 0 | 88 | 99 | 1 | 0 |
-| 2026-12-04-0530-news-stuck-level-47 | 0 | 0 | 16 | 17 | 1 | 1 |
+| 2026-12-03-2330-story-laser-vault | 1 | 0 | 89 | 100 | 1 | 0 |
+| 2026-12-04-0530-news-stuck-level-47 | 2 | 0 | 16 | 17 | 1 | 1 |
 | 2026-12-04-2330-story-who-left-first | 3 | 0 | 97 | 108 | 0 | 0 |
-| 2026-12-05-0530-sports-final-one-heart | 0 | 0 | 27 | 29 | 1 | 0 |
-| 2026-12-05-2330-story-grandpa | - | - | - | - | - | - |
-| 2026-12-06-0530-quiz-million-coins | - | - | - | - | - | - |
+| 2026-12-05-0530-sports-final-one-heart | 3 | 0 | 33 | 35 | 1 | 0 |
+| 2026-12-05-2330-story-grandpa | 2 | 0 | 107 | 129 | 0 | 0 |
+| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 10 | 10 | 0 | 0 |
 | 2026-12-06-2330-story-escape-room | - | - | - | - | - | - |
 | 2026-12-07-0530-trailer-clear-the-board | - | - | - | - | - | - |
 | 2026-12-07-2330-story-monday-list | - | - | - | - | - | - |
