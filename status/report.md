@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-06 13:24 UTC
+Updated 2026-12-07 14:00 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -10,7 +10,7 @@ Updated 2026-12-06 13:24 UTC
 | 2026-11-28-0530-stickman-traffic | 1 | 0 | 102 | 111 | 0 | 1 |
 | 2026-11-28-2330-only-3-percent | 2 | 0 | 103 | 108 | 3 | 1 |
 | 2026-11-29-0530-brain-age | 1 | 0 | 122 | 142 | 0 | 2 |
-| 2026-11-29-2330-stickman-earphones | 11 | 0 | 136 | 148 | 0 | 1 |
+| 2026-11-29-2330-stickman-earphones | 12 | 0 | 136 | 148 | 0 | 1 |
 | 2026-11-30-2330-lost-on-level-12 | 0 | 0 | 27 | 25 | 1 | 0 |
 | 2026-12-01-0530-text-mom-2am | - | - | - | - | - | - |
 | 2026-12-01-2330-story-plane | 0 | 0 | 139 | 168 | 1 | 0 |
@@ -18,11 +18,11 @@ Updated 2026-12-06 13:24 UTC
 | 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
 | 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
 | 2026-12-03-2330-story-laser-vault | 1 | 0 | 89 | 100 | 1 | 0 |
-| 2026-12-04-0530-news-stuck-level-47 | 2 | 0 | 16 | 17 | 1 | 1 |
-| 2026-12-04-2330-story-who-left-first | 3 | 0 | 97 | 108 | 0 | 0 |
-| 2026-12-05-0530-sports-final-one-heart | 3 | 0 | 33 | 35 | 1 | 0 |
-| 2026-12-05-2330-story-grandpa | 2 | 0 | 107 | 129 | 0 | 0 |
-| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 10 | 10 | 0 | 0 |
-| 2026-12-06-2330-story-escape-room | - | - | - | - | - | - |
-| 2026-12-07-0530-trailer-clear-the-board | - | - | - | - | - | - |
+| 2026-12-04-0530-news-stuck-level-47 | 1 | 0 | 16 | 17 | 1 | 1 |
+| 2026-12-04-2330-story-who-left-first | 2 | 0 | 97 | 108 | 0 | 0 |
+| 2026-12-05-0530-sports-final-one-heart | 5 | 0 | 33 | 35 | 1 | 0 |
+| 2026-12-05-2330-story-grandpa | 1 | 0 | 107 | 129 | 0 | 0 |
+| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 11 | 11 | 0 | 0 |
+| 2026-12-06-2330-story-escape-room | 0 | 0 | 50 | 52 | 0 | 0 |
+| 2026-12-07-0530-trailer-clear-the-board | 0 | 0 | 9 | 9 | 0 | 0 |
 | 2026-12-07-2330-story-monday-list | - | - | - | - | - | - |
