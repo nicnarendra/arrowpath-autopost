@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-07 15:10 UTC
+Updated 2026-12-08 14:48 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -13,16 +13,29 @@ Updated 2026-12-07 15:10 UTC
 | 2026-11-29-2330-stickman-earphones | 12 | 0 | 136 | 148 | 0 | 1 |
 | 2026-11-30-2330-lost-on-level-12 | 0 | 0 | 27 | 25 | 1 | 0 |
 | 2026-12-01-0530-text-mom-2am | - | - | - | - | - | - |
-| 2026-12-01-2330-story-plane | 0 | 0 | 139 | 168 | 1 | 0 |
+| 2026-12-01-2330-story-plane | 0 | 0 | 139 | 168 | 1 | 1 |
 | 2026-12-02-0530-cartoon-free-pip | 0 | 0 | 109 | 118 | 1 | 1 |
 | 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
 | 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
-| 2026-12-03-2330-story-laser-vault | 1 | 0 | 89 | 100 | 1 | 0 |
+| 2026-12-03-2330-story-laser-vault | 1 | 0 | 89 | 100 | 1 | 1 |
 | 2026-12-04-0530-news-stuck-level-47 | 1 | 0 | 16 | 17 | 1 | 1 |
 | 2026-12-04-2330-story-who-left-first | 2 | 0 | 97 | 108 | 0 | 0 |
-| 2026-12-05-0530-sports-final-one-heart | 5 | 0 | 33 | 35 | 1 | 0 |
-| 2026-12-05-2330-story-grandpa | 1 | 0 | 107 | 129 | 0 | 0 |
-| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 11 | 11 | 0 | 0 |
-| 2026-12-06-2330-story-escape-room | 0 | 0 | 52 | 55 | 0 | 0 |
-| 2026-12-07-0530-trailer-clear-the-board | 0 | 0 | 10 | 10 | 0 | 0 |
-| 2026-12-07-2330-story-monday-list | - | - | - | - | - | - |
+| 2026-12-05-0530-sports-final-one-heart | 5 | 0 | 33 | 35 | 1 | 1 |
+| 2026-12-05-2330-story-grandpa | 1 | 0 | 107 | 129 | 0 | 1 |
+| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 11 | 11 | 0 | 1 |
+| 2026-12-06-2330-story-escape-room | 0 | 0 | 54 | 57 | 0 | 1 |
+| 2026-12-07-0530-trailer-clear-the-board | 1 | 0 | 14 | 14 | 0 | 1 |
+| 2026-12-07-2330-story-monday-list | 0 | 0 | 20 | 21 | 0 | 0 |
+| 2026-12-08-2330-story-parking | - | - | - | - | - | - |
+| 2026-12-09-0530-text-dad-level-90 | - | - | - | - | - | - |
+| 2026-12-09-2330-story-dishes | - | - | - | - | - | - |
+| 2026-12-10-0530-pause-challenge | - | - | - | - | - | - |
+| 2026-12-10-2330-story-school-bell | - | - | - | - | - | - |
+| 2026-12-11-0530-weather-heavy-arrows | - | - | - | - | - | - |
+| 2026-12-11-2330-story-moving-day | - | - | - | - | - | - |
+| 2026-12-12-0530-quiz-lightning-round | - | - | - | - | - | - |
+| 2026-12-12-2330-story-grandma-wool | - | - | - | - | - | - |
+| 2026-12-13-0530-cartoon-pip-late | - | - | - | - | - | - |
+| 2026-12-13-2330-story-kite-knot | - | - | - | - | - | - |
+| 2026-12-14-0530-trailer-level-500 | - | - | - | - | - | - |
+| 2026-12-14-2330-story-train-door | - | - | - | - | - | - |

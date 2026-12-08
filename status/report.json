@@ -227,8 +227,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 139,
@@ -331,8 +331,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 89,
@@ -409,8 +409,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 33,
@@ -435,8 +435,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 107,
@@ -461,8 +461,8 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 11,
@@ -487,12 +487,12 @@
       "post_video_social_actions": {
         "COMMENT": 1
       },
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 52,
-      "views": 55,
+      "reach": 54,
+      "views": 57,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -502,6 +502,32 @@
   {
     "video": "2026-12-07-0530-trailer-clear-the-board",
     "published": "2026-12-07T05:30:00+05:30",
+    "youtube": {
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
+    },
+    "instagram": {
+      "reach": 14,
+      "views": 14,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
+  },
+  {
+    "video": "2026-12-07-2330-story-monday-list",
+    "published": "2026-12-07T23:30:00+05:30",
     "youtube": {
       "views": 0,
       "likes": 0,
@@ -517,8 +543,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 10,
-      "views": 10,
+      "reach": 20,
+      "views": 21,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -526,7 +552,55 @@
     }
   },
   {
-    "video": "2026-12-07-2330-story-monday-list",
-    "published": "2026-12-07T23:30:00+05:30"
+    "video": "2026-12-08-2330-story-parking",
+    "published": "2026-12-08T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-09-0530-text-dad-level-90",
+    "published": "2026-12-09T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-09-2330-story-dishes",
+    "published": "2026-12-09T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-10-0530-pause-challenge",
+    "published": "2026-12-10T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-10-2330-story-school-bell",
+    "published": "2026-12-10T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-11-0530-weather-heavy-arrows",
+    "published": "2026-12-11T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-11-2330-story-moving-day",
+    "published": "2026-12-11T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-12-0530-quiz-lightning-round",
+    "published": "2026-12-12T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-12-2330-story-grandma-wool",
+    "published": "2026-12-12T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-13-0530-cartoon-pip-late",
+    "published": "2026-12-13T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-13-2330-story-kite-knot",
+    "published": "2026-12-13T23:30:00+05:30"
+  },
+  {
+    "video": "2026-12-14-0530-trailer-level-500",
+    "published": "2026-12-14T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-14-2330-story-train-door",
+    "published": "2026-12-14T23:30:00+05:30"
   }
 ]
