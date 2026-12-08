@@ -1,0 +1,34 @@
+{
+  "publish_at": "2026-12-14T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-s14-story-train-door",
+  "plan_code": "S14",
+  "hook": "Rush-hour train, my stop is next, and I'm stuck in the middle. Nobody can move... until the person with a clear path to the door steps off first. Then everyone flows out. 🚆👇",
+  "render": {
+    "duration": 22.2,
+    "source": "studio/stickman/train-door"
+  },
+  "youtube": {
+    "title": "Rush hour train. My stop. I'm in the middle. #shorts",
+    "description": "Rush-hour train, my stop is next, and I'm stuck in the middle. Nobody can move... until the person with a clear path to the door steps off first. Then everyone flows out. 🚆👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "funny",
+      "relatable",
+      "mobile game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Rush-hour train, my stop is next, and I'm stuck in the middle. Nobody can move... until the person with a clear path to the door steps off first. Then everyone flows out. 🚆👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Rush-hour train, my stop is next, and I'm stuck in the middle. Nobody can move... until the person with a clear path to the door steps off first. Then everyone flows out. 🚆👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+  "hold": true
+}

@@ -1,0 +1,34 @@
+{
+  "publish_at": "2026-12-14T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-c6-trailer-level-500",
+  "plan_code": "C6",
+  "hook": "This winter: Level 500. 200 arrows, 3 hearts, and only one arrow can move first. Can you find it? 👇",
+  "render": {
+    "duration": 13.1,
+    "source": "studio/styles/trailer-500"
+  },
+  "youtube": {
+    "title": "Level 500. One wrong tap, and it's over. #shorts",
+    "description": "This winter: Level 500. 200 arrows, 3 hearts, and only one arrow can move first. Can you find it? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "funny",
+      "relatable",
+      "mobile game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "This winter: Level 500. 200 arrows, 3 hearts, and only one arrow can move first. Can you find it? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "This winter: Level 500. 200 arrows, 3 hearts, and only one arrow can move first. Can you find it? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+  "hold": true
+}

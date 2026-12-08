@@ -1,0 +1,37 @@
+{
+ "kind": "car",
+ "seed": 11,
+ "cols": 6,
+ "rows": 8,
+ "n": 12,
+ "maxLen": 3,
+ "bg": "#dfe6ea",
+ "floor": "#5b6470",
+ "colors": [
+  "#f4c542",
+  "#e86a5a",
+  "#5aa9e6",
+  "#7bd389",
+  "#c98bdb",
+  "#f29e4c"
+ ],
+ "ink": "#1d1d1f",
+ "door": [
+  460,
+  1210,
+  160,
+  24
+ ],
+ "doorLabel": "EXIT",
+ "titles": [
+  "40 CARS. 0 MOVING.",
+  "EVERYONE IS BLOCKED",
+  "EXCEPT ONE",
+  "THEN THE NEXT. AND THE NEXT.",
+  "SAME RULE \u00b7 THE REAL GAME",
+  "WHICH CAR GOES FIRST?"
+ ],
+ "bubble": "clear lane!",
+ "heroX": 170,
+ "heroSeed": 81
+}

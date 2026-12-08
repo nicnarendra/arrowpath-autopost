@@ -1,0 +1,28 @@
+{
+ "kind": "kite",
+ "seed": 79,
+ "cols": 7,
+ "rows": 7,
+ "n": 11,
+ "maxLen": 4,
+ "bg": "#dff1ff",
+ "colors": [
+  "#e8453c",
+  "#f4c542",
+  "#5aa9e6",
+  "#7bd389",
+  "#c98bdb",
+  "#f29e4c"
+ ],
+ "titles": [
+  "ONE GIANT KNOT",
+  "PULL ONE, DRAG THREE",
+  "EXCEPT ONE",
+  "THE SKY CLEARS",
+  "SAME PUZZLE \u00b7 THE REAL GAME",
+  "WHICH STRING FIRST?"
+ ],
+ "bubble": "nothing crossing!",
+ "heroX": 900,
+ "heroSeed": 91
+}

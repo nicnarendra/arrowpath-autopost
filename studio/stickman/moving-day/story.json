@@ -1,0 +1,45 @@
+{
+ "kind": "box",
+ "seed": 51,
+ "cols": 6,
+ "rows": 7,
+ "n": 11,
+ "maxLen": 3,
+ "bg": "#f3ece3",
+ "floor": "#d9c3a5",
+ "colors": [
+  "#d9a066",
+  "#c48a52",
+  "#e6b77e",
+  "#b97f46"
+ ],
+ "labels": [
+  "sofa",
+  "books",
+  "bed",
+  "TV",
+  "chairs",
+  "pots",
+  "shoes",
+  "desk"
+ ],
+ "firstLabel": "lamp",
+ "door": [
+  440,
+  1150,
+  200,
+  26
+ ],
+ "doorLabel": "DOOR",
+ "titles": [
+  "MOVING DAY",
+  "EVERY BOX IS BLOCKED",
+  "EXCEPT ONE",
+  "THEN THE CHAIR. THE SOFA.",
+  "LITERALLY \u00b7 THE REAL GAME",
+  "WHICH BOX FIRST?"
+ ],
+ "bubble": "lamp first!",
+ "heroX": 900,
+ "heroSeed": 63
+}

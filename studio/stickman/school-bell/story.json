@@ -1,0 +1,35 @@
+{
+ "kind": "person",
+ "seed": 37,
+ "cols": 7,
+ "rows": 7,
+ "n": 12,
+ "maxLen": 4,
+ "bg": "#fdf1dc",
+ "floor": "#e7cfa6",
+ "colors": [
+  "#5aa9e6",
+  "#e86a5a",
+  "#7bd389",
+  "#f4c542",
+  "#c98bdb"
+ ],
+ "door": [
+  840,
+  1150,
+  140,
+  26
+ ],
+ "doorLabel": "DOOR",
+ "titles": [
+  "THE FINAL BELL",
+  "NOBODY CAN MOVE",
+  "EXCEPT ONE",
+  "ROW BY ROW",
+  "SAME IDEA \u00b7 THE REAL GAME",
+  "WHO LEAVES FIRST?"
+ ],
+ "bubble": "bye!",
+ "heroX": 160,
+ "heroSeed": 44
+}

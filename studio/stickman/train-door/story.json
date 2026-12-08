@@ -1,0 +1,35 @@
+{
+ "kind": "person",
+ "seed": 97,
+ "cols": 7,
+ "rows": 6,
+ "n": 12,
+ "maxLen": 4,
+ "bg": "#e6ecf7",
+ "floor": "#aab6cc",
+ "colors": [
+  "#2f9a5a",
+  "#e86a5a",
+  "#f4c542",
+  "#5aa9e6",
+  "#ff9ec4"
+ ],
+ "door": [
+  60,
+  1080,
+  26,
+  160
+ ],
+ "doorLabel": "",
+ "titles": [
+  "RUSH HOUR",
+  "NOBODY CAN MOVE",
+  "EXCEPT ONE",
+  "STEP. STEP. STEP.",
+  "MY TRAIN GAME",
+  "WHO STEPS OFF FIRST?"
+ ],
+ "bubble": "excuse me!",
+ "heroX": 900,
+ "heroSeed": 33
+}

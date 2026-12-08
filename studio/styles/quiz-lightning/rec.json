@@ -1,0 +1,1 @@
+{"level": 64, "actions": [{"wait": 0.8}, {"options": 4}, {"wait": 0.4}, {"tap": "free", "after": 0.7}, {"clear": true, "gap": 0.22, "accel": 0.9, "min": 0.09, "after": 0.8}]}

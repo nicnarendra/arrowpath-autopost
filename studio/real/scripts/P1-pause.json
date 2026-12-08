@@ -1,0 +1,11 @@
+{"voice":"af_heart","speed":0.98,"badge":false,"music_vol":0.2,
+ "takes":[{"level":84,"actions":[{"wait":5.2},{"tap":"free","after":0.6},{"clear":true,"gap":0.4,"accel":0.95,"min":0.16,"after":0.8}]}],
+ "vo":[{"take":0,"t":0.2,"text":"Pause the video. Find the one arrow that can leave first.","caption":"Pause. Find the free arrow."},
+       {"take":0,"t":5.3,"text":"Got it? Here's the answer.","caption":"Here's the answer."},
+       {"take":0,"t":8.0,"text":"One free arrow, and the whole board unlocks.","caption":"One free arrow unlocks it all."},
+       {"take":"end","t":0.3,"text":"Arrow Path. Free on Google Play."}],
+ "texts":[{"take":0,"from":0.0,"to":5.2,"text":"*PAUSE* and find the arrow that leaves *first*","pos":"head","size":56},
+          {"take":0,"from":5.2,"to":99,"text":"Did you get it? Comment *YES* or *NO*","pos":"head","size":56}],
+ "count":[{"take":0,"from":2.0,"to":5.0}],
+ "end":{"dur":3.2,"line":"Calm arrow puzzle · No timer · Plays offline","cta":"Search \"Arrow Path\" on Google Play"},
+ "post":{"code":"P1","date":"2026-12-10","slot":"05:30","name":"pause-challenge","yt_title":"Pause the video: which arrow leaves first?","text":"Pause the video and find the one arrow that can leave first. Did you get it before the answer? Comment YES or NO 👇"}}

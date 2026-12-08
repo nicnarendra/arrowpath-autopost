@@ -1,0 +1,34 @@
+{
+  "publish_at": "2026-12-10T23:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-s10-story-school-bell",
+  "plan_code": "S10",
+  "hook": "The final bell rang and 300 kids tried to leave at once. Nobody moved... until the one kid with a clear path walked out first. Were you the kid by the door? 👇",
+  "render": {
+    "duration": 23.23,
+    "source": "studio/stickman/school-bell"
+  },
+  "youtube": {
+    "title": "The bell rang. 300 kids. One door. #shorts",
+    "description": "The final bell rang and 300 kids tried to leave at once. Nobody moved... until the one kid with a clear path walked out first. Were you the kid by the door? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+    "tags": [
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "funny",
+      "relatable",
+      "mobile game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "The final bell rang and 300 kids tried to leave at once. Nobody moved... until the one kid with a clear path walked out first. Were you the kid by the door? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "The final bell rang and 300 kids tried to leave at once. Nobody moved... until the one kid with a clear path walked out first. Were you the kid by the door? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+  "hold": true
+}

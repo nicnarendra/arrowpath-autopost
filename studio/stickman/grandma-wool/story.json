@@ -1,0 +1,28 @@
+{
+ "kind": "yarn",
+ "seed": 67,
+ "cols": 6,
+ "rows": 7,
+ "n": 10,
+ "maxLen": 5,
+ "bg": "#f7e9f0",
+ "colors": [
+  "#e85d8a",
+  "#8a6fd1",
+  "#4fb3a9",
+  "#f2a541",
+  "#5d8ee8"
+ ],
+ "exceptWord": "except",
+ "titles": [
+  "GRANDMA'S KNOT",
+  "EVERY STRAND IS TRAPPED",
+  "EXCEPT ONE",
+  "PULL. NEXT. NEXT.",
+  "GRANDMA'S GAME NOW",
+  "FIND THE LOOSE END"
+ ],
+ "bubble": "loose end!",
+ "heroX": 170,
+ "heroSeed": 71
+}

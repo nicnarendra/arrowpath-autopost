@@ -1,0 +1,28 @@
+{
+ "kind": "plate",
+ "seed": 23,
+ "cols": 6,
+ "rows": 7,
+ "n": 11,
+ "maxLen": 4,
+ "bg": "#e8f4f2",
+ "floor": "#bcd9e0",
+ "colors": [
+  "#ffffff",
+  "#ffe9a8",
+  "#d6ecff",
+  "#ffd3dc",
+  "#dcf5d0"
+ ],
+ "titles": [
+  "THE SUNDAY SINK",
+  "EVERYTHING IS STUCK",
+  "EXCEPT ONE",
+  "LIFT. NEXT. NEXT.",
+  "SAME RULE \u00b7 THE REAL GAME",
+  "WHICH PLATE FIRST?"
+ ],
+ "bubble": "on top!",
+ "heroX": 900,
+ "heroSeed": 12
+}
