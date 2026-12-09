@@ -295,7 +295,7 @@
     "video": "2026-12-03-0530-pov-no-timer",
     "published": "2026-12-03T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -543,8 +543,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 20,
-      "views": 21,
+      "reach": 21,
+      "views": 22,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -553,11 +553,55 @@
   },
   {
     "video": "2026-12-08-2330-story-parking",
-    "published": "2026-12-08T23:30:00+05:30"
+    "published": "2026-12-08T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 91,
+      "views": 105,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-09-0530-text-dad-level-90",
-    "published": "2026-12-09T05:30:00+05:30"
+    "published": "2026-12-09T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 66,
+      "views": 76,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-09-2330-story-dishes",

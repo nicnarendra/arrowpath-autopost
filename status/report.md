@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-08 15:28 UTC
+Updated 2026-12-09 17:13 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -16,7 +16,7 @@ Updated 2026-12-08 15:28 UTC
 | 2026-12-01-2330-story-plane | 0 | 0 | 139 | 168 | 1 | 1 |
 | 2026-12-02-0530-cartoon-free-pip | 0 | 0 | 109 | 118 | 1 | 1 |
 | 2026-12-02-2330-story-christmas-lights | 0 | 0 | 55 | 64 | 0 | 0 |
-| 2026-12-03-0530-pov-no-timer | 0 | 0 | 15 | 17 | 1 | 0 |
+| 2026-12-03-0530-pov-no-timer | 2 | 0 | 15 | 17 | 1 | 0 |
 | 2026-12-03-2330-story-laser-vault | 1 | 0 | 89 | 100 | 1 | 1 |
 | 2026-12-04-0530-news-stuck-level-47 | 1 | 0 | 16 | 17 | 1 | 1 |
 | 2026-12-04-2330-story-who-left-first | 2 | 0 | 97 | 108 | 0 | 0 |
@@ -25,9 +25,9 @@ Updated 2026-12-08 15:28 UTC
 | 2026-12-06-0530-quiz-million-coins | 1 | 0 | 11 | 11 | 0 | 1 |
 | 2026-12-06-2330-story-escape-room | 0 | 0 | 54 | 57 | 0 | 1 |
 | 2026-12-07-0530-trailer-clear-the-board | 1 | 0 | 14 | 14 | 0 | 1 |
-| 2026-12-07-2330-story-monday-list | 0 | 0 | 20 | 21 | 0 | 0 |
-| 2026-12-08-2330-story-parking | - | - | - | - | - | - |
-| 2026-12-09-0530-text-dad-level-90 | - | - | - | - | - | - |
+| 2026-12-07-2330-story-monday-list | 0 | 0 | 21 | 22 | 0 | 0 |
+| 2026-12-08-2330-story-parking | 0 | 0 | 91 | 105 | 0 | 0 |
+| 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 66 | 76 | 0 | 0 |
 | 2026-12-09-2330-story-dishes | - | - | - | - | - | - |
 | 2026-12-10-0530-pause-challenge | - | - | - | - | - | - |
 | 2026-12-10-2330-story-school-bell | - | - | - | - | - | - |
