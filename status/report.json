@@ -295,7 +295,7 @@
     "video": "2026-12-03-0530-pov-no-timer",
     "published": "2026-12-03T05:30:00+05:30",
     "youtube": {
-      "views": 2,
+      "views": 4,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -555,7 +555,7 @@
     "video": "2026-12-08-2330-story-parking",
     "published": "2026-12-08T23:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -595,8 +595,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 66,
-      "views": 76,
+      "reach": 70,
+      "views": 80,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -605,15 +605,81 @@
   },
   {
     "video": "2026-12-09-2330-story-dishes",
-    "published": "2026-12-09T23:30:00+05:30"
+    "published": "2026-12-09T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 48,
+      "views": 67,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-10-0530-pause-challenge",
-    "published": "2026-12-10T05:30:00+05:30"
+    "published": "2026-12-10T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 101,
+      "views": 107,
+      "likes": 1,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-10-2330-story-school-bell",
-    "published": "2026-12-10T23:30:00+05:30"
+    "published": "2026-12-10T23:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {
+        "COMMENT": 1
+      },
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 0,
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "saved": 0,
+      "shares": 0
+    }
   },
   {
     "video": "2026-12-11-0530-weather-heavy-arrows",
