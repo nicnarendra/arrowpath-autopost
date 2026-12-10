@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-10 18:46 UTC
+Updated 2026-12-10 19:38 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -30,7 +30,7 @@ Updated 2026-12-10 18:46 UTC
 | 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 70 | 80 | 0 | 0 |
 | 2026-12-09-2330-story-dishes | 0 | 0 | 48 | 67 | 0 | 0 |
 | 2026-12-10-0530-pause-challenge | 0 | 0 | 101 | 107 | 1 | 0 |
-| 2026-12-10-2330-story-school-bell | 0 | 0 | 0 | 1 | 0 | 0 |
+| 2026-12-10-2330-story-school-bell | 0 | 0 | 9 | 26 | 0 | 0 |
 | 2026-12-11-0530-weather-heavy-arrows | - | - | - | - | - | - |
 | 2026-12-11-2330-story-moving-day | - | - | - | - | - | - |
 | 2026-12-12-0530-quiz-lightning-round | - | - | - | - | - | - |
