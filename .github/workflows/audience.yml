@@ -1,0 +1,14 @@
+name: Audience check (read-only, countries and online hours)
+on:
+  push:
+    branches: [audience-check]
+    paths: ["tools/audience.py"]
+jobs:
+  audience:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - name: Arrow Path
+        env: {YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}", YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}", YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}", META_PAGE_TOKEN: "${{ secrets.META_PAGE_TOKEN }}"}
+        run: python tools/audience.py arrowpath YT_REFRESH_TOKEN
