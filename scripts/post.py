@@ -21,6 +21,11 @@ VER = GRAPH.rsplit("/", 1)[1]
 RUPLOAD = "https://rupload.facebook.com"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 GRACE = dt.timedelta(minutes=1)  # never post more than a minute early
+# Schedule ahead (owner's rule, 11 Dec 2026: every video scheduled before its time, live exactly on time).
+# YouTube (publishAt) and Facebook (scheduled reel) publish at the exact minute themselves, so the robot
+# uploads them 20 min to 50 h before the slot. Instagram's API has no scheduling: the robot posts it at the slot.
+AHEAD_PLATFORMS = ("youtube", "facebook")
+AHEAD_MIN, AHEAD_MAX = dt.timedelta(minutes=20), dt.timedelta(hours=50)
 # Retry policy for a late post (owner's rule): every 10 min for the first 2 hours,
 # then 2 more tries 30 min apart (around +2:30 and +3:00), then give up and leave it
 # for the owner (the delay alert keeps flagging it until he confirms).
@@ -93,6 +98,9 @@ def post_youtube(item, video):
     meta = {"snippet": {"title": yt["title"][:100], "description": desc, "tags": yt.get("tags", []),
                         "categoryId": yt.get("categoryId", "20")},
             "status": {"privacyStatus": yt.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
+    sched = item.get("_schedule_at")
+    if sched:
+        meta["status"]["privacyStatus"] = "private"; meta["status"]["publishAt"] = sched
     size = video.stat().st_size
     r = requests.post(f"https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                       headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
@@ -106,7 +114,9 @@ def post_youtube(item, video):
     if r2.status_code not in (200, 201):
         raise RuntimeError(f"YouTube upload failed: {r2.status_code} {r2.text[:300]}")
     b = r2.json()
-    return {"id": b["id"], "url": f"https://youtube.com/shorts/{b['id']}", "privacy": b.get("status", {}).get("privacyStatus")}
+    out = {"id": b["id"], "url": f"https://youtube.com/shorts/{b['id']}", "privacy": b.get("status", {}).get("privacyStatus")}
+    if sched: out["scheduled_for"] = item["publish_at"]
+    return out
 
 
 def comment_youtube(res):
@@ -147,11 +157,41 @@ def post_facebook(item, video):
     if r2.status_code != 200:
         raise RuntimeError(f"Facebook upload failed: {r2.status_code} {r2.text[:300]}")
     cap = item["caption"].replace("{play}", play("facebook", "caption"))
-    r3 = requests.post(f"{GRAPH}/{page}/video_reels", data={"upload_phase": "finish", "video_id": vid,
-                       "video_state": "PUBLISHED", "description": cap, "access_token": tok}, timeout=60)
+    fin = {"upload_phase": "finish", "video_id": vid, "video_state": "PUBLISHED", "description": cap, "access_token": tok}
+    sched = item.get("_schedule_at")
+    if sched:
+        fin["video_state"] = "SCHEDULED"
+        fin["scheduled_publish_time"] = str(int(dt.datetime.fromisoformat(item["publish_at"]).timestamp()))
+    r3 = requests.post(f"{GRAPH}/{page}/video_reels", data=fin, timeout=60)
     if r3.status_code != 200 or not r3.json().get("success", True):
-        raise RuntimeError(f"Facebook publish failed: {r3.status_code} {r3.text[:300]}")
-    return {"id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
+        raise RuntimeError(f"Facebook {'schedule' if sched else 'publish'} failed: {r3.status_code} {r3.text[:300]}")
+    out = {"id": vid, "url": f"https://www.facebook.com/reel/{vid}"}
+    if sched: out["scheduled_for"] = item["publish_at"]
+    return out
+
+
+def confirm_live(p, res):
+    """After the slot, confirm a scheduled YouTube/Facebook upload is public; make it public if not."""
+    if p == "youtube":
+        tok = yt_token()
+        r = requests.get(f"{YT}/videos", params={"part": "status", "id": res["id"]}, headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+        items = r.json().get("items", []) if r.status_code == 200 else []
+        if not items: raise RuntimeError(f"video not found: {r.status_code} {r.text[:200]}")
+        if items[0]["status"].get("privacyStatus") != "public":
+            body = {"id": res["id"], "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False}}
+            u = requests.put(f"{YT}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=30)
+            if u.status_code >= 300: raise RuntimeError(f"could not make it public: {u.status_code} {u.text[:200]}")
+            res["forced_public"] = True
+        res["privacy"] = "public"
+    else:
+        m = meta_ids()
+        r = requests.get(f"{GRAPH}/{res['id']}", params={"fields": "published", "access_token": m["tok"]}, timeout=30)
+        if r.status_code != 200: raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+        if not r.json().get("published"):
+            u = requests.post(f"{GRAPH}/{res['id']}", data={"published": "true", "access_token": m["tok"]}, timeout=30)
+            if u.status_code >= 300: raise RuntimeError(f"not published and could not publish: {u.status_code} {u.text[:200]}")
+            res["forced_public"] = True
+    res["live_confirmed"] = dt.datetime.now(IST).isoformat(); res.pop("live_error", None)
 
 
 def comment_meta(obj_id, platform="facebook"):
@@ -353,11 +393,39 @@ def main():
         if not pj.exists(): continue
         item = json.loads(pj.read_text())
         due = dt.datetime.fromisoformat(item["publish_at"])
-        if due - GRACE > now or item.get("hold"): continue
+        if item.get("hold"): continue
+        if due - GRACE > now:
+            res0 = item.get("results", {})
+            ahead = [p for p in item.get("platforms", list(PLATFORMS)) if p in AHEAD_PLATFORMS
+                     and not res0.get(p, {}).get("id") and not res0.get(p, {}).get("schedule_error")]
+            if not ahead or not (AHEAD_MIN <= due - now <= AHEAD_MAX): continue
+            results = item.setdefault("results", {})
+            log(f"== {d.name}: scheduling now on {ahead}; they publish it themselves at {due.isoformat()}")
+            if dry: continue
+            item["_schedule_at"] = due.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            for p in ahead:
+                try:
+                    results[p] = {**PLATFORMS[p](item, d / "video.mp4"), "posted_at": dt.datetime.now(IST).isoformat()}
+                    log(f"   {p}: scheduled {results[p].get('url')}")
+                except Exception as e:  # refused: post it at the slot instead
+                    results[p] = {"schedule_error": str(e)[:500], "failed_at": dt.datetime.now(IST).isoformat()}
+                    log(f"   {p}: could not schedule, will post at the slot instead: {e}")
+            item.pop("_schedule_at", None)
+            pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+            continue
         results = item.setdefault("results", {})
         plats = item.get("platforms", list(PLATFORMS))
         todo = [p for p in plats if not results.get(p, {}).get("id")]
         need_comment = [p for p in plats if results.get(p, {}).get("id") and not results[p].get("link_comment_id")]
+        need_live = [p for p in plats if results.get(p, {}).get("scheduled_for") and not results[p].get("live_confirmed")
+                     and now >= due + dt.timedelta(minutes=2)]
+        if need_live and not dry:
+            for p in need_live:
+                try:
+                    confirm_live(p, results[p]); log(f"   {p}: live on time" + (" (was not public, made public now)" if results[p].get("forced_public") else ""))
+                except Exception as e:
+                    results[p]["live_error"] = str(e)[:300]; log(f"   {p}: LIVE CHECK FAILED {e}")
+            pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
         if not todo and not need_comment: continue
         late = (now - due).total_seconds() / 60
         if todo and late > GIVE_UP_AFTER:
