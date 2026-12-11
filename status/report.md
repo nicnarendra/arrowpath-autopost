@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-10 19:38 UTC
+Updated 2026-12-11 19:59 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -22,20 +22,20 @@ Updated 2026-12-10 19:38 UTC
 | 2026-12-04-2330-story-who-left-first | 2 | 0 | 97 | 108 | 0 | 0 |
 | 2026-12-05-0530-sports-final-one-heart | 5 | 0 | 33 | 35 | 1 | 1 |
 | 2026-12-05-2330-story-grandpa | 1 | 0 | 107 | 129 | 0 | 1 |
-| 2026-12-06-0530-quiz-million-coins | 1 | 0 | 11 | 11 | 0 | 1 |
+| 2026-12-06-0530-quiz-million-coins | 2 | 0 | 11 | 11 | 0 | 1 |
 | 2026-12-06-2330-story-escape-room | 0 | 0 | 54 | 57 | 0 | 1 |
-| 2026-12-07-0530-trailer-clear-the-board | 1 | 0 | 14 | 14 | 0 | 1 |
+| 2026-12-07-0530-trailer-clear-the-board | 2 | 0 | 14 | 14 | 0 | 1 |
 | 2026-12-07-2330-story-monday-list | 0 | 0 | 21 | 22 | 0 | 0 |
 | 2026-12-08-2330-story-parking | 1 | 0 | 91 | 105 | 0 | 0 |
 | 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 70 | 80 | 0 | 0 |
 | 2026-12-09-2330-story-dishes | 0 | 0 | 48 | 67 | 0 | 0 |
-| 2026-12-10-0530-pause-challenge | 0 | 0 | 101 | 107 | 1 | 0 |
-| 2026-12-10-2330-story-school-bell | 0 | 0 | 9 | 26 | 0 | 0 |
-| 2026-12-11-0530-weather-heavy-arrows | - | - | - | - | - | - |
-| 2026-12-11-2330-story-moving-day | - | - | - | - | - | - |
-| 2026-12-12-0530-quiz-lightning-round | - | - | - | - | - | - |
-| 2026-12-12-2330-story-grandma-wool | - | - | - | - | - | - |
-| 2026-12-13-0530-cartoon-pip-late | - | - | - | - | - | - |
+| 2026-12-10-0530-pause-challenge | 1 | 0 | 101 | 108 | 1 | 0 |
+| 2026-12-10-2330-story-school-bell | 0 | 0 | 104 | 113 | 0 | 0 |
+| 2026-12-11-0530-weather-heavy-arrows | 3 | 0 | 6 | 7 | 0 | 0 |
+| 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | - |
+| 2026-12-12-0530-quiz-lightning-round | 0 | 0 | - | - | - | - |
+| 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
+| 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
 | 2026-12-13-2330-story-kite-knot | - | - | - | - | - | - |
 | 2026-12-14-0530-trailer-level-500 | - | - | - | - | - | - |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
