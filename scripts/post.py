@@ -95,7 +95,7 @@ def post_youtube(item, video):
     tok = yt_token(); guard_channel(tok)
     yt = item["youtube"]
     desc = CFG["play_store_line"].replace("{play}", play("youtube", "description")) + "\n\n" + yt["description"] + CFG.get("yt_footer", "") + CFG.get("credits", "")
-    meta = {"snippet": {"title": yt["title"][:100], "description": desc, "tags": yt.get("tags", []),
+    meta = {"snippet": {"title": yt["title"].replace("<", "‹").replace(">", "›")[:100], "description": desc.replace("<", "‹").replace(">", "›"), "tags": yt.get("tags", []),
                         "categoryId": yt.get("categoryId", "20")},
             "status": {"privacyStatus": yt.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
     sched = item.get("_schedule_at")
