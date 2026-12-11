@@ -25,7 +25,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
 
 concurrency:
   group: arrowpath-autopost
@@ -79,11 +78,9 @@ jobs:
           git add queue status 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record posting results" && git push)
       # Posting watchdog: tell the owner about any post that failed, is more than 20 minutes late,
-      # or that the robot gave up on. Alerts go to one "Posting alert" issue that @mentions him
-      # (email + GitHub app push). Read-only.
+      # or that the robot gave up on. Sends nothing itself: it prints a WATCH_JSON line that his
+      # Claude check routines read. Read-only.
       - name: Check every post is out on time
         if: ${{ always() && github.event_name != 'push' }}
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python scripts/watch.py
