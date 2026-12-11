@@ -10,7 +10,7 @@ import datetime as dt, hashlib, json, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / "queue"
-SLOTS = ["05:30", "23:30"]  # 7 PM New York, 7 PM Central Europe
+SLOTS = ["05:30", "07:30"]  # 7 PM and 9 PM New York (US Eastern), owner's ask 11 Dec 2026. A 07:30 slot belongs to the US evening before.
 CLEAR = {"clear": True, "from": 0.5, "to": 0.2}
 END = {"end": True, "hold": 1.3}
 BRAND = {"kind": "brand", "dur": 2.2}

@@ -2,11 +2,11 @@ name: Arrow Path autopost
 
 on:
   schedule:
-    # Two posting slots: 5:30 AM IST (00:00 UTC) and 11:30 PM IST (18:00 UTC).
+    # Two posting slots for the US evening (owner's ask, 11 Dec 2026): 5:30 AM IST = 7 PM ET (00:00 UTC)
+    # and 7:30 AM IST = 9 PM ET (02:00 UTC). Until 10 Dec the second slot was 11:30 PM IST for Europe.
     # GitHub often starts scheduled runs late or skips them, so each slot is retried
     # every 10 minutes for 2 hours. Nothing posts twice; idle runs make no commits.
-    - cron: "*/10 0-1 * * *"
-    - cron: "*/10 18-19 * * *"
+    - cron: "*/10 0-3 * * *"
     # Safety sweep every 6 hours
     - cron: "50 */6 * * *"
     # Daily 9:00 AM IST performance report, with a backup at 9:45 AM IST

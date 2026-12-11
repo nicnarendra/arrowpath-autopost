@@ -1,6 +1,6 @@
 # Arrow Path autopost
 
-Posts Arrow Path videos to YouTube Shorts, Facebook Reels and Instagram Reels at **7:00 PM IST daily**
+Posts Arrow Path videos to YouTube Shorts, Facebook Reels and Instagram Reels twice a day for the US evening, **7 PM and 9 PM ET (5:30 AM and 7:30 AM IST)**
 through the official APIs (GitHub Actions, no paid tool). After every post it adds a comment with the
 Play Store link on all three platforms. Every day at 9 AM IST it writes a performance report to `status/report.md`.
 
