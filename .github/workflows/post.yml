@@ -82,5 +82,4 @@ jobs:
       # Claude check routines read. Read-only.
       - name: Check every post is out on time
         if: ${{ always() && github.event_name != 'push' }}
-        env:
         run: python scripts/watch.py
