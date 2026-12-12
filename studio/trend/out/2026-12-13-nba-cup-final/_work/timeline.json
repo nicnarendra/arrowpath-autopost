@@ -1,0 +1,98 @@
+{
+ "dur": 16.466667,
+ "endAt": 13.466667,
+ "caps": [
+  {
+   "s": 0.1,
+   "e": 1.319,
+   "text": "NBA Cup final."
+  },
+  {
+   "s": 1.319,
+   "e": 2.768,
+   "text": "Spurs vs Celtics."
+  },
+  {
+   "s": 2.768,
+   "e": 4.292,
+   "text": "Every lane locked."
+  },
+  {
+   "s": 4.45,
+   "e": 5.306,
+   "text": "Force a shot?"
+  },
+  {
+   "s": 5.306,
+   "e": 5.876,
+   "text": "Blocked!"
+  },
+  {
+   "s": 6.75,
+   "e": 8.328,
+   "text": "One lane's open."
+  },
+  {
+   "s": 8.7,
+   "e": 9.656,
+   "text": "One shot opens"
+  },
+  {
+   "s": 9.656,
+   "e": 10.732,
+   "text": "the whole board."
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle \u00b7 No timer \u00b7 Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 4.75,
+   "text": "NBA Cup Final\n*Spurs vs Celtics*",
+   "pos": "head",
+   "size": 66
+  },
+  {
+   "take": 0,
+   "from": 4.75,
+   "to": 6.65,
+   "text": "BLOCKED",
+   "pos": "head",
+   "size": 76,
+   "bg": "#e63946",
+   "color": "#fff"
+  },
+  {
+   "take": 0,
+   "from": 6.65,
+   "to": 12.633,
+   "text": "Find the one *open lane*",
+   "pos": "head",
+   "size": 60
+  },
+  {
+   "take": 0,
+   "from": 12.633,
+   "to": 13.466667,
+   "text": "*SWISH*",
+   "pos": "head",
+   "size": 86
+  }
+ ],
+ "frame": {
+  "x": 97,
+  "y": 300,
+  "w": 886,
+  "h": 1575
+ },
+ "capY": 1500,
+ "style": "trend",
+ "scoreboard": null,
+ "count": [],
+ "badge": null
+}
