@@ -95,3 +95,11 @@ License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
 Required credit: "Intended Force" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
+
+## bgm-volatile-reaction.mp3
+22-second steady section (from 0:38) of "Volatile Reaction", levelled.
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Volatile Reaction" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
