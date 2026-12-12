@@ -749,12 +749,24 @@
       "privacy": "private"
     },
     "facebook": {
-      "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ARyd4beo4kkdeWAA3ySpqpa'}}"
     }
   },
   {
     "video": "2026-12-13-0530-cartoon-pip-late",
+    "published": "2026-12-13T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AYKMbDEpIUwXk3U_sYrM3mW'}}"
+    }
+  },
+  {
+    "video": "2026-12-13-0530-trend-nba-cup-final",
     "published": "2026-12-13T05:30:00+05:30",
     "youtube": {
       "views": 0,
@@ -777,8 +789,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A473Vsjgpl3ehW9lINgwwgf'}}"
     }
   },
   {
@@ -791,8 +802,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AwTN1qokvd93X9ZiWwQZg1q'}}"
     }
   },
   {
