@@ -1,0 +1,98 @@
+{
+ "dur": 16.633333,
+ "endAt": 13.633333,
+ "caps": [
+  {
+   "s": 0.1,
+   "e": 1.851,
+   "text": "Last drive of"
+  },
+  {
+   "s": 1.851,
+   "e": 4.068,
+   "text": "the rivalry game."
+  },
+  {
+   "s": 4.3,
+   "e": 5.156,
+   "text": "Throw it there?"
+  },
+  {
+   "s": 5.156,
+   "e": 5.861,
+   "text": "Intercepted!"
+  },
+  {
+   "s": 6.2,
+   "e": 7.368,
+   "text": "Only one route"
+  },
+  {
+   "s": 7.368,
+   "e": 8.098,
+   "text": "is open."
+  },
+  {
+   "s": 8.2,
+   "e": 9.531,
+   "text": "One throw opens"
+  },
+  {
+   "s": 9.531,
+   "e": 10.627,
+   "text": "every route."
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle \u00b7 No timer \u00b7 Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 4.25,
+   "text": "Rivalry game. Last drive. Coach drew *39 routes*.",
+   "pos": "head",
+   "size": 56
+  },
+  {
+   "take": 0,
+   "from": 4.25,
+   "to": 6.15,
+   "text": "INTERCEPTED",
+   "pos": "head",
+   "size": 72,
+   "bg": "#e63946",
+   "color": "#fff"
+  },
+  {
+   "take": 0,
+   "from": 6.15,
+   "to": 12.867,
+   "text": "Find the one *wide open* route",
+   "pos": "head",
+   "size": 58
+  },
+  {
+   "take": 0,
+   "from": 12.867,
+   "to": 13.633333,
+   "text": "*TOUCHDOWN*",
+   "pos": "head",
+   "size": 80
+  }
+ ],
+ "frame": {
+  "x": 97,
+  "y": 300,
+  "w": 886,
+  "h": 1575
+ },
+ "capY": 1500,
+ "style": "trend",
+ "scoreboard": null,
+ "count": [],
+ "badge": null
+}
