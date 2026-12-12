@@ -86,3 +86,12 @@ Creator: rubberduck
 Source: https://opengameart.org/content/40-cc0-water-splash-slime-sfx
 License: CC0-1.0 — https://creativecommons.org/publicdomain/zero/1.0/
 Attribution is not required by the recorded license.
+
+## Intended Force (bgm-intended-force)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Intended Force" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/

@@ -1,0 +1,42 @@
+name: Make trend video (branch)
+# Renders studio/trend/*.json that have no finished video yet, using the real game build, and commits the
+# videos to this branch only (studio/trend/out/<name>/). Posting happens only after a video is moved into queue/ on main.
+on:
+  push:
+    branches: [claude/project-thread-kqfh4l]
+    paths: ["studio/trend/*.json", ".github/workflows/make-trend.yml"]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+      - run: pip install -q numpy soundfile kokoro-onnx
+      - name: Voice model
+        run: |
+          mkdir -p ~/.cache/kokoro && cd ~/.cache/kokoro
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do curl -sSL -o $f "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f"; done
+      - name: Studio deps
+        working-directory: studio
+        run: npm install --silent && npm install --no-save --silent playwright && npx playwright install --with-deps chromium
+      - name: Render
+        run: |
+          set -e
+          for s in studio/trend/*.json; do
+            n=$(basename "$s" .json); o=studio/trend/out/$n
+            if [ -f "$o/video.mp4" ] && [ "$o/video.mp4" -nt "$s" ]; then continue; fi
+            mkdir -p "$o"; (cd studio && NODE_PATH=$PWD/node_modules python3 real/make.py "../$s" --out "../$o" --keep)
+            rm -rf "$o/_work/take0/frames"
+            ffprobe -v error -show_entries format=duration:stream=width,height -of csv=p=0 "$o/video.mp4"
+          done
+      - name: Save
+        run: |
+          git config user.name "arrowpath-studio"; git config user.email "actions@users.noreply.github.com"
+          git add studio/trend/out; git diff --cached --quiet || (git commit -m "Render trend video" && git push)
