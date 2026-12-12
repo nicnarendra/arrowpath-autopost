@@ -4,7 +4,7 @@
     "published": "2026-11-25T19:00:00+05:30",
     "youtube": {
       "views": 22,
-      "likes": 1,
+      "likes": 0,
       "comments": 1,
       "privacy": "public"
     },
@@ -673,8 +673,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 104,
-      "views": 113,
+      "reach": 105,
+      "views": 114,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -685,7 +685,7 @@
     "video": "2026-12-11-0530-weather-heavy-arrows",
     "published": "2026-12-11T05:30:00+05:30",
     "youtube": {
-      "views": 3,
+      "views": 2,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -699,8 +699,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 6,
-      "views": 7,
+      "reach": 7,
+      "views": 8,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -714,11 +714,13 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
     }
   },
   {
@@ -728,11 +730,13 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
     }
   },
   {
@@ -765,11 +769,31 @@
   },
   {
     "video": "2026-12-13-2330-story-kite-knot",
-    "published": "2026-12-14T07:30:00+05:30"
+    "published": "2026-12-14T07:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-14-0530-trailer-level-500",
-    "published": "2026-12-14T05:30:00+05:30"
+    "published": "2026-12-14T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-14-2330-story-train-door",

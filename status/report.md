@@ -1,9 +1,9 @@
 # Arrow Path performance report
-Updated 2026-12-11 20:49 UTC
+Updated 2026-12-12 18:47 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
-| 2026-11-25-ap001 | 22 | 1 | 111 | 120 | 1 | 4 |
+| 2026-11-25-ap001 | 22 | 0 | 111 | 120 | 1 | 4 |
 | 2026-11-27-0530-brain-break | 1 | 0 | 41 | 45 | 1 | 3 |
 | 2026-11-27-2330-stickman-just-one-level | 1 | 0 | 106 | 121 | 3 | 1 |
 | 2026-11-27-2330-watch-closely | - | - | - | - | - | - |
@@ -30,12 +30,12 @@ Updated 2026-12-11 20:49 UTC
 | 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 70 | 80 | 0 | 0 |
 | 2026-12-09-2330-story-dishes | 0 | 0 | 48 | 67 | 0 | 0 |
 | 2026-12-10-0530-pause-challenge | 1 | 0 | 101 | 108 | 1 | 0 |
-| 2026-12-10-2330-story-school-bell | 0 | 0 | 104 | 113 | 0 | 0 |
-| 2026-12-11-0530-weather-heavy-arrows | 3 | 0 | 6 | 7 | 0 | 0 |
-| 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | - |
-| 2026-12-12-0530-quiz-lightning-round | 0 | 0 | - | - | - | - |
+| 2026-12-10-2330-story-school-bell | 0 | 0 | 105 | 114 | 0 | 0 |
+| 2026-12-11-0530-weather-heavy-arrows | 2 | 0 | 7 | 8 | 0 | 0 |
+| 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | 0 |
+| 2026-12-12-0530-quiz-lightning-round | 0 | 0 | - | - | - | 0 |
 | 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
-| 2026-12-13-2330-story-kite-knot | - | - | - | - | - | - |
-| 2026-12-14-0530-trailer-level-500 | - | - | - | - | - | - |
+| 2026-12-13-2330-story-kite-knot | 0 | 0 | - | - | - | - |
+| 2026-12-14-0530-trailer-level-500 | 0 | 0 | - | - | - | - |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
