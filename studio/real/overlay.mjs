@@ -23,7 +23,7 @@ const LOGO = new Path2D('M355 356H555V426H425V751H830V426H699V356H900V820H355Z M
 const ease = (t) => t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t);
 const back = (x) => { x = Math.max(0, Math.min(1, x)); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
-function wrap(ctx, text, maxW) { const out = []; let cur = ''; for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t.replace(/\*/g, '')).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; }
+function wrap(ctx, text, maxW) { if (text.includes('\n')) return text.split('\n').flatMap(t => wrap(ctx, t, maxW)); const out = []; let cur = ''; for (const w of text.split(' ')) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t.replace(/\*/g, '')).width > maxW && cur) { out.push(cur); cur = w; } else cur = t; } if (cur) out.push(cur); return out; }
 
 function textBox(ctx, o, t) { // bold title in a dark rounded card; *word* = mint
   const k = ease((t - o.from) / 0.18), size = o.size || 76; ctx.save(); ctx.globalAlpha = k; ctx.font = `${size}px IB, DJ`;
