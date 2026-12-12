@@ -6,8 +6,7 @@
   "link_comment": "🎯 Play Arrow Path free on Google Play 👉 {play}",
   "credits": "\n\nMusic: \"Decisions\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 License, http://creativecommons.org/licenses/by/4.0/",
   "slots_ist": [
-    "05:30",
-    "07:30"
+    "05:30"
   ],
   "require_approval": true,
   "approved_formats": [
@@ -17,7 +16,6 @@
   "link_comment_instagram": "🎯 Arrow Path is free on Google Play. Tap the link in our bio (@arrowpath profile) to download!",
   "link_comment_youtube": "🎯 Play Arrow Path free: search \"Arrow Path\" on Google Play, or tap the link on our channel page. {play}",
   "yt_footer": "\n\nArrow Path is a calm arrow puzzle game for Android: tap an arrow only when its path is clear, free every arrow and clear the board. No timer, plays offline, 3 hearts and hints when you're stuck, then endless levels that keep getting harder.\n\nCan you find the first move? Comment your answer and the level you're stuck on.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #mobilegame #androidgames #satisfying",
-  "link_comment_platforms": [
-    "facebook"
-  ]
+  "link_comment_platforms": [],
+  "slots_note": "12 Dec 2026: owner asked for one video a day (05:30 IST = 7 PM ET) and no Play Store link comment from now on."
 }

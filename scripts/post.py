@@ -374,6 +374,44 @@ def yt_kids():
     return ok
 
 
+def unschedule(dry):
+    """Items marked "unschedule": true (a dropped slot) are taken off YouTube's schedule and kept private,
+    and a Facebook reel that is still only scheduled is removed, so neither goes live."""
+    tok = None
+    for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()) if QUEUE.exists() else []:
+        pj = d / "post.json"
+        if not pj.exists(): continue
+        item = json.loads(pj.read_text())
+        if not item.get("unschedule"): continue
+        res = item.get("results", {}); yt = res.get("youtube", {}); fb = res.get("facebook", {})
+        changed = False
+        if yt.get("id") and not yt.get("unscheduled") and not yt.get("live_confirmed"):
+            if dry: log(f"== {d.name}: would take YouTube {yt['id']} off the schedule")
+            else:
+                try:
+                    tok = tok or yt_token()
+                    body = {"id": yt["id"], "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False}}
+                    r = requests.put(f"{YT}/videos", params={"part": "status"}, headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=30)
+                    if r.status_code >= 300: raise RuntimeError(f"{r.status_code} {r.text[:300]}")
+                    yt["unscheduled"] = dt.datetime.now(IST).isoformat(); yt["privacy"] = "private"; yt.pop("unschedule_error", None)
+                    log(f"== {d.name}: YouTube taken off the schedule, kept private")
+                except Exception as e:
+                    yt["unschedule_error"] = str(e)[:300]; log(f"== {d.name}: YOUTUBE UNSCHEDULE FAILED {e}")
+                changed = True
+        mtok = os.environ.get("META_PAGE_TOKEN", "").strip()
+        if mtok and fb.get("id") and fb.get("scheduled_for") and not fb.get("unscheduled") and not fb.get("live_confirmed") \
+                and dt.datetime.fromisoformat(fb["scheduled_for"]) > dt.datetime.now(IST):
+            if dry: log(f"== {d.name}: would remove scheduled Facebook reel {fb['id']}")
+            else:
+                r = requests.delete(f"{GRAPH}/{fb['id']}", params={"access_token": mtok}, timeout=30)
+                if r.status_code < 300:
+                    fb["unscheduled"] = dt.datetime.now(IST).isoformat(); fb.pop("unschedule_error", None); log(f"== {d.name}: scheduled Facebook reel removed")
+                else:
+                    fb["unschedule_error"] = f"{r.status_code} {r.text[:300]}"; log(f"== {d.name}: FACEBOOK UNSCHEDULE FAILED {r.text[:200]}")
+                changed = True
+        if changed: pj.write_text(json.dumps(item, indent=2, ensure_ascii=False) + "\n")
+
+
 def main():
     if "--yt-channel" in sys.argv:
         sys.exit(0 if yt_channel_settings("--apply" in sys.argv) else 1)
@@ -386,6 +424,7 @@ def main():
     if "--check" in sys.argv:
         sys.exit(0 if check() else 1)
     dry = "--dry-run" in sys.argv
+    unschedule(dry)
     now = dt.datetime.now(IST)
     failures = 0
     for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()) if QUEUE.exists() else []:
