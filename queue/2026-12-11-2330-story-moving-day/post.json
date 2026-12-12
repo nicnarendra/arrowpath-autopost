@@ -35,15 +35,18 @@
     "youtube": {
       "id": "MalE3sfpZo0",
       "url": "https://youtube.com/shorts/MalE3sfpZo0",
-      "privacy": "private",
+      "privacy": "public",
       "scheduled_for": "2026-12-12T07:30:00+05:30",
-      "posted_at": "2026-12-11T19:20:59.577126+05:30"
+      "posted_at": "2026-12-11T19:20:59.577126+05:30",
+      "live_confirmed": "2026-12-12T15:26:42.411807+05:30"
     },
     "facebook": {
       "id": "1179193088405781",
       "url": "https://www.facebook.com/reel/1179193088405781",
       "scheduled_for": "2026-12-12T07:30:00+05:30",
-      "posted_at": "2026-12-11T19:21:07.929346+05:30"
+      "posted_at": "2026-12-11T19:21:07.929346+05:30",
+      "live_confirmed": "2026-12-12T15:26:43.327019+05:30"
     }
-  }
+  },
+  "gave_up_at": "2026-12-12T15:26:42.075452+05:30"
 }
