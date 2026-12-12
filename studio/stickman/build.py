@@ -58,7 +58,7 @@ def main():
           f"[v][m]{'[sx]' if sfx else ''}amix=inputs={3 if sfx else 2}:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     out = ep / "video.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pic), "-i", str(ep / "voice.wav"), "-stream_loop", "-1", "-i", str(music), *sx_in,
-                    "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2",
+                    "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-map_chapters", "-1", "-dn",
                     "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
     for f in ["picture.mp4", "voice.wav", "vo-lines.json"]:
         (ep / f).unlink(missing_ok=True)

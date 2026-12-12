@@ -119,7 +119,7 @@ def main():
           f"[3:a]atrim=0:{total:.2f},volume={mv},afade=t=in:d=0.3,afade=t=out:st={total - 0.8:.2f}:d=0.8[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=600[m];"
           f"[2:a]volume=0.8[s];[v][m][s]amix=inputs=3:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     sh("ffmpeg", "-v", "error", "-y", "-i", work / "pic.mp4", "-i", work / "voice.wav", "-i", work / "sfx.wav", "-stream_loop", "-1", "-i", A / spec.get("music", "bgm-decisions.mp3"),
-       "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-t", f"{total:.3f}",
+       "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-map_chapters", "-1", "-dn", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2", "-t", f"{total:.3f}",
        "-movflags", "+faststart", out / "video.mp4")
     (out / "script.json").write_text(json.dumps(spec, indent=1, ensure_ascii=False) + "\n")
     if post:
