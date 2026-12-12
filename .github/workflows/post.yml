@@ -21,7 +21,7 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [check, dry-run, post, report, yt-kids, yt-channel, yt-channel-apply, fb-about, verify, play-check, play-listing, play-listing-apply]
+        options: [check, dry-run, post, report, yt-kids, yt-channel, yt-channel-apply, fb-about, verify, play-check, play-listing, play-listing-apply, diag]
         default: check
 
 permissions:
@@ -70,6 +70,7 @@ jobs:
             play-check) python scripts/play.py check ;;
             play-listing) python scripts/play.py listing ;;
             play-listing-apply) python scripts/play.py listing --apply ;;
+            diag) python tools/diag.py ;;
           esac
       - name: Save results
         if: always()
