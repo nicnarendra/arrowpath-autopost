@@ -416,7 +416,10 @@ def main():
         results = item.setdefault("results", {})
         plats = item.get("platforms", list(PLATFORMS))
         todo = [p for p in plats if not results.get(p, {}).get("id")]
-        need_comment = [p for p in plats if results.get(p, {}).get("id") and not results[p].get("link_comment_id")]
+        # Link comment only where links are clickable and it doesn't look like spam (owner's ok, 13 Dec 2026: YouTube
+        # Shorts feed showed 33 Shorts 3 times while every Short got an instant Play Store link comment).
+        link_plats = CFG.get("link_comment_platforms", list(COMMENTERS))
+        need_comment = [p for p in plats if p in link_plats and results.get(p, {}).get("id") and not results[p].get("link_comment_id")]
         need_live = [p for p in plats if results.get(p, {}).get("scheduled_for") and not results[p].get("live_confirmed")
                      and now >= due + dt.timedelta(minutes=2)]
         if need_live and not dry:
@@ -441,7 +444,7 @@ def main():
             try:
                 results[p] = {**PLATFORMS[p](item, d / "video.mp4"), "posted_at": dt.datetime.now(IST).isoformat()}
                 log(f"   {p}: posted {results[p].get('url')}")
-                need_comment.append(p)
+                if p in link_plats: need_comment.append(p)
             except Exception as e:
                 failures += 1; results[p] = {"error": str(e)[:500], "failed_at": dt.datetime.now(IST).isoformat()}
                 log(f"   {p}: FAILED {e}")
