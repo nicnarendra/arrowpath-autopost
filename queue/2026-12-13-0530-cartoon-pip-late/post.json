@@ -1,49 +1,52 @@
 {
-  "publish_at": "2026-12-13T05:30:00+05:30",
-  "platforms": [
-    "youtube",
-    "facebook",
-    "instagram"
+ "publish_at": "2026-12-13T05:30:00+05:30",
+ "platforms": [
+  "youtube",
+  "facebook",
+  "instagram"
+ ],
+ "format": "story-c5-cartoon-pip-late",
+ "plan_code": "C5",
+ "hook": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇",
+ "render": {
+  "duration": 21.27,
+  "source": "studio/styles/pip-late"
+ },
+ "youtube": {
+  "title": "Pip is late for school. Wake up Bob! #shorts",
+  "description": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
+  "tags": [
+   "arrow path",
+   "arrow puzzle",
+   "puzzle game",
+   "brain teaser",
+   "logic puzzle",
+   "funny",
+   "relatable",
+   "mobile game"
   ],
-  "format": "story-c5-cartoon-pip-late",
-  "plan_code": "C5",
-  "hook": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇",
-  "render": {
-    "duration": 21.27,
-    "source": "studio/styles/pip-late"
-  },
+  "categoryId": "20",
+  "privacy": "public"
+ },
+ "caption": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+ "ig_caption": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
+ "approved": "2026-12-08 owner",
+ "results": {
   "youtube": {
-    "title": "Pip is late for school. Wake up Bob! #shorts",
-    "description": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts",
-    "tags": [
-      "arrow path",
-      "arrow puzzle",
-      "puzzle game",
-      "brain teaser",
-      "logic puzzle",
-      "funny",
-      "relatable",
-      "mobile game"
-    ],
-    "categoryId": "20",
-    "privacy": "public"
+   "id": "NyPd-k7pfCs",
+   "url": "https://youtube.com/shorts/NyPd-k7pfCs",
+   "privacy": "private",
+   "scheduled_for": "2026-12-13T05:30:00+05:30",
+   "posted_at": "2026-12-11T19:21:29.852755+05:30"
   },
-  "caption": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
-  "ig_caption": "Pip is late for school, but he's stuck behind Gus, Lola... and a sleeping Bob. Wake the one with nothing in his way and everyone runs! Who's the Bob in your family? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #relatable #reels",
-  "approved": "2026-12-08 owner",
-  "results": {
-    "youtube": {
-      "id": "NyPd-k7pfCs",
-      "url": "https://youtube.com/shorts/NyPd-k7pfCs",
-      "privacy": "private",
-      "scheduled_for": "2026-12-13T05:30:00+05:30",
-      "posted_at": "2026-12-11T19:21:29.852755+05:30"
-    },
-    "facebook": {
-      "id": "1164737489255249",
-      "url": "https://www.facebook.com/reel/1164737489255249",
-      "scheduled_for": "2026-12-13T05:30:00+05:30",
-      "posted_at": "2026-12-11T19:21:37.753028+05:30"
-    }
+  "facebook": {
+   "id": "1164737489255249",
+   "url": "https://www.facebook.com/reel/1164737489255249",
+   "scheduled_for": "2026-12-13T05:30:00+05:30",
+   "posted_at": "2026-12-11T19:21:37.753028+05:30"
   }
+ },
+ "hold": true,
+ "unschedule": true,
+ "note": "12 Dec: owner asked for trend-based videos only, so this non-trend video is held and taken off the schedule."
 }
