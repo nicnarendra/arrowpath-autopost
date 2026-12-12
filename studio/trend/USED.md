@@ -7,4 +7,6 @@ no team names, logos, player names or footage.
 | Post date (IST) | Trend | Angle in the video | Queue folder |
 |---|---|---|---|
 | not posted (owner rejected, 12 Dec) | US college football rivalry game day (Sat 12 Dec) | Coach's play sheet with 39 routes; one is wide open | removed from queue |
-| 2026-12-13 05:30 | NBA Cup final, Spurs vs Celtics (Celtics won 94-84 on 11 Dec) | Boston locked every lane; find the one open lane | 2026-12-13-0530-trend-nba-cup-final |
+| 2026-12-13 05:30 | NBA Cup final, Spurs vs Celtics (Celtics won 94-84 on 11 Dec) | Drawn arena: Boston's defense locks every lane, lanes become arrows, one open lane, 94-84; then the real game (first gameplay-only cut rejected) | 2026-12-13-0530-trend-nba-cup-final |
+
+Template (owner, 12 Dec): trend visuals first (drawn story of the moment, one scene per line), then the scene turns into the real Arrow Path game.
