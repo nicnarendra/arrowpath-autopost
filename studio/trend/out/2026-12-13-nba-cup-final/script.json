@@ -1,0 +1,119 @@
+{
+ "style": "trend",
+ "trend": "NBA Cup final, Spurs vs Celtics (Celtics won 94-84, Fri 11 Dec 2026, Indianapolis; Boston's defense held San Antonio to 40.5% shooting). Top US Google Trends search on 12 Dec. Team names only in words; no logos, jerseys, player likenesses or footage.",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "cap_words": 3,
+ "music": "bgm-volatile-reaction.mp3",
+ "music_vol": 0.2,
+ "takes": [
+  {
+   "level": 45,
+   "hearts": 3,
+   "theme": "white",
+   "actions": [
+    {
+     "wait": 4.25
+    },
+    {
+     "tap": "blocked",
+     "after": 1.9
+    },
+    {
+     "wait": 2.0
+    },
+    {
+     "tap": "free",
+     "after": 0.3
+    },
+    {
+     "clear": true,
+     "gap": 0.2,
+     "accel": 0.86,
+     "min": 0.06,
+     "after": 1.2
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.1,
+   "text": "NBA Cup final. Spurs versus Celtics. Every lane locked.",
+   "caption": "NBA Cup final. Spurs vs Celtics. Every lane locked."
+  },
+  {
+   "take": 0,
+   "t": 4.3,
+   "text": "Force a shot? Blocked!",
+   "caption": "Force a shot? Blocked!"
+  },
+  {
+   "take": 0,
+   "t": 6.2,
+   "text": "Only one lane is open.",
+   "caption": "One lane's open."
+  },
+  {
+   "take": 0,
+   "t": 8.2,
+   "text": "One shot opens the whole board.",
+   "caption": "One shot opens the whole board."
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Arrow Path. Free on Google Play. Can you find the open lane?"
+  }
+ ],
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 4.25,
+   "text": "NBA Cup Final: *Spurs vs Celtics*",
+   "pos": "head",
+   "size": 66
+  },
+  {
+   "take": 0,
+   "from": 4.25,
+   "to": 6.15,
+   "text": "BLOCKED",
+   "pos": "head",
+   "size": 76,
+   "bg": "#e63946",
+   "color": "#fff"
+  },
+  {
+   "take": 0,
+   "from": 6.15,
+   "to": "CLEAR",
+   "text": "Find the one *open lane*",
+   "pos": "head",
+   "size": 60
+  },
+  {
+   "take": 0,
+   "from": "CLEAR",
+   "to": 99,
+   "text": "*SWISH*",
+   "pos": "head",
+   "size": 86
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle · No timer · Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "post": {
+  "code": "T1",
+  "date": "2026-12-13",
+  "slot": "05:30",
+  "name": "trend-nba-cup-final",
+  "yt_title": "NBA Cup Final: Spurs vs Celtics. Can you find the open lane? 🏀",
+  "text": "NBA Cup Final: Spurs vs Celtics 🏀 Boston locked every lane. Can you find the one open lane? 👇"
+ }
+}
