@@ -1,0 +1,103 @@
+{
+ "dur": 15.833333,
+ "endAt": 12.433333,
+ "caps": [
+  {
+   "s": 0.15,
+   "e": 1.447,
+   "text": "The big game"
+  },
+  {
+   "s": 1.447,
+   "e": 3.114,
+   "text": "ended. Every car"
+  },
+  {
+   "s": 3.114,
+   "e": 4.225,
+   "text": "wants out."
+  },
+  {
+   "s": 3.4,
+   "e": 4.506,
+   "text": "He floors it."
+  },
+  {
+   "s": 4.506,
+   "e": 5.244,
+   "text": "Blocked."
+  },
+  {
+   "s": 5.7,
+   "e": 6.964,
+   "text": "Find the clear"
+  },
+  {
+   "s": 6.964,
+   "e": 7.833,
+   "text": "road out."
+  },
+  {
+   "s": 8.4,
+   "e": 9.687,
+   "text": "One goes. The"
+  },
+  {
+   "s": 9.687,
+   "e": 10.717,
+   "text": "lot opens."
+  }
+ ],
+ "end": {
+  "dur": 3.4,
+  "line": "Calm arrow puzzle \u00b7 No timer \u00b7 Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "texts": [
+  {
+   "take": 0,
+   "from": 0.0,
+   "to": 3.3,
+   "text": "The big game just ended. *Everyone* wants out.",
+   "pos": "head",
+   "size": 58
+  },
+  {
+   "take": 0,
+   "from": 3.3,
+   "to": 5.6,
+   "text": "BLOCKED",
+   "pos": "head",
+   "size": 70,
+   "bg": "#e63946",
+   "color": "#fff"
+  },
+  {
+   "take": 0,
+   "from": 5.6,
+   "to": 12.433333,
+   "text": "Tap only the car with a *clear road*",
+   "pos": "head",
+   "size": 58
+  },
+  {
+   "take": 0,
+   "from": 11.518,
+   "to": 12.433333,
+   "text": "Lot cleared. *Home before the highlights.*",
+   "pos": "head",
+   "size": 58
+  }
+ ],
+ "frame": {
+  "x": 97,
+  "y": 300,
+  "w": 886,
+  "h": 1575
+ },
+ "capY": 1500,
+ "style": "trend",
+ "scoreboard": null,
+ "count": [],
+ "badge": null
+}
