@@ -10,4 +10,4 @@ no team names, logos, player names or footage.
 | 2026-12-13 05:30 | NBA Cup final, Spurs vs Celtics (Celtics won 94-84 on 11 Dec) | Drawn arena: Boston's defense locks every lane, lanes become arrows, one open lane, 94-84; then the real game (first gameplay-only cut rejected) | 2026-12-13-0530-trend-nba-cup-final |
 
 Template (owner, 12 Dec): trend visuals first (drawn story of the moment, one scene per line), then the scene turns into the real Arrow Path game.
-Owner, 12 Dec: Claude makes and posts the daily trend video without asking him (no hold, no approval wait). It must go out at 05:30 IST without fail.
+Each day's video is made by the evening, queued with hold, and posted at 05:30 IST once the owner says yes.
