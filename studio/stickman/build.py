@@ -46,12 +46,18 @@ def main():
     subprocess.run(["node", str(ep / "scene.mjs")], check=True, cwd=STUDIO)
     pic = ep / "picture.mp4"
     dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(pic)], capture_output=True, text=True).stdout)
-    music = STUDIO / "assets" / "audio" / "bgm-decisions.mp3"
+    music = STUDIO / "assets" / "audio" / arg("--music", "bgm-decisions.mp3"); mvol = float(arg("--music-vol", "0.16"))
+    sfx = json.loads((ep / "sfx.json").read_text()) if (ep / "sfx.json").exists() else []  # [{t, file, vol}] written by the scene
+    sx_in, sx_f = [], []
+    for j, e in enumerate(sfx):
+        sx_in += ["-i", str(STUDIO / "assets" / "audio" / e["file"])]; sx_f.append(f"[{3 + j}:a]volume={e.get('vol', 0.6)},adelay={int(e['t'] * 1000)}:all=1[x{j}]")
+    sx_mix = (";" + ";".join(sx_f) + ";" + "".join(f"[x{j}]" for j in range(len(sfx))) + f"amix=inputs={len(sfx)}:normalize=0[sx]") if sfx else ""
     fc = (f"[1:a]highpass=f=85,equalizer=f=3200:t=q:w=1.2:g=2.5,acompressor=threshold=0.08:ratio=3:attack=6:release=150:makeup=2,volume=1.15,apad,asplit=2[v][vk];"
-          f"[2:a]atrim=0:{dur:.2f},volume=0.16,afade=t=in:d=0.3,afade=t=out:st={dur - 0.8:.2f}:d=0.8[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=600[m];"
-          f"[v][m]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
+          f"[2:a]atrim=0:{dur:.2f},volume={mvol},afade=t=in:d=0.3,afade=t=out:st={dur - 0.8:.2f}:d=0.8[m0];[m0][vk]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=600[m];"
+          + (sx_mix[1:] + ";" if sfx else "") +
+          f"[v][m]{'[sx]' if sfx else ''}amix=inputs={3 if sfx else 2}:normalize=0:duration=first,alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=11[a]")
     out = ep / "video.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pic), "-i", str(ep / "voice.wav"), "-stream_loop", "-1", "-i", str(music),
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(pic), "-i", str(ep / "voice.wav"), "-stream_loop", "-1", "-i", str(music), *sx_in,
                     "-filter_complex", fc, "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ac", "2",
                     "-t", f"{dur:.2f}", "-movflags", "+faststart", str(out)], check=True)
     for f in ["picture.mp4", "voice.wav", "vo-lines.json"]:
