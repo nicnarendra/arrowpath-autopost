@@ -1,0 +1,102 @@
+name: Arrow Path slot start
+
+# Starts the posting robot at the exact minute of given slots, because GitHub's own timer
+# sometimes skips scheduled runs for hours (12 Dec 2026: nothing ran from 03:30 to 15:26 IST,
+# so both Instagram posts were missed). Started by hand with the slot times (UTC).
+# It sleeps until each slot (+5 s) and then starts post.yml, which posts anything due.
+# Each job can wait up to 5.5 h, so a chain of jobs covers slots up to ~16 h ahead.
+# Note: this repo is private, so the waiting time counts against Actions minutes.
+
+on:
+  workflow_dispatch:
+    inputs:
+      slots:
+        description: "Slot times in UTC, space separated, e.g. 2026-12-13T00:00:00Z 2026-12-13T02:00:00Z"
+        required: true
+      post_mode:
+        description: "Mode for post.yml (post, or check to test)"
+        default: post
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: arrowpath-slot-start
+  cancel-in-progress: true
+
+env:
+  SLOTS: ${{ github.event.inputs.slots }}
+  POST_MODE: ${{ github.event.inputs.post_mode }}
+  GH_TOKEN: ${{ github.token }}
+  REPO: ${{ github.repository }}
+
+jobs:
+  wait1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait for each slot, then start the posting robot
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          for s in $SLOTS; do
+            t=$(( $(date -d "$s" +%s) + 5 ))
+            now=$(date +%s)
+            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
+            for i in 1 2 3 4 5; do
+              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
+                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
+              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
+              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
+            done
+          done
+  wait2:
+    needs: wait1
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait for each slot, then start the posting robot
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          for s in $SLOTS; do
+            t=$(( $(date -d "$s" +%s) + 5 ))
+            now=$(date +%s)
+            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
+            for i in 1 2 3 4 5; do
+              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
+                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
+              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
+              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
+            done
+          done
+  wait3:
+    needs: wait2
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - name: Wait for each slot, then start the posting robot
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          for s in $SLOTS; do
+            t=$(( $(date -d "$s" +%s) + 5 ))
+            now=$(date +%s)
+            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
+            for i in 1 2 3 4 5; do
+              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
+                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
+                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
+              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
+              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
+            done
+          done
