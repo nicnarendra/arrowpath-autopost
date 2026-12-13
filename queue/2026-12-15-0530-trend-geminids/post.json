@@ -1,0 +1,40 @@
+{
+  "publish_at": "2026-12-15T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-trend-geminids",
+  "plan_code": "T3",
+  "hook": "The Geminid meteor shower just lit up the sky 🌠 Up to 50 shooting stars an hour, all flying out from Gemini. Each one needs a clear path. Can you clear the sky? 👇",
+  "render": {
+    "duration": 27.51,
+    "source": "studio/trend/2026-12-15-geminids-story (drawn story, then real gameplay, level 131)"
+  },
+  "youtube": {
+    "title": "Geminid Meteor Shower 2026: can you clear the sky? 🌠 #shorts",
+    "description": "The Geminid meteor shower just lit up the sky 🌠 Up to 50 shooting stars an hour, all flying out from Gemini. Each one needs a clear path. Can you clear the sky? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#Geminids #GeminidMeteorShower #MeteorShower #ShootingStars #Stargazing #NightSky #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts\n\nMusic: \"Ether Vox\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+    "tags": [
+      "geminid meteor shower",
+      "geminids 2026",
+      "meteor shower",
+      "shooting stars",
+      "stargazing",
+      "night sky",
+      "space puzzle",
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "offline puzzle game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "The Geminid meteor shower just lit up the sky 🌠 Up to 50 shooting stars an hour, all flying out from Gemini. Each one needs a clear path. Can you clear the sky? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#Geminids #GeminidMeteorShower #MeteorShower #ShootingStars #Stargazing #NightSky #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "The Geminid meteor shower just lit up the sky 🌠 Up to 50 shooting stars an hour, all flying out from Gemini. Each one needs a clear path. Can you clear the sky? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#Geminids #GeminidMeteorShower #MeteorShower #ShootingStars #Stargazing #NightSky #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true,
+  "note": "Trend story video for the Geminid meteor shower (peak night 13-14 Dec 2026). Held until the owner says yes."
+}
