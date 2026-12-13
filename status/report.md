@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-13 18:16 UTC
+Updated 2026-12-13 19:01 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Updated 2026-12-13 18:16 UTC
 | 2026-12-12-0530-quiz-lightning-round | 1 | 0 | - | - | - | 0 |
 | 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
-| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 724 | 852 | 16 | 0 |
+| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 740 | 872 | 16 | 0 |
 | 2026-12-13-2330-story-kite-knot | 0 | 0 | - | - | - | - |
 | 2026-12-14-0530-trailer-level-500 | 0 | 0 | - | - | - | - |
 | 2026-12-14-0530-trend-heisman | 0 | 0 | - | - | - | - |
