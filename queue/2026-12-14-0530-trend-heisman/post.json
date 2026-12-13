@@ -1,0 +1,40 @@
+{
+  "publish_at": "2026-12-14T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-trend-heisman",
+  "plan_code": "T2",
+  "hook": "Jeremiah Smith wins the Heisman Trophy 🏈 20 touchdown catches, and every defense tried to wall him in. He kept finding the gap. Can you find it? 👇",
+  "render": {
+    "duration": 26.4,
+    "source": "studio/trend/2026-12-14-heisman-story (drawn story, then real gameplay, level 88)"
+  },
+  "youtube": {
+    "title": "Heisman Trophy 2026: Jeremiah Smith found the gap 🏈 #shorts",
+    "description": "Jeremiah Smith wins the Heisman Trophy 🏈 20 touchdown catches, and every defense tried to wall him in. He kept finding the gap. Can you find it? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#Heisman #HeismanTrophy #JeremiahSmith #OhioState #Buckeyes #CollegeFootball #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts\n\nMusic: \"Intended Force\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+    "tags": [
+      "heisman trophy",
+      "heisman 2026",
+      "jeremiah smith",
+      "ohio state",
+      "buckeyes",
+      "college football",
+      "football puzzle",
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "offline puzzle game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Jeremiah Smith wins the Heisman Trophy 🏈 20 touchdown catches, and every defense tried to wall him in. He kept finding the gap. Can you find it? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#Heisman #HeismanTrophy #JeremiahSmith #OhioState #Buckeyes #CollegeFootball #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Jeremiah Smith wins the Heisman Trophy 🏈 20 touchdown catches, and every defense tried to wall him in. He kept finding the gap. Can you find it? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#Heisman #HeismanTrophy #JeremiahSmith #OhioState #Buckeyes #CollegeFootball #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "hold": true,
+  "note": "Trend story video for the 2026 Heisman Trophy (Ohio State WR Jeremiah Smith, 12 Dec). Held until the owner says yes."
+}
