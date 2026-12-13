@@ -103,3 +103,11 @@ License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
 Required credit: "Volatile Reaction" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
+
+## Ether Vox (bgm-ether-vox)
+30 s section from 0:55, levelled, chapters and metadata removed.
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Ether Vox" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
