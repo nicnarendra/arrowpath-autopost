@@ -43,7 +43,7 @@ jobs:
             t=$(( $(date -d "$s" +%s) + 5 ))
             now=$(date +%s)
             if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
             echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
             for i in 1 2 3 4 5; do
               code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
@@ -66,7 +66,7 @@ jobs:
             t=$(( $(date -d "$s" +%s) + 5 ))
             now=$(date +%s)
             if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
             echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
             for i in 1 2 3 4 5; do
               code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
@@ -89,7 +89,7 @@ jobs:
             t=$(( $(date -d "$s" +%s) + 5 ))
             now=$(date +%s)
             if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit, the next job takes it"; exit 0; fi
+            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
             echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
             for i in 1 2 3 4 5; do
               code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
