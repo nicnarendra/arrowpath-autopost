@@ -1,0 +1,28 @@
+{
+ "dur": 13.2,
+ "endAt": 10.2,
+ "caps": [
+  {
+   "s": 0.2,
+   "e": 1.169,
+   "text": "Find the gap."
+  }
+ ],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle \u00b7 No timer \u00b7 Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "texts": [],
+ "frame": {
+  "x": 97,
+  "y": 300,
+  "w": 886,
+  "h": 1575
+ },
+ "capY": 1500,
+ "style": "trend",
+ "scoreboard": null,
+ "count": [],
+ "badge": null
+}
