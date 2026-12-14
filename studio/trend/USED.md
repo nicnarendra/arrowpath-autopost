@@ -9,7 +9,7 @@ team and player names in words are fine; no logos, likenesses or footage.
 | not posted (owner rejected, 12 Dec) | US college football rivalry game day (Sat 12 Dec) | Coach's play sheet with 39 routes; one is wide open | removed from queue |
 | 2026-12-13 05:30 | NBA Cup final, Spurs vs Celtics (Celtics won 94-84 on 11 Dec) | Drawn arena: Boston's defense locks every lane, lanes become arrows, one open lane, 94-84; then the real game (first gameplay-only cut rejected) | 2026-12-13-0530-trend-nba-cup-final |
 | 2026-12-14 05:30 | Heisman Trophy 2026: Ohio State WR Jeremiah Smith (announced 12 Dec; 20 receiving TDs, FBS lead) | Drawn award night, 20 footballs drop into the end zone, defenses wall him in, he finds the gap; then the real game (level 88) | 2026-12-14-0530-trend-heisman |
-| 2026-12-15 05:30 (held for owner's yes) | Geminid meteor shower (peak night 13-14 Dec; up to ~50 an hour, radiant in Gemini) | Drawn night sky with a family watching, count to 50, streaks out of Gemini, streaks become arrows that need a clear path; then the real game (level 131) | 2026-12-15-0530-trend-geminids |
+| 2026-12-15 05:30 | Geminid meteor shower (peak night 13-14 Dec; up to ~50 an hour, radiant in Gemini) | Drawn night sky with a family watching, count to 50, streaks out of Gemini, streaks become arrows that need a clear path; then the real game (level 131) | 2026-12-15-0530-trend-geminids |
 
 Template (owner, 12 Dec): trend visuals first (drawn story of the moment, one scene per line), then the scene turns into the real Arrow Path game.
 Each day's video is made by the evening, queued with hold, and posted at 05:30 IST once the owner says yes.
