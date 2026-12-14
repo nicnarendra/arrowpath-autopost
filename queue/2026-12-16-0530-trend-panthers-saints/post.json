@@ -1,0 +1,41 @@
+{
+  "publish_at": "2026-12-16T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-trend-panthers-saints",
+  "plan_code": "T4",
+  "hook": "Panthers 52, Saints 35 🏈 Carolina just tied its team scoring record, with touchdowns on six of its first eight drives. Every score opened the next lane. Can you clear them all? 👇",
+  "render": {
+    "duration": 26.98,
+    "source": "studio/trend/2026-12-16-panthers-story (drawn story, then real gameplay, level 157)"
+  },
+  "youtube": {
+    "title": "Panthers vs Saints 52-35: can you clear them all? 🏈 #shorts",
+    "description": "Panthers 52, Saints 35 🏈 Carolina just tied its team scoring record, with touchdowns on six of its first eight drives. Every score opened the next lane. Can you clear them all? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#Panthers #Saints #PanthersVsSaints #KeepPounding #NFL #NFLFootball #NFCSouth #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts\n\nMusic: \"Crypto\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+    "tags": [
+      "panthers vs saints",
+      "panthers saints 52 35",
+      "carolina panthers",
+      "new orleans saints",
+      "panthers scoring record",
+      "nfl week 15",
+      "nfc south",
+      "football puzzle",
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle",
+      "offline puzzle game"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Panthers 52, Saints 35 🏈 Carolina just tied its team scoring record, with touchdowns on six of its first eight drives. Every score opened the next lane. Can you clear them all? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#Panthers #Saints #PanthersVsSaints #KeepPounding #NFL #NFLFootball #NFCSouth #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Panthers 52, Saints 35 🏈 Carolina just tied its team scoring record, with touchdowns on six of its first eight drives. Every score opened the next lane. Can you clear them all? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#Panthers #Saints #PanthersVsSaints #KeepPounding #NFL #NFLFootball #NFCSouth #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "note": "Trend story video for the Panthers 52, Saints 35 game (Sun 13 Dec 2026, Carolina tied its single-game scoring record). Held for the owner's yes.",
+  "hold": true
+}
