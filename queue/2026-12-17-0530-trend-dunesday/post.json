@@ -1,0 +1,40 @@
+{
+  "publish_at": "2026-12-17T05:30:00+05:30",
+  "platforms": [
+    "youtube",
+    "facebook",
+    "instagram"
+  ],
+  "format": "story-trend-dunesday",
+  "plan_code": "T5",
+  "hook": "Dunesday is here 🍿 Avengers: Doomsday and Dune: Part Three open the same weekend, and together they just broke a theater presale record: over $100 million. Filling a packed theater takes one clear aisle at a time. Can you clear the theater? 👇",
+  "render": {
+    "duration": 31.48,
+    "source": "studio/trend/2026-12-17-dunesday-story (drawn story, then real gameplay, level 184)"
+  },
+  "youtube": {
+    "title": "Dunesday: Avengers Doomsday vs Dune Part Three. Can you clear the theater? 🍿 #shorts",
+    "description": "Dunesday is here 🍿 Avengers: Doomsday and Dune: Part Three open the same weekend, and together they just broke a theater presale record: over $100 million. Filling a packed theater takes one clear aisle at a time. Can you clear the theater? 👇\n\nArrow Path is a calm arrow puzzle: tap an arrow only when its path is clear and clear the board. No timer, plays offline, free on Google Play.\n\n#Dunesday #AvengersDoomsday #DunePartThree #Doomsday #Dune3 #BoxOffice #Movies #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #shorts\n\nMusic: \"Gathering Darkness\" Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0.",
+    "tags": [
+      "dunesday",
+      "avengers doomsday",
+      "dune part three",
+      "doomsday dune box office",
+      "dune 3",
+      "box office record",
+      "movie presales",
+      "opening weekend",
+      "arrow path",
+      "arrow puzzle",
+      "puzzle game",
+      "brain teaser",
+      "logic puzzle"
+    ],
+    "categoryId": "20",
+    "privacy": "public"
+  },
+  "caption": "Dunesday is here 🍿 Avengers: Doomsday and Dune: Part Three open the same weekend, and together they just broke a theater presale record: over $100 million. Filling a packed theater takes one clear aisle at a time. Can you clear the theater? 👇\n\n▶ Play Arrow Path free on Google Play: {play}\n\n#Dunesday #AvengersDoomsday #DunePartThree #Doomsday #Dune3 #BoxOffice #Movies #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle",
+  "ig_caption": "Dunesday is here 🍿 Avengers: Doomsday and Dune: Part Three open the same weekend, and together they just broke a theater presale record: over $100 million. Filling a packed theater takes one clear aisle at a time. Can you clear the theater? 👇\n\n📲 Play Arrow Path free: link in bio\n\n#Dunesday #AvengersDoomsday #DunePartThree #Doomsday #Dune3 #BoxOffice #Movies #arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #puzzle #reels",
+  "note": "Trend story video for Dunesday (both films preview Thu 17 Dec, open Fri 18 Dec; AMC/Odeon presales over $100M per TheWrap, 14 Dec). Held for the owner's yes.",
+  "hold": true
+}
