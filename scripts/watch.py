@@ -144,6 +144,9 @@ def scan(now):
             for k in ("live_error", "reschedule_error", "unschedule_error"):
                 if yt.get(k) and now - due <= LOOKBACK:
                     problems.append({"key": f"{ch['key']}/{name}/{k}", "text": f"{head}: YouTube {k.replace('_', ' ')}: {clean(yt[k])}"})
+            fbr = res.get("facebook", {})
+            if fbr.get("live_error") and now - due <= LOOKBACK:
+                problems.append({"key": f"{ch['key']}/{name}/fb_live_error", "text": f"{head}: Facebook live check: {clean(fbr['live_error'])}"})
             # Schedule-ahead upload that YouTube should have made public
             if yt.get("id") and yt.get("scheduled_for") and not yt.get("live_confirmed"):
                 sched = dt.datetime.fromisoformat(yt["scheduled_for"])
@@ -162,6 +165,53 @@ def scan(now):
     return problems
 
 
+def slot_board(now):
+    """Every slot from 36 h ago to 50 h ahead, with each platform's state. Public: no titles of
+    unposted items beyond their folder name, and a YouTube id only once the slot has passed."""
+    out = []
+    for ch in CHANNELS:
+        q = ROOT / ch["queue"]
+        if not q.exists():
+            continue
+        cfg = json.loads((ROOT / ch["config"]).read_text())
+        need_approval = cfg.get("require_approval", False); ahead = cfg.get("schedule_ahead", False)
+        for d in sorted(p for p in q.iterdir() if p.is_dir()):
+            try:
+                it = json.loads((d / "post.json").read_text()); due = dt.datetime.fromisoformat(it["publish_at"])
+            except (OSError, KeyError, ValueError):
+                continue
+            if not (now - dt.timedelta(hours=36) <= due <= now + dt.timedelta(hours=50)):
+                continue
+            if pulled(it) or it.get("replaced_by"):
+                continue
+            res = it.get("results", {}); passed = now >= due; plats = {}
+            for p in it.get("platforms", []):
+                r = res.get(p, {})
+                if r.get("live_confirmed") or (r.get("id") and not r.get("scheduled_for")):
+                    plats[p] = "live"
+                elif r.get("id"):
+                    plats[p] = "scheduled"
+                elif r.get("error") or r.get("schedule_error"):
+                    plats[p] = "error"
+                elif not passed and p == "instagram" and ahead:
+                    plats[p] = "posts_at_slot"  # Instagram has no scheduling API: the robot posts it at the slot
+                else:
+                    plats[p] = "not_posted"
+            state = ("on_hold" if it.get("hold") else
+                     "waiting_approval" if need_approval and not it.get("approved") else
+                     "live" if plats and all(v == "live" for v in plats.values()) else
+                     "partly_live" if any(v == "live" for v in plats.values()) else
+                     "scheduled" if plats and all(v in ("scheduled", "live", "posts_at_slot") for v in plats.values()) else "pending")
+            row = {"channel": ch["name"], "item": d.name, "slot_ist": ist(due), "slot": due.isoformat(),
+                   "slot_passed": passed, "state": state, "platforms": plats}
+            if passed and res.get("youtube", {}).get("id") and not cfg.get("youtube_embeds_off"):
+                v = res["youtube"]["id"]
+                row["youtube_url"] = f"https://www.youtube.com/watch?v={v}"
+                row["youtube_check_url"] = f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={v}&format=json"
+            out.append(row)
+    return sorted(out, key=lambda r: r["slot"])
+
+
 def main():
     now = dt.datetime.now(IST)
     if os.environ.get("WATCH_NOW"):  # for testing: pretend it is this time
@@ -176,6 +226,12 @@ def main():
             f.write("### Posting watch\n" + ("\n".join(f"- {p['text']}" for p in problems) or "All posts on time.") + "\n")
     print("WATCH_JSON " + json.dumps({"checked_at": now.isoformat(), "repo": REPO,
                                       "problems": [re.sub(r"[*`]", "", p["text"]) for p in problems]}, ensure_ascii=False))
+    if os.environ.get("PUBLIC_STATUS"):  # status/watch.json, readable at raw.githubusercontent.com with no login
+        board = {"checked_at": now.isoformat(), "checked_at_ist": ist(now),
+                 "note": "Written by the posting watchdog after every posting run (at least every 3 hours). "
+                         "Older than 4 hours means the robots are not running.",
+                 "problems": [re.sub(r"[*`]", "", p["text"]) for p in problems], "slots": slot_board(now)}
+        (ROOT / "status" / "watch.json").write_text(json.dumps(board, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

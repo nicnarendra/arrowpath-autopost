@@ -1,0 +1,51 @@
+{
+ "checked_at": "2026-12-15T17:27:09.740064+05:30",
+ "checked_at_ist": "15 Dec 17:27 IST",
+ "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
+ "problems": [],
+ "slots": [
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-14-0530-trend-heisman",
+   "slot_ist": "14 Dec 05:30 IST",
+   "slot": "2026-12-14T05:30:00+05:30",
+   "slot_passed": true,
+   "state": "live",
+   "platforms": {
+    "youtube": "live",
+    "facebook": "live",
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=kVHdylBPNd8",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=kVHdylBPNd8&format=json"
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-15-0530-trend-geminids",
+   "slot_ist": "15 Dec 05:30 IST",
+   "slot": "2026-12-15T05:30:00+05:30",
+   "slot_passed": true,
+   "state": "partly_live",
+   "platforms": {
+    "youtube": "live",
+    "facebook": "live",
+    "instagram": "not_posted"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=qaeUaztr-dg",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=qaeUaztr-dg&format=json"
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-16-0530-trend-panthers-saints",
+   "slot_ist": "16 Dec 05:30 IST",
+   "slot": "2026-12-16T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "scheduled",
+   "platforms": {
+    "youtube": "scheduled",
+    "facebook": "scheduled",
+    "instagram": "posts_at_slot"
+   }
+  }
+ ]
+}

@@ -8,8 +8,8 @@ on:
     # every 10 minutes until 3 hours after the second slot (the robot's retry window). Nothing posts twice;
     # idle runs make no commits.
     - cron: "*/10 0-5 * * *"
-    # Safety sweep every 6 hours
-    - cron: "50 */6 * * *"
+    # Safety sweep every 3 hours (repo public since 15 Dec, so runs are free); also refreshes status/watch.json
+    - cron: "50 */3 * * *"
     # Daily 9:00 AM IST performance report, with a backup at 9:45 AM IST
     - cron: "30 3 * * *"
     - cron: "15 4 * * *"
@@ -83,4 +83,13 @@ jobs:
       # Claude check routines read. Read-only.
       - name: Check every post is out on time
         if: ${{ always() && github.event_name != 'push' }}
+        env:
+          PUBLIC_STATUS: "1"
         run: python scripts/watch.py
+      - name: Publish the slot board (status/watch.json, read by the Claude check with no login)
+        if: ${{ always() && github.event_name != 'push' }}
+        run: |
+          git config user.name "arrowpath-autopost"; git config user.email "actions@users.noreply.github.com"
+          git add status/watch.json; git diff --cached --quiet && exit 0
+          git commit -q -m "Slot board"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((RANDOM%9+3)); done

@@ -17,5 +17,7 @@
   "link_comment_youtube": "🎯 Play Arrow Path free: search \"Arrow Path\" on Google Play, or tap the link on our channel page. {play}",
   "yt_footer": "\n\nArrow Path is a calm arrow puzzle game for Android: tap an arrow only when its path is clear, free every arrow and clear the board. No timer, plays offline, 3 hearts and hints when you're stuck, then endless levels that keep getting harder.\n\nCan you find the first move? Comment your answer and the level you're stuck on.\n\n#arrowpath #puzzlegame #brainteaser #logicpuzzle #arrowpuzzle #mobilegame #androidgames #satisfying",
   "link_comment_platforms": [],
-  "slots_note": "12 Dec 2026: owner asked for one video a day (05:30 IST = 7 PM ET) and no Play Store link comment from now on."
+  "slots_note": "12 Dec 2026: owner asked for one video a day (05:30 IST = 7 PM ET) and no Play Store link comment from now on.",
+  "schedule_ahead": true,
+  "schedule_ahead_note": "Read by scripts/watch.py only: YouTube and Facebook are scheduled ahead; Instagram posts at the slot."
 }

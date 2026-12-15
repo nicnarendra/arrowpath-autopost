@@ -48,5 +48,6 @@
       "live_confirmed": "2026-12-12T15:26:43.327019+05:30"
     }
   },
-  "gave_up_at": "2026-12-12T15:26:42.075452+05:30"
+  "gave_up_at": "2026-12-12T15:26:42.075452+05:30",
+  "owner_ack": "Instagram missed on 12 Dec (GitHub skipped runs); owner told 12 Dec; not posting late. Live on YouTube and Facebook."
 }
