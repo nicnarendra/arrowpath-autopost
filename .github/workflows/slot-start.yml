@@ -1,21 +1,26 @@
 name: Arrow Path slot start
 
-# Starts the posting robot at the exact minute of given slots, because GitHub's own timer
-# sometimes skips scheduled runs for hours (12 Dec 2026: nothing ran from 03:30 to 15:26 IST,
-# so both Instagram posts were missed). Started by hand with the slot times (UTC).
-# It sleeps until each slot (+5 s) and then starts post.yml, which posts anything due.
-# Each job can wait up to 5.5 h, so a chain of jobs covers slots up to ~16 h ahead.
-# Note: this repo is private, so the waiting time counts against Actions minutes.
+# Starts the posting robot at the exact minute of each slot, because GitHub's own timer sometimes
+# skips scheduled runs for hours (12 Dec 2026). With no slots given it takes the next slot from
+# config/channel.json (plus a live check 3 minutes later) and, after the slot, starts the next
+# day's run itself, so the daily post needs nobody. Five jobs of 5.5 h cover up to 27 h ahead.
+# The cron lines below restart it if the chain ever breaks; a newer run replaces an older one.
+# The repo is public (15 Dec 2026), so the waiting is free.
 
 on:
   workflow_dispatch:
     inputs:
       slots:
-        description: "Slot times in UTC, space separated, e.g. 2026-12-13T00:00:00Z 2026-12-13T02:00:00Z"
-        required: true
+        description: "Slot times in UTC, space separated (empty = next slots from config)"
+        required: false
+        default: ""
       post_mode:
         description: "Mode for post.yml (post, or check to test)"
         default: post
+  schedule:
+    - cron: "13 9 * * *"
+    - cron: "41 15 * * *"
+    - cron: "27 20 * * *"
 
 permissions:
   actions: write
@@ -27,7 +32,7 @@ concurrency:
 
 env:
   SLOTS: ${{ github.event.inputs.slots }}
-  POST_MODE: ${{ github.event.inputs.post_mode }}
+  POST_MODE: ${{ github.event.inputs.post_mode || 'post' }}
   GH_TOKEN: ${{ github.token }}
   REPO: ${{ github.repository }}
 
@@ -36,67 +41,62 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 340
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
       - name: Wait for each slot, then start the posting robot
-        run: |
-          end=$(( $(date +%s) + 330*60 ))
-          for s in $SLOTS; do
-            t=$(( $(date -d "$s" +%s) + 5 ))
-            now=$(date +%s)
-            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
-            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
-            for i in 1 2 3 4 5; do
-              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
-                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
-                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
-              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
-              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
-            done
-          done
+        run: bash scripts/slot_start.sh
   wait2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
     needs: wait1
-    runs-on: ubuntu-latest
-    timeout-minutes: 340
+    if: ${{ !cancelled() }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
       - name: Wait for each slot, then start the posting robot
-        run: |
-          end=$(( $(date +%s) + 330*60 ))
-          for s in $SLOTS; do
-            t=$(( $(date -d "$s" +%s) + 5 ))
-            now=$(date +%s)
-            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
-            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
-            for i in 1 2 3 4 5; do
-              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
-                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
-                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
-              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
-              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
-            done
-          done
+        run: bash scripts/slot_start.sh
   wait3:
-    needs: wait2
     runs-on: ubuntu-latest
     timeout-minutes: 340
+    needs: wait2
+    if: ${{ !cancelled() }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
       - name: Wait for each slot, then start the posting robot
-        run: |
-          end=$(( $(date +%s) + 330*60 ))
-          for s in $SLOTS; do
-            t=$(( $(date -d "$s" +%s) + 5 ))
-            now=$(date +%s)
-            if [ "$now" -ge "$t" ]; then echo "$s: already passed or started earlier"; continue; fi
-            if [ "$t" -gt "$end" ]; then echo "$s: after this job's limit; waiting it out, then the next job takes over"; sleep $(( end - $(date +%s) )); exit 0; fi
-            echo "$s: waiting $(( (t-now)/60 )) min"; sleep $(( t-now ))
-            for i in 1 2 3 4 5; do
-              code=$(curl -s -o /tmp/out -w '%{http_code}' -X POST \
-                -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-                "https://api.github.com/repos/$REPO/actions/workflows/post.yml/dispatches" \
-                -d "{\"ref\":\"main\",\"inputs\":{\"mode\":\"$POST_MODE\"}}")
-              if [ "$code" = "204" ]; then echo "$s: started post.yml ($POST_MODE) at $(date -u +%H:%M:%SZ)"; break; fi
-              echo "$s: start refused ($code): $(head -c 200 /tmp/out)"; sleep 15
-            done
-          done
+        run: bash scripts/slot_start.sh
+  wait4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    needs: wait3
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
+      - name: Wait for each slot, then start the posting robot
+        run: bash scripts/slot_start.sh
+  wait5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    needs: wait4
+    if: ${{ !cancelled() }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            config
+      - name: Wait for each slot, then start the posting robot
+        run: bash scripts/slot_start.sh
