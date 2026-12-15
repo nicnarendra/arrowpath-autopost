@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-16T00:53:16.088910+05:30",
- "checked_at_ist": "16 Dec 00:53 IST",
+ "checked_at": "2026-12-16T05:11:30.779212+05:30",
+ "checked_at_ist": "16 Dec 05:11 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -42,6 +42,19 @@
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
+    "instagram": "posts_at_slot"
+   }
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-18-0530-trend-ship-by",
+   "slot_ist": "18 Dec 05:30 IST",
+   "slot": "2026-12-18T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "on_hold",
+   "platforms": {
+    "youtube": "not_posted",
+    "facebook": "not_posted",
     "instagram": "posts_at_slot"
    }
   }
