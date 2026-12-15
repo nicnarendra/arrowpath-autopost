@@ -119,3 +119,11 @@ License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
 Required credit: "Crypto" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
+
+## bgm-gathering-darkness.mp3
+Track: "Gathering Darkness" by Kevin MacLeod (incompetech.com), 0:30-1:00, levelled.
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Gathering Darkness" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
