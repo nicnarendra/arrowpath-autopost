@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-13 19:01 UTC
+Updated 2026-12-15 23:41 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -24,20 +24,24 @@ Updated 2026-12-13 19:01 UTC
 | 2026-12-05-2330-story-grandpa | 1 | 0 | 107 | 129 | 0 | 1 |
 | 2026-12-06-0530-quiz-million-coins | 2 | 0 | 11 | 11 | 0 | 1 |
 | 2026-12-06-2330-story-escape-room | 0 | 0 | 54 | 57 | 0 | 1 |
-| 2026-12-07-0530-trailer-clear-the-board | 2 | 0 | 14 | 14 | 0 | 1 |
+| 2026-12-07-0530-trailer-clear-the-board | 3 | 0 | 14 | 14 | 0 | 1 |
 | 2026-12-07-2330-story-monday-list | 0 | 0 | 21 | 22 | 0 | 0 |
 | 2026-12-08-2330-story-parking | 1 | 0 | 91 | 105 | 0 | 0 |
 | 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 70 | 80 | 0 | 0 |
 | 2026-12-09-2330-story-dishes | 0 | 0 | 48 | 67 | 0 | 0 |
-| 2026-12-10-0530-pause-challenge | 1 | 0 | 101 | 108 | 1 | 0 |
+| 2026-12-10-0530-pause-challenge | 2 | 1 | 101 | 108 | 1 | 0 |
 | 2026-12-10-2330-story-school-bell | 0 | 0 | 105 | 114 | 0 | 0 |
 | 2026-12-11-0530-weather-heavy-arrows | 2 | 0 | 7 | 8 | 0 | 0 |
 | 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | 0 |
 | 2026-12-12-0530-quiz-lightning-round | 1 | 0 | - | - | - | 0 |
 | 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
-| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 740 | 872 | 16 | 0 |
+| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 1020 | 1164 | 20 | 0 |
 | 2026-12-13-2330-story-kite-knot | 0 | 0 | - | - | - | - |
 | 2026-12-14-0530-trailer-level-500 | 0 | 0 | - | - | - | - |
-| 2026-12-14-0530-trend-heisman | 0 | 0 | - | - | - | - |
+| 2026-12-14-0530-trend-heisman | 0 | 0 | 110 | 125 | 1 | 0 |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
+| 2026-12-15-0530-trend-geminids | 2 | 0 | - | - | - | 0 |
+| 2026-12-16-0530-trend-panthers-saints | 0 | 0 | - | - | - | - |
+| 2026-12-17-0530-trend-dunesday | 0 | 0 | - | - | - | - |
+| 2026-12-18-0530-trend-ship-by | - | - | - | - | - | - |

@@ -503,7 +503,7 @@
     "video": "2026-12-07-0530-trailer-clear-the-board",
     "published": "2026-12-07T05:30:00+05:30",
     "youtube": {
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 1,
       "privacy": "public"
@@ -633,8 +633,8 @@
     "video": "2026-12-10-0530-pause-challenge",
     "published": "2026-12-10T05:30:00+05:30",
     "youtube": {
-      "views": 1,
-      "likes": 0,
+      "views": 2,
+      "likes": 1,
       "comments": 1,
       "privacy": "public"
     },
@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AuSTsC7hH25H0v74Sb5VHAv'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A07NkSeOfUP001RrnS8P4tP'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AJZkThu5Ts3eP3A4O_5gAaY'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AxjjNMvzGqMaqsC8vI8T-WQ'}}"
     }
   },
   {
@@ -781,9 +781,9 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 740,
-      "views": 872,
-      "likes": 16,
+      "reach": 1020,
+      "views": 1164,
+      "likes": 20,
       "comments": 0,
       "saved": 0,
       "shares": 0
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AeAI5zmPbemGUWBBfBcCTA7'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ABBz5cbBcqhVVsSBaP69lIb'}}"
     }
   },
   {
@@ -812,12 +812,56 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AyOBR-PJqBvg3t50innDtzh'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A4HqcpE9AB_5AjfY7FCpszN'}}"
     }
   },
   {
     "video": "2026-12-14-0530-trend-heisman",
     "published": "2026-12-14T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 110,
+      "views": 125,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 1
+    }
+  },
+  {
+    "video": "2026-12-14-2330-story-train-door",
+    "published": "2026-12-15T07:30:00+05:30"
+  },
+  {
+    "video": "2026-12-15-0530-trend-geminids",
+    "published": "2026-12-15T05:30:00+05:30",
+    "youtube": {
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "public"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    }
+  },
+  {
+    "video": "2026-12-16-0530-trend-panthers-saints",
+    "published": "2026-12-16T05:30:00+05:30",
     "youtube": {
       "views": 0,
       "likes": 0,
@@ -830,7 +874,21 @@
     }
   },
   {
-    "video": "2026-12-14-2330-story-train-door",
-    "published": "2026-12-15T07:30:00+05:30"
+    "video": "2026-12-17-0530-trend-dunesday",
+    "published": "2026-12-17T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
+  },
+  {
+    "video": "2026-12-18-0530-trend-ship-by",
+    "published": "2026-12-18T05:30:00+05:30"
   }
 ]
