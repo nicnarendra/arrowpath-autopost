@@ -735,8 +735,8 @@
     "facebook": {
       "post_video_likes_by_reaction_type": {},
       "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     }
   },
   {
@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Akp_mr_ftka8jTXPt06qGLm'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A5UYtCgGyI2pyOdUBwqcZqm'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AN_7eSXPmNp6UClLk9nl-Dy'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AAQp19egiH3CRFOLisyWzGw'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AWbBSZi-wBn0c7pWEPXNjVC'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A8AQTH43rSkkuKVP6sZiHLz'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AehDG9IBpmaNmEJ5chcW9E9'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AT14R-h1U23tbUqGLl3BXGX'}}"
     }
   },
   {
@@ -847,7 +847,7 @@
     "video": "2026-12-15-0530-trend-geminids",
     "published": "2026-12-15T05:30:00+05:30",
     "youtube": {
-      "views": 2,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "privacy": "public"
@@ -863,7 +863,7 @@
     "video": "2026-12-16-0530-trend-panthers-saints",
     "published": "2026-12-16T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
       "privacy": "public"
@@ -871,13 +871,13 @@
     "facebook": {
       "post_video_likes_by_reaction_type": {},
       "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 0,
-      "views": 0,
-      "likes": 0,
+      "reach": 285,
+      "views": 303,
+      "likes": 1,
       "comments": 0,
       "saved": 0,
       "shares": 0
@@ -899,6 +899,20 @@
   },
   {
     "video": "2026-12-18-0530-trend-ship-by",
-    "published": "2026-12-18T05:30:00+05:30"
+    "published": "2026-12-18T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
+  },
+  {
+    "video": "2026-12-19-0530-trend-cfp-first-round",
+    "published": "2026-12-19T05:30:00+05:30"
   }
 ]

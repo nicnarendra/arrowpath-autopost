@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-16 00:19 UTC
+Updated 2026-12-16 14:45 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Updated 2026-12-16 00:19 UTC
 | 2026-12-10-2330-story-school-bell | 0 | 0 | 105 | 114 | 0 | 0 |
 | 2026-12-11-0530-weather-heavy-arrows | 2 | 0 | 7 | 8 | 0 | 0 |
 | 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | 0 |
-| 2026-12-12-0530-quiz-lightning-round | 1 | 0 | - | - | - | 0 |
+| 2026-12-12-0530-quiz-lightning-round | 1 | 0 | - | - | - | 1 |
 | 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 1020 | 1164 | 20 | 0 |
@@ -41,7 +41,8 @@ Updated 2026-12-16 00:19 UTC
 | 2026-12-14-0530-trailer-level-500 | 0 | 0 | - | - | - | - |
 | 2026-12-14-0530-trend-heisman | 0 | 0 | 110 | 125 | 1 | 0 |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
-| 2026-12-15-0530-trend-geminids | 2 | 0 | - | - | - | 0 |
-| 2026-12-16-0530-trend-panthers-saints | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2026-12-15-0530-trend-geminids | 3 | 0 | - | - | - | 0 |
+| 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 285 | 303 | 1 | 1 |
 | 2026-12-17-0530-trend-dunesday | 0 | 0 | - | - | - | - |
-| 2026-12-18-0530-trend-ship-by | - | - | - | - | - | - |
+| 2026-12-18-0530-trend-ship-by | 0 | 0 | - | - | - | - |
+| 2026-12-19-0530-trend-cfp-first-round | - | - | - | - | - | - |
