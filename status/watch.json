@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-16T05:11:30.779212+05:30",
- "checked_at_ist": "16 Dec 05:11 IST",
+ "checked_at": "2026-12-16T05:31:07.342709+05:30",
+ "checked_at_ist": "16 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-16-0530-trend-panthers-saints",
    "slot_ist": "16 Dec 05:30 IST",
    "slot": "2026-12-16T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=gsOr4aqJTWY",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=gsOr4aqJTWY&format=json"
   },
   {
    "channel": "Arrow Path",
