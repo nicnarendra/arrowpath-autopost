@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-17 10:21 UTC
+Updated 2026-12-17 10:56 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Updated 2026-12-17 10:21 UTC
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
 | 2026-12-15-0530-trend-geminids | 3 | 0 | - | - | - | 0 |
 | 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 287 | 305 | 1 | 1 |
-| 2026-12-17-0530-trend-dunesday | 0 | 0 | 55 | 66 | 2 | 0 |
+| 2026-12-17-0530-trend-dunesday | 0 | 0 | 58 | 67 | 2 | 0 |
 | 2026-12-18-0530-trend-ship-by | 0 | 0 | - | - | - | - |
 | 2026-12-19-0530-trend-cfp-first-round | 0 | 0 | - | - | - | - |
 | 2026-12-20-0530-trend-holiday-travel | - | - | - | - | - | - |
