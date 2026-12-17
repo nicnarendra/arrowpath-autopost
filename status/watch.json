@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-16T23:08:22.345984+05:30",
- "checked_at_ist": "16 Dec 23:08 IST",
+ "checked_at": "2026-12-17T05:31:29.669917+05:30",
+ "checked_at_ist": "17 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,6 +24,21 @@
    "item": "2026-12-17-0530-trend-dunesday",
    "slot_ist": "17 Dec 05:30 IST",
    "slot": "2026-12-17T05:30:00+05:30",
+   "slot_passed": true,
+   "state": "partly_live",
+   "platforms": {
+    "youtube": "scheduled",
+    "facebook": "scheduled",
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=DE7cPBBaSzo",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DE7cPBBaSzo&format=json"
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-18-0530-trend-ship-by",
+   "slot_ist": "18 Dec 05:30 IST",
+   "slot": "2026-12-18T05:30:00+05:30",
    "slot_passed": false,
    "state": "scheduled",
    "platforms": {
@@ -34,9 +49,9 @@
   },
   {
    "channel": "Arrow Path",
-   "item": "2026-12-18-0530-trend-ship-by",
-   "slot_ist": "18 Dec 05:30 IST",
-   "slot": "2026-12-18T05:30:00+05:30",
+   "item": "2026-12-19-0530-trend-cfp-first-round",
+   "slot_ist": "19 Dec 05:30 IST",
+   "slot": "2026-12-19T05:30:00+05:30",
    "slot_passed": false,
    "state": "scheduled",
    "platforms": {
