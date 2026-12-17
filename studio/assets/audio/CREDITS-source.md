@@ -120,6 +120,14 @@ Required credit: "Ether Vox" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 
+## Intended Force, second section (bgm-intended-force-b)
+30 s section from 1:00, levelled, chapters and metadata removed.
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Intended Force" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
 ## bgm-crypto.mp3
 Track: "Crypto" by Kevin MacLeod (incompetech.com), 0:40-1:10, levelled.
 Source: https://incompetech.com/music/royalty-free/
