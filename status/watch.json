@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-18T16:41:10.565373+05:30",
- "checked_at_ist": "18 Dec 16:41 IST",
+ "checked_at": "2026-12-18T23:24:51.521211+05:30",
+ "checked_at_ist": "18 Dec 23:24 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-17-0530-trend-dunesday",
-   "slot_ist": "17 Dec 05:30 IST",
-   "slot": "2026-12-17T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=DE7cPBBaSzo",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=DE7cPBBaSzo&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-18-0530-trend-ship-by",
