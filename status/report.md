@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-17 10:56 UTC
+Updated 2026-12-18 09:58 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -42,8 +42,10 @@ Updated 2026-12-17 10:56 UTC
 | 2026-12-14-0530-trend-heisman | 0 | 0 | 110 | 125 | 1 | 0 |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
 | 2026-12-15-0530-trend-geminids | 3 | 0 | - | - | - | 0 |
-| 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 287 | 305 | 1 | 1 |
-| 2026-12-17-0530-trend-dunesday | 0 | 0 | 58 | 67 | 2 | 0 |
-| 2026-12-18-0530-trend-ship-by | 0 | 0 | - | - | - | - |
+| 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 288 | 306 | 1 | 1 |
+| 2026-12-17-0530-trend-dunesday | 0 | 0 | 100 | 117 | 2 | 0 |
+| 2026-12-18-0530-trend-ship-by | 0 | 0 | 2 | 3 | 0 | 0 |
 | 2026-12-19-0530-trend-cfp-first-round | 0 | 0 | - | - | - | - |
-| 2026-12-20-0530-trend-holiday-travel | - | - | - | - | - | - |
+| 2026-12-20-0530-trend-holiday-travel | 0 | 0 | - | - | - | - |
+| 2026-12-21-0530-trend-winter-solstice | - | - | - | - | - | - |
+| 2026-12-22-0530-trend-patriots-chiefs | - | - | - | - | - | - |
