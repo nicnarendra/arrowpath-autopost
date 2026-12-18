@@ -40,15 +40,17 @@
     "youtube": {
       "id": "lFGQ18sLKko",
       "url": "https://youtube.com/shorts/lFGQ18sLKko",
-      "privacy": "private",
+      "privacy": "public",
       "scheduled_for": "2026-12-18T05:30:00+05:30",
-      "posted_at": "2026-12-16T08:48:02.285124+05:30"
+      "posted_at": "2026-12-16T08:48:02.285124+05:30",
+      "live_confirmed": "2026-12-18T05:33:28.316915+05:30"
     },
     "facebook": {
       "id": "2154651335186820",
       "url": "https://www.facebook.com/reel/2154651335186820",
       "scheduled_for": "2026-12-18T05:30:00+05:30",
-      "posted_at": "2026-12-16T08:48:12.530302+05:30"
+      "posted_at": "2026-12-16T08:48:12.530302+05:30",
+      "live_confirmed": "2026-12-18T05:33:29.384439+05:30"
     },
     "instagram": {
       "id": "18116860049247772",
