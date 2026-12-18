@@ -128,6 +128,15 @@ Required credit: "Intended Force" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 http://creativecommons.org/licenses/by/4.0/
 
+## Investigations, second section (bgm-investigations-b)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100646
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Investigations" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+Edit: 30 s from 0:40 of the library copy, loudness-normalised, 0.5 s fade in and 1 s fade out.
+
 ## bgm-crypto.mp3
 Track: "Crypto" by Kevin MacLeod (incompetech.com), 0:40-1:10, levelled.
 Source: https://incompetech.com/music/royalty-free/
