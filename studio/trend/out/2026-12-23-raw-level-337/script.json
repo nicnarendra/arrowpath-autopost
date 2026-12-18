@@ -1,0 +1,65 @@
+{
+ "style": "trend",
+ "trend": "Raw gameplay take for the 23 Dec story video (only _work/base.mp4 is used).",
+ "voice": "am_michael",
+ "speed": 1.08,
+ "cap_words": 3,
+ "music": "bgm-volatile-reaction.mp3",
+ "music_vol": 0.2,
+ "takes": [
+  {
+   "level": 337,
+   "hearts": 3,
+   "theme": "white",
+   "actions": [
+    {
+     "wait": 2.5
+    },
+    {
+     "tap": "blocked",
+     "after": 1.2
+    },
+    {
+     "wait": 1.0
+    },
+    {
+     "tap": "free",
+     "after": 0.3
+    },
+    {
+     "clear": true,
+     "gap": 0.2,
+     "accel": 0.86,
+     "min": 0.06,
+     "after": 1.2
+    }
+   ]
+  }
+ ],
+ "vo": [
+  {
+   "take": 0,
+   "t": 0.2,
+   "text": "Find the gap."
+  },
+  {
+   "take": "end",
+   "t": 0.3,
+   "text": "Arrow Path."
+  }
+ ],
+ "texts": [],
+ "end": {
+  "dur": 3.0,
+  "line": "Calm arrow puzzle · No timer · Plays offline",
+  "cta": "Search \"Arrow Path\" on Google Play"
+ },
+ "post": {
+  "code": "T4",
+  "date": "2026-12-16",
+  "slot": "05:30",
+  "name": "raw-level-337",
+  "yt_title": "raw",
+  "text": "raw"
+ }
+}
