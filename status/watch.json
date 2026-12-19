@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-19T03:59:44.882543+05:30",
- "checked_at_ist": "19 Dec 03:59 IST",
+ "checked_at": "2026-12-19T05:31:12.352632+05:30",
+ "checked_at_ist": "19 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-19-0530-trend-cfp-first-round",
    "slot_ist": "19 Dec 05:30 IST",
    "slot": "2026-12-19T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=ATIuj44DUEM",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ATIuj44DUEM&format=json"
   },
   {
    "channel": "Arrow Path",
