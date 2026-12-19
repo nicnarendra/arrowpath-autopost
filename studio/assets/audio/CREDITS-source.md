@@ -137,6 +137,15 @@ Required credit: "Investigations" Kevin MacLeod (incompetech.com)
 Licensed under Creative Commons: By Attribution 4.0 License
 Edit: 30 s from 0:40 of the library copy, loudness-normalised, 0.5 s fade in and 1 s fade out.
 
+## Volatile Reaction, second section (bgm-volatile-reaction-b)
+
+Creator: Kevin MacLeod
+Source: https://incompetech.com/music/royalty-free/
+License: CC-BY-4.0 — https://creativecommons.org/licenses/by/4.0/
+Required credit: "Volatile Reaction" Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+Edit: 30 s from 1:35 of the library copy, loudness-normalised, 0.5 s fade in and 1 s fade out.
+
 ## bgm-crypto.mp3
 Track: "Crypto" by Kevin MacLeod (incompetech.com), 0:40-1:10, levelled.
 Source: https://incompetech.com/music/royalty-free/
