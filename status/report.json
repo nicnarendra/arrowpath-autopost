@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Aswq27EAxcUn5Dnhnpm6jIn'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A1Vk_KvRy24o9CCJw0S3zIu'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A3DlBzf-XphyE4urVrEapKH'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AxtIpb36l1fIzB0upCe9wvW'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Aub5bXj2GP6nZFnN6Ll2mhl'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AXAPG363vi9oYQzlFpwBW9B'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Aya7hdbuMnGF3nKHK03Uaw6'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Anj3Dr2_kOJsWYt53TrbFCs'}}"
     }
   },
   {
@@ -923,8 +923,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 2,
-      "views": 3,
+      "reach": 29,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -938,11 +938,21 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 20,
+      "views": 23,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -961,10 +971,24 @@
   },
   {
     "video": "2026-12-21-0530-trend-winter-solstice",
-    "published": "2026-12-21T05:30:00+05:30"
+    "published": "2026-12-21T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-22-0530-trend-patriots-chiefs",
     "published": "2026-12-22T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-23-0530-trend-norad-santa",
+    "published": "2026-12-23T05:30:00+05:30"
   }
 ]
