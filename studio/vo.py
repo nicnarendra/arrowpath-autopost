@@ -12,7 +12,7 @@ from kokoro_onnx import Kokoro
 
 M = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/.cache/kokoro"))
 k = Kokoro(f"{M}/kokoro-v1.0.onnx", f"{M}/voices-v1.0.bin")
-SAY = {"Arrow Path": "Arrow Path", "Google Play": "Google Play", "2 AM": "two A M", "5": "five"}
+SAY = {"Arrow Path": "Arrow Path", "Google Play": "Google Play", "2 AM": "two A M", "5": "five", "Seinfeld": "Seenfeld"}
 
 
 def trim(a, sr, thr=0.008):
