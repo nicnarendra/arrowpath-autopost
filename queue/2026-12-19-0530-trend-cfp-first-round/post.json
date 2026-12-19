@@ -42,15 +42,17 @@
     "youtube": {
       "id": "ATIuj44DUEM",
       "url": "https://youtube.com/shorts/ATIuj44DUEM",
-      "privacy": "private",
+      "privacy": "public",
       "scheduled_for": "2026-12-19T05:30:00+05:30",
-      "posted_at": "2026-12-17T05:31:16.523122+05:30"
+      "posted_at": "2026-12-17T05:31:16.523122+05:30",
+      "live_confirmed": "2026-12-19T05:33:53.977583+05:30"
     },
     "facebook": {
       "id": "1130874939769796",
       "url": "https://www.facebook.com/reel/1130874939769796",
       "scheduled_for": "2026-12-19T05:30:00+05:30",
-      "posted_at": "2026-12-17T05:31:27.757299+05:30"
+      "posted_at": "2026-12-17T05:31:27.757299+05:30",
+      "live_confirmed": "2026-12-19T05:33:54.897311+05:30"
     },
     "instagram": {
       "id": "18162384247510293",
