@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AsNxYXuhrtU9ovEoC6yCpEE'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Anf6Iw8ckfj6wC_--PAH5M3'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AKyT3ZzB_x81cQoHkXOBk4u'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AAjvgWKl2n-Pdz4ZY12pdkS'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AL_pSvgC7A2QCQPhHkH4Maq'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A83AmG8bkopUc_snaVLauRD'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AeqgCCkd0W_ldLXQcP1Aynw'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AaA5AaWdjLkKxNeJt3sM-Tl'}}"
     }
   },
   {
@@ -947,8 +947,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 21,
-      "views": 24,
+      "reach": 108,
+      "views": 116,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -962,11 +962,21 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 4,
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -985,10 +995,24 @@
   },
   {
     "video": "2026-12-22-0530-trend-patriots-chiefs",
-    "published": "2026-12-22T05:30:00+05:30"
+    "published": "2026-12-22T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-23-0530-trend-norad-santa",
     "published": "2026-12-23T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-24-0530-trend-festivus",
+    "published": "2026-12-24T05:30:00+05:30"
   }
 ]
