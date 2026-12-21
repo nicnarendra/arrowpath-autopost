@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T10:36:50.661999Z",
+ "checked_at": "2026-12-21T10:44:36.738330Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -1403,5 +1403,26 @@
    ],
    "error": null
   }
+ },
+ "per_video_sources": {
+  "2026-12-13-0530-cartoon-pip-late": {},
+  "2026-12-13-0530-trend-nba-cup-final": {},
+  "2026-12-13-2330-story-kite-knot": {},
+  "2026-12-14-0530-trailer-level-500": {},
+  "2026-12-14-0530-trend-heisman": {},
+  "2026-12-15-0530-trend-geminids": {
+   "YT_SEARCH": 1,
+   "SHORTS": 2
+  },
+  "2026-12-16-0530-trend-panthers-saints": {
+   "YT_SEARCH": 1
+  },
+  "2026-12-17-0530-trend-dunesday": {},
+  "2026-12-18-0530-trend-ship-by": {},
+  "2026-12-19-0530-trend-cfp-first-round": {},
+  "2026-12-20-0530-trend-holiday-travel": {},
+  "2026-12-21-0530-trend-winter-solstice": {},
+  "2026-12-22-0530-trend-patriots-chiefs": {},
+  "2026-12-23-0530-trend-norad-santa": {}
  }
 }
