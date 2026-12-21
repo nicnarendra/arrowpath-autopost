@@ -474,7 +474,10 @@ def main():
         if item.get("hold"): continue
         if due - GRACE > now:
             res0 = item.get("results", {})
-            ahead = [p for p in item.get("platforms", list(PLATFORMS)) if p in AHEAD_PLATFORMS
+            # "slot_platforms": platforms this item uploads straight at the slot instead of the day before
+            # (owner's ok, 21 Dec 2026: test whether YouTube's Shorts feed treats an at-slot public upload better).
+            at_slot = set(item.get("slot_platforms", []))
+            ahead = [p for p in item.get("platforms", list(PLATFORMS)) if p in AHEAD_PLATFORMS and p not in at_slot
                      and not res0.get(p, {}).get("id") and not res0.get(p, {}).get("schedule_error")]
             if not ahead or not (AHEAD_MIN <= due - now <= AHEAD_MAX): continue
             results = item.setdefault("results", {})

@@ -159,7 +159,7 @@ def scan(now):
                         problems.append({"key": f"{ch['key']}/{name}/unverified",
                                          "text": f"{head}: could not check YouTube, and the robot has not confirmed it went live."})
             # Approved schedule-ahead video close to its time but not uploaded
-            if ahead and approved and not yt.get("id") and "youtube" in plats and 0 < -late <= 120:
+            if ahead and approved and not yt.get("id") and "youtube" in plats and "youtube" not in it.get("slot_platforms", []) and 0 < -late <= 120:
                 problems.append({"key": f"{ch['key']}/{name}/notuploaded",
                                  "text": f"{head}: approved but not uploaded to YouTube yet, {ago(-late)} before it goes live. Fix: {fix}"})
     return problems
@@ -193,7 +193,7 @@ def slot_board(now):
                     plats[p] = "scheduled"
                 elif r.get("error") or r.get("schedule_error"):
                     plats[p] = "error"
-                elif not passed and p == "instagram" and ahead:
+                elif not passed and ahead and (p == "instagram" or p in it.get("slot_platforms", [])):
                     plats[p] = "posts_at_slot"  # Instagram has no scheduling API: the robot posts it at the slot
                 else:
                     plats[p] = "not_posted"
