@@ -16,6 +16,10 @@ for s in json.load(open("config/channel.json")).get("slots_ist", ["05:30"]):
     while t.astimezone(dt.timezone.utc) <= now + dt.timedelta(minutes=5): t += dt.timedelta(days=1)
     u = t.astimezone(dt.timezone.utc)
     out += [u, u + dt.timedelta(minutes=3)]
+# a sweep every 2 hours until the slot, so the status board stays fresh even when GitHub skips its timer
+first = min(out); t = now + dt.timedelta(minutes=2)
+while t < first - dt.timedelta(minutes=10):
+    out.append(t.replace(microsecond=0)); t += dt.timedelta(hours=2)
 print(" ".join(x.strftime("%Y-%m-%dT%H:%M:%SZ") for x in sorted(out)))
 P
 )
