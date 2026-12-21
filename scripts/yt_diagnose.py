@@ -58,6 +58,12 @@ def main():
         if code != 200 and "engagedViews" in p.get("metrics", ""):
             p = dict(p, metrics="views,averageViewDuration,averageViewPercentage"); code, b = get(tok, A, ids="channel==MINE", startDate=str(start), endDate=str(end), **p)
         out["analytics"][k] = {"status": code, "headers": [h["name"] for h in b.get("columnHeaders", [])], "rows": b.get("rows"), "error": b.get("error", {}).get("message") if code != 200 else None}
+    # Shorts feed views per video for the last 14 uploads (to compare the 24 Dec at-slot upload test)
+    out["per_video_sources"] = {}
+    for name, vid in vids[-14:]:
+        code, b = get(tok, A, ids="channel==MINE", startDate=str(start), endDate=str(end), dimensions="insightTrafficSourceType",
+                      metrics="views", filters=f"video=={vid}")
+        out["per_video_sources"][name] = {r[0]: r[1] for r in (b.get("rows") or [])} if code == 200 else {"error": code}
     s = ROOT / "status"; s.mkdir(exist_ok=True)
     (s / "yt-diagnose.json").write_text(json.dumps(out, indent=1))
     L = [f"# YouTube check (read-only), {out['checked_at']}", "", "## Channel", "```", json.dumps(out["channel"], indent=1), "```", "", "## Videos",
@@ -67,6 +73,7 @@ def main():
     for k, v in out["analytics"].items():
         L += ["", f"## {k} (last 40 days)", f"status {v['status']} {v['error'] or ''}", "headers: " + ", ".join(v["headers"])]
         for row in (v["rows"] or [])[:80]: L.append("- " + ", ".join(str(x) for x in row))
+    L += ["", "## Views by source, last 14 uploads (SHORTS = Shorts feed)"] + [f"- {k}: {v}" for k, v in out["per_video_sources"].items()]
     (s / "yt-diagnose.md").write_text("\n".join(L) + "\n")
     print("\n".join(L))
 
