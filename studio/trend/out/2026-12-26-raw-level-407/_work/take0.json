@@ -1,0 +1,1 @@
+{"level": 407, "hearts": 3, "theme": "white", "actions": [{"wait": 2.5}, {"tap": "blocked", "after": 1.2}, {"wait": 1.0}, {"tap": "free", "after": 0.3}, {"clear": true, "gap": 0.2, "accel": 0.86, "min": 0.06, "after": 1.2}]}
