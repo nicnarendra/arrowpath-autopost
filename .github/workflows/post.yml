@@ -21,7 +21,7 @@ on:
       mode:
         description: "What to run"
         type: choice
-        options: [check, dry-run, post, report, yt-kids, yt-channel, yt-channel-apply, fb-about, verify, play-check, play-listing, play-listing-apply]
+        options: [check, dry-run, post, report, yt-diagnose, yt-kids, yt-channel, yt-channel-apply, fb-about, verify, play-check, play-listing, play-listing-apply]
         default: check
 
 permissions:
@@ -60,6 +60,7 @@ jobs:
             check)   python scripts/post.py --check ;;
             dry-run) python scripts/post.py --dry-run ;;
             post)    python scripts/post.py ;;
+            yt-diagnose) python scripts/yt_diagnose.py ;;
             yt-kids) python scripts/post.py --yt-kids ;;
             yt-channel) python scripts/post.py --yt-channel ;;
             yt-channel-apply) python scripts/post.py --yt-channel --apply ;;
