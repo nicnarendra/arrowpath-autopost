@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AZJcntf6vqMt68n9S7wcvp6'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AZ-DO64WR5mvu12CPK6k2IK'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AnjJ-DLkTW0K8tn3OAyUpXF'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AzmhbzQirI83ZAszoQ2Hivh'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AxUUZ2JyPAkj85wAIjWRCdR'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AVlnc4IsVqDGpp0P_EIjmHp'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A3GuFSEuCtm6myHRGY7mWV2'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Ao8RrWOPltVOudLR1Pa7enI'}}"
     }
   },
   {
