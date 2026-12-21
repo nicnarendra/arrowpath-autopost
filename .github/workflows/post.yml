@@ -67,7 +67,7 @@ jobs:
             fb-about) python scripts/post.py --fb-about ;;
             profiles) python scripts/post.py --yt-channel --apply; python scripts/post.py --fb-about ;;
             verify) python scripts/post.py --verify ;;
-            report)  if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then python scripts/play.py stats || true; fi; python scripts/report.py ;;
+            report)  if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then python scripts/play.py stats || true; fi; python scripts/report.py; python scripts/yt_diagnose.py > /dev/null || true ;;
             play-check) python scripts/play.py check ;;
             play-listing) python scripts/play.py listing ;;
             play-listing-apply) python scripts/play.py listing --apply ;;

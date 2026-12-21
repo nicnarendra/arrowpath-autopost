@@ -94,9 +94,15 @@ def guard_channel(tok):
 def post_youtube(item, video):
     tok = yt_token(); guard_channel(tok)
     yt = item["youtube"]
-    desc = CFG["play_store_line"].replace("{play}", play("youtube", "description")) + "\n\n" + yt["description"] + CFG.get("yt_footer", "") + CFG.get("credits", "")
+    # 21 Dec 2026: the video's own story goes first and the store line last (Shorts links aren't clickable, and a
+    # link-first description reads as an ad); the generic footer and the default music credit are added only when the
+    # item's own description doesn't already cover them (trend items carry their own, correct credit).
+    body = yt["description"]
+    if "Arrow Path is a calm arrow puzzle" not in body: body += CFG.get("yt_footer", "")
+    if "Music:" not in body: body += CFG.get("credits", "")
+    desc = body + "\n\n" + CFG["play_store_line"].replace("{play}", play("youtube", "description"))
     meta = {"snippet": {"title": yt["title"].replace("<", "‹").replace(">", "›")[:100], "description": desc.replace("<", "‹").replace(">", "›"), "tags": yt.get("tags", []),
-                        "categoryId": yt.get("categoryId", "20")},
+                        "categoryId": yt.get("categoryId", "20"), "defaultLanguage": yt.get("lang", "en"), "defaultAudioLanguage": yt.get("lang", "en")},
             "status": {"privacyStatus": yt.get("privacy", "public"), "selfDeclaredMadeForKids": False}}
     sched = item.get("_schedule_at")
     if sched:
