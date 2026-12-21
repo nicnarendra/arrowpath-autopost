@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AY51hApOrEnrbawDOHRaxzo'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AZJcntf6vqMt68n9S7wcvp6'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AJGqhwRtxc4QpniiJZ7A43f'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AnjJ-DLkTW0K8tn3OAyUpXF'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A4XLQjjuMekGi955AcoT78Q'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AxUUZ2JyPAkj85wAIjWRCdR'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A6pkz9QDzyHo4__6R3q5J75'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A3GuFSEuCtm6myHRGY7mWV2'}}"
     }
   },
   {
@@ -919,8 +919,8 @@
     "facebook": {
       "post_video_likes_by_reaction_type": {},
       "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
       "reach": 29,
@@ -967,12 +967,12 @@
     "facebook": {
       "post_video_likes_by_reaction_type": {},
       "post_video_social_actions": {},
-      "blue_reels_play_count": 0,
-      "fb_reels_total_plays": 0
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 4,
-      "views": 4,
+      "reach": 5,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -983,14 +983,24 @@
     "video": "2026-12-21-0530-trend-winter-solstice",
     "published": "2026-12-21T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 1,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 1,
+      "fb_reels_total_plays": 1
+    },
+    "instagram": {
+      "reach": 54,
+      "views": 62,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -1009,10 +1019,24 @@
   },
   {
     "video": "2026-12-23-0530-trend-norad-santa",
-    "published": "2026-12-23T05:30:00+05:30"
+    "published": "2026-12-23T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-24-0530-trend-festivus",
     "published": "2026-12-24T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-25-0530-trend-packers-bears",
+    "published": "2026-12-25T05:30:00+05:30"
   }
 ]
