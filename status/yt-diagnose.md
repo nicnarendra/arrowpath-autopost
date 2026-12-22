@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-21T11:45:50.881437Z
+# YouTube check (read-only), 2026-12-22T10:40:08.166014Z
 
 ## Channel
 ```
@@ -16,10 +16,10 @@
   "isChannelMonetizationEnabled": false
  },
  "statistics": {
-  "viewCount": "84",
+  "viewCount": "86",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "43"
+  "videoCount": "44"
  },
  "branding_country": "US"
 }
@@ -68,9 +68,9 @@
 | 2026-12-17-0530-trend-dunesday | public | processed  | False | PT32S | 2d | 0 | {} | None | None/en |
 | 2026-12-18-0530-trend-ship-by | public | processed  | False | PT33S | 2d | 0 | {} | None | None/en |
 | 2026-12-19-0530-trend-cfp-first-round | public | processed  | False | PT36S | 2d | 0 | {} | None | None/en |
-| 2026-12-20-0530-trend-holiday-travel | public | processed  | False | PT37S | 2d | 0 | {} | None | en/en |
-| 2026-12-21-0530-trend-winter-solstice | public | processed  | False | PT35S | 2d | 1 | {} | None | en/en |
-| 2026-12-22-0530-trend-patriots-chiefs | private | processed  | False | PT35S | 2d | 0 | {} | None | None/None |
+| 2026-12-20-0530-trend-holiday-travel | public | processed  | False | PT37S | 2d | 0 | {} | None | None/en |
+| 2026-12-21-0530-trend-winter-solstice | public | processed  | False | PT35S | 2d | 2 | {} | None | en/en |
+| 2026-12-22-0530-trend-patriots-chiefs | public | processed  | False | PT35S | 2d | 2 | {} | None | en/en |
 | 2026-12-23-0530-trend-norad-santa | private | processed  | False | PT39S | 2d | 0 | {} | None | None/None |
 
 ## traffic_sources (last 40 days)

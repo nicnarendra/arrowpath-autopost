@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AZ-DO64WR5mvu12CPK6k2IK'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AxmiS_b0VTAAQ_FJ02MNMIe'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AzmhbzQirI83ZAszoQ2Hivh'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AOS8YdRVw1HvREIW6OdGqDf'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AVlnc4IsVqDGpp0P_EIjmHp'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'An8tFFrZx9myiDByzWLNOM6'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Ao8RrWOPltVOudLR1Pa7enI'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AKctMLHn_m04FGy-Ps70fUY'}}"
     }
   },
   {
@@ -983,7 +983,7 @@
     "video": "2026-12-21-0530-trend-winter-solstice",
     "published": "2026-12-21T05:30:00+05:30",
     "youtube": {
-      "views": 1,
+      "views": 2,
       "likes": 0,
       "comments": 0,
       "privacy": "public"
@@ -1007,14 +1007,24 @@
     "video": "2026-12-22-0530-trend-patriots-chiefs",
     "published": "2026-12-22T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 2,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 17,
+      "views": 26,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -1033,10 +1043,18 @@
   },
   {
     "video": "2026-12-24-0530-trend-festivus",
-    "published": "2026-12-24T05:30:00+05:30"
+    "published": "2026-12-24T05:30:00+05:30",
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-25-0530-trend-packers-bears",
     "published": "2026-12-25T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-26-0530-trend-rams-seahawks",
+    "published": "2026-12-26T05:30:00+05:30"
   }
 ]

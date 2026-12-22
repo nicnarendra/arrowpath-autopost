@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-21T11:45:50.881437Z",
+ "checked_at": "2026-12-22T10:40:08.166014Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -14,10 +14,10 @@
    "isChannelMonetizationEnabled": false
   },
   "statistics": {
-   "viewCount": "84",
+   "viewCount": "86",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "43"
+   "videoCount": "44"
   },
   "branding_country": "US"
  },
@@ -877,7 +877,7 @@
    "region": null,
    "rating": {},
    "views": "0",
-   "audio_lang": "en",
+   "audio_lang": null,
    "lang": "en",
    "category": "20",
    "published": "2026-12-20T00:00:19Z",
@@ -897,7 +897,7 @@
    "dimension": "2d",
    "region": null,
    "rating": {},
-   "views": "1",
+   "views": "2",
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
@@ -907,7 +907,7 @@
   {
    "item": "2026-12-22-0530-trend-patriots-chiefs",
    "id": "fmn-kDg-cC0",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -918,11 +918,11 @@
    "dimension": "2d",
    "region": null,
    "rating": {},
-   "views": "0",
-   "audio_lang": null,
-   "lang": null,
+   "views": "2",
+   "audio_lang": "en",
+   "lang": "en",
    "category": "20",
-   "published": "2026-12-20T00:01:08Z",
+   "published": "2026-12-22T00:00:37Z",
    "live_content": "none"
   },
   {
