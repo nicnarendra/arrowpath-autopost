@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-23T02:35:18.748936+05:30",
- "checked_at_ist": "23 Dec 02:35 IST",
+ "checked_at": "2026-12-23T04:35:29.805931+05:30",
+ "checked_at_ist": "23 Dec 04:35 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -41,6 +41,19 @@
    "state": "scheduled",
    "platforms": {
     "youtube": "posts_at_slot",
+    "facebook": "scheduled",
+    "instagram": "posts_at_slot"
+   }
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-25-0530-trend-packers-bears",
+   "slot_ist": "25 Dec 05:30 IST",
+   "slot": "2026-12-25T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "scheduled",
+   "platforms": {
+    "youtube": "scheduled",
     "facebook": "scheduled",
     "instagram": "posts_at_slot"
    }
