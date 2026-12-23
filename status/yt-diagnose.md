@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-22T11:30:26.488595Z
+# YouTube check (read-only), 2026-12-23T10:42:27.898592Z
 
 ## Channel
 ```
@@ -16,10 +16,10 @@
   "isChannelMonetizationEnabled": false
  },
  "statistics": {
-  "viewCount": "86",
+  "viewCount": "87",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "44"
+  "videoCount": "45"
  },
  "branding_country": "US"
 }
@@ -69,16 +69,17 @@
 | 2026-12-18-0530-trend-ship-by | public | processed  | False | PT33S | 2d | 0 | {} | None | None/en |
 | 2026-12-19-0530-trend-cfp-first-round | public | processed  | False | PT36S | 2d | 0 | {} | None | None/en |
 | 2026-12-20-0530-trend-holiday-travel | public | processed  | False | PT37S | 2d | 0 | {} | None | None/en |
-| 2026-12-21-0530-trend-winter-solstice | public | processed  | False | PT35S | 2d | 2 | {} | None | en/en |
-| 2026-12-22-0530-trend-patriots-chiefs | public | processed  | False | PT35S | 2d | 2 | {} | None | en/en |
-| 2026-12-23-0530-trend-norad-santa | private | processed  | False | PT39S | 2d | 0 | {} | None | None/None |
+| 2026-12-21-0530-trend-winter-solstice | public | processed  | False | PT35S | 2d | 2 | {} | None | None/en |
+| 2026-12-22-0530-trend-patriots-chiefs | public | processed  | False | PT35S | 2d | 1 | {} | None | en/en |
+| 2026-12-23-0530-trend-norad-santa | public | processed  | False | PT39S | 2d | 0 | {} | None | zh/en |
+| 2026-12-25-0530-trend-packers-bears | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
 status 200 
 headers: insightTrafficSourceType, views, estimatedMinutesWatched
 - NO_LINK_OTHER, 1, 0
 - YT_CHANNEL, 8, 0
-- YT_SEARCH, 70, 5
+- YT_SEARCH, 71, 5
 - SHORTS, 5, 0
 
 ## content_type_traffic (last 40 days)
@@ -86,7 +87,7 @@ status 200
 headers: creatorContentType, insightTrafficSourceType, views
 - shorts, NO_LINK_OTHER, 1
 - shorts, YT_CHANNEL, 8
-- shorts, YT_SEARCH, 70
+- shorts, YT_SEARCH, 71
 - shorts, SHORTS, 5
 
 ## by_country (last 40 days)
@@ -116,6 +117,7 @@ headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 - AYJwQlWyUrg, 1, 0, 0, 0
 - GrnUYd7eNZc, 1, 0, 0, 0
 - IjtW36yVPrY, 1, 0, 0, 0
+- IkWBKS_n55o, 1, 0, 0, 0
 - IuA-_OajNGw, 1, 0, 0, 0
 - W7SIaUXt8Lc, 1, 4, 24, 1
 - eV4RTjtbnL4, 1, 15, 100, 1
@@ -158,9 +160,9 @@ headers: day, views, subscribersGained
 - 2026-12-14, 2, 0
 - 2026-12-15, 3, 0
 - 2026-12-16, 1, 0
+- 2026-12-20, 1, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
-- 2026-12-13-0530-cartoon-pip-late: {}
 - 2026-12-13-0530-trend-nba-cup-final: {}
 - 2026-12-13-2330-story-kite-knot: {}
 - 2026-12-14-0530-trailer-level-500: {}
@@ -171,6 +173,7 @@ headers: day, views, subscribersGained
 - 2026-12-18-0530-trend-ship-by: {}
 - 2026-12-19-0530-trend-cfp-first-round: {}
 - 2026-12-20-0530-trend-holiday-travel: {}
-- 2026-12-21-0530-trend-winter-solstice: {}
+- 2026-12-21-0530-trend-winter-solstice: {'YT_SEARCH': 1}
 - 2026-12-22-0530-trend-patriots-chiefs: {}
 - 2026-12-23-0530-trend-norad-santa: {}
+- 2026-12-25-0530-trend-packers-bears: {}

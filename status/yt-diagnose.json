@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-22T11:30:26.488595Z",
+ "checked_at": "2026-12-23T10:42:27.898592Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -14,10 +14,10 @@
    "isChannelMonetizationEnabled": false
   },
   "statistics": {
-   "viewCount": "86",
+   "viewCount": "87",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "44"
+   "videoCount": "45"
   },
   "branding_country": "US"
  },
@@ -898,7 +898,7 @@
    "region": null,
    "rating": {},
    "views": "2",
-   "audio_lang": "en",
+   "audio_lang": null,
    "lang": "en",
    "category": "20",
    "published": "2026-12-21T00:00:19Z",
@@ -918,7 +918,7 @@
    "dimension": "2d",
    "region": null,
    "rating": {},
-   "views": "2",
+   "views": "1",
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
@@ -928,7 +928,7 @@
   {
    "item": "2026-12-23-0530-trend-norad-santa",
    "id": "7WkoayKoN2k",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -940,10 +940,31 @@
    "region": null,
    "rating": {},
    "views": "0",
-   "audio_lang": null,
-   "lang": null,
+   "audio_lang": "zh",
+   "lang": "en",
    "category": "20",
-   "published": "2026-12-21T00:01:08Z",
+   "published": "2026-12-23T00:00:01Z",
+   "live_content": "none"
+  },
+  {
+   "item": "2026-12-25-0530-trend-packers-bears",
+   "id": "Qsk6WuiRy7c",
+   "privacy": "private",
+   "upload": "processed",
+   "rejection": null,
+   "failure": null,
+   "kids": false,
+   "embeddable": true,
+   "license": "youtube",
+   "duration": "PT36S",
+   "dimension": "2d",
+   "region": null,
+   "rating": {},
+   "views": "0",
+   "audio_lang": "en",
+   "lang": "en",
+   "category": "20",
+   "published": "2026-12-22T23:05:16Z",
    "live_content": "none"
   }
  ],
@@ -968,7 +989,7 @@
     ],
     [
      "YT_SEARCH",
-     70,
+     71,
      5
     ],
     [
@@ -1000,7 +1021,7 @@
     [
      "shorts",
      "YT_SEARCH",
-     70
+     71
     ],
     [
      "shorts",
@@ -1164,6 +1185,13 @@
     ],
     [
      "IjtW36yVPrY",
+     1,
+     0,
+     0,
+     0
+    ],
+    [
+     "IkWBKS_n55o",
      1,
      0,
      0,
@@ -1399,13 +1427,17 @@
      "2026-12-16",
      1,
      0
+    ],
+    [
+     "2026-12-20",
+     1,
+     0
     ]
    ],
    "error": null
   }
  },
  "per_video_sources": {
-  "2026-12-13-0530-cartoon-pip-late": {},
   "2026-12-13-0530-trend-nba-cup-final": {},
   "2026-12-13-2330-story-kite-knot": {},
   "2026-12-14-0530-trailer-level-500": {},
@@ -1421,8 +1453,11 @@
   "2026-12-18-0530-trend-ship-by": {},
   "2026-12-19-0530-trend-cfp-first-round": {},
   "2026-12-20-0530-trend-holiday-travel": {},
-  "2026-12-21-0530-trend-winter-solstice": {},
+  "2026-12-21-0530-trend-winter-solstice": {
+   "YT_SEARCH": 1
+  },
   "2026-12-22-0530-trend-patriots-chiefs": {},
-  "2026-12-23-0530-trend-norad-santa": {}
+  "2026-12-23-0530-trend-norad-santa": {},
+  "2026-12-25-0530-trend-packers-bears": {}
  }
 }
