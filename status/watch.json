@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-23T17:08:03.258099+05:30",
- "checked_at_ist": "23 Dec 17:08 IST",
+ "checked_at": "2026-12-23T18:14:58.470124+05:30",
+ "checked_at_ist": "23 Dec 18:14 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-22-0530-trend-patriots-chiefs",
-   "slot_ist": "22 Dec 05:30 IST",
-   "slot": "2026-12-22T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=fmn-kDg-cC0",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=fmn-kDg-cC0&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-23-0530-trend-norad-santa",
