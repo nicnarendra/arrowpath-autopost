@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-23 11:26 UTC
+Updated 2026-12-24 10:50 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -49,8 +49,10 @@ Updated 2026-12-23 11:26 UTC
 | 2026-12-20-0530-trend-holiday-travel | 0 | 0 | 5 | 5 | 0 | 1 |
 | 2026-12-21-0530-trend-winter-solstice | 2 | 0 | 55 | 62 | 0 | 1 |
 | 2026-12-22-0530-trend-patriots-chiefs | 1 | 0 | 107 | 125 | 0 | 0 |
-| 2026-12-23-0530-trend-norad-santa | 0 | 0 | 1 | 1 | 0 | 0 |
-| 2026-12-24-0530-trend-festivus | - | - | - | - | - | - |
+| 2026-12-23-0530-trend-norad-santa | 0 | 0 | 2 | 2 | 0 | 0 |
+| 2026-12-24-0530-trend-festivus | 0 | 0 | 8 | 8 | 0 | 0 |
 | 2026-12-25-0530-trend-packers-bears | 0 | 0 | - | - | - | - |
-| 2026-12-26-0530-trend-rams-seahawks | - | - | - | - | - | - |
+| 2026-12-26-0530-trend-rams-seahawks | 0 | 0 | - | - | - | - |
 | 2026-12-27-0530-trend-commanders-vikings | - | - | - | - | - | - |
+| 2026-12-28-0530-trend-jaguars-cowboys | - | - | - | - | - | - |
+| 2026-12-29-0530-trend-giants-lions | - | - | - | - | - | - |
