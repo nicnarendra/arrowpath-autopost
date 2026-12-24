@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-24T04:26:43.979150+05:30",
- "checked_at_ist": "24 Dec 04:26 IST",
+ "checked_at": "2026-12-24T05:31:12.967565+05:30",
+ "checked_at_ist": "24 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-24-0530-trend-festivus",
    "slot_ist": "24 Dec 05:30 IST",
    "slot": "2026-12-24T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
-    "youtube": "posts_at_slot",
+    "youtube": "live",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=J432QDk-Kts",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=J432QDk-Kts&format=json"
   },
   {
    "channel": "Arrow Path",
