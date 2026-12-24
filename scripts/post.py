@@ -386,7 +386,24 @@ def verify_profiles():
         ig = requests.get(f"{GRAPH}/{m['ig']}", params={"fields": "username,biography,website", "access_token": m["tok"]}, timeout=30).json()
         log("IG:", json.dumps(ig, ensure_ascii=False))
     fb = requests.get(f"{GRAPH}/{m['page']}", params={"fields": "name,about,website,category", "access_token": m["tok"]}, timeout=30).json()
-    log("FB:", json.dumps(fb, ensure_ascii=False)); return True
+    log("FB:", json.dumps(fb, ensure_ascii=False))
+    desc = r.get("brandingSettings", {}).get("channel", {}).get("description", "")
+    log("YT channel description has the Play link:", "play.google.com" in desc)
+    # 24 Dec 2026: read back the Play link on the newest posted videos (YouTube description, Facebook caption)
+    done = [d for d in sorted(p for p in QUEUE.iterdir() if p.is_dir()) if (d / "post.json").exists()
+            and json.loads((d / "post.json").read_text()).get("results")][-4:]
+    for d in done:
+        res = json.loads((d / "post.json").read_text())["results"]
+        vid = res.get("youtube", {}).get("id")
+        if vid:
+            it = requests.get(f"{YT}/videos", params={"part": "snippet", "id": vid}, headers={"Authorization": f"Bearer {tok}"}, timeout=30).json().get("items", [])
+            yd = it[0]["snippet"]["description"] if it else ""
+            log(f"{d.name}: YT {vid} Play link in description: {'play.google.com' in yd}", "| last line:", yd.strip().splitlines()[-1][:120] if yd.strip() else "(none)")
+        fid = res.get("facebook", {}).get("id")
+        if fid:
+            fd = requests.get(f"{GRAPH}/{fid}", params={"fields": "description", "access_token": m["tok"]}, timeout=30).json()
+            log(f"{d.name}: FB {fid} Play link in caption: {'play.google.com' in (fd.get('description') or '')}", "" if "description" in fd else json.dumps(fd)[:150])
+    return True
 
 
 def yt_kids():
