@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-26T02:24:55.099460+05:30",
- "checked_at_ist": "26 Dec 02:24 IST",
+ "checked_at": "2026-12-26T04:25:14.831983+05:30",
+ "checked_at_ist": "26 Dec 04:25 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -37,6 +37,19 @@
    "item": "2026-12-27-0530-trend-commanders-vikings",
    "slot_ist": "27 Dec 05:30 IST",
    "slot": "2026-12-27T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "scheduled",
+   "platforms": {
+    "youtube": "scheduled",
+    "facebook": "scheduled",
+    "instagram": "posts_at_slot"
+   }
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2026-12-28-0530-trend-jaguars-cowboys",
+   "slot_ist": "28 Dec 05:30 IST",
+   "slot": "2026-12-28T05:30:00+05:30",
    "slot_passed": false,
    "state": "scheduled",
    "platforms": {
