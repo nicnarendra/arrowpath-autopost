@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'APxvg3NZuEaPXRmjFKKUxny'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A_kKDwIAmguAmT4GBk9mBPh'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ApQBJPbc_LOkCYFIQy-r3rD'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AR6sKiTg63_ec-aZq6PvkBD'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AcNvCsU9UEdgNPTBwVn2ICE'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A6oRPIEF0O4Q0k7eiivODjn'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AqpLnZtfyiHCYHhXB4iBRPq'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AkYQvPHCW_eAMjx6QJRYYSs'}}"
     }
   },
   {
@@ -1082,11 +1082,21 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 81,
+      "views": 95,
+      "likes": 2,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -1105,7 +1115,17 @@
   },
   {
     "video": "2026-12-27-0530-trend-commanders-vikings",
-    "published": "2026-12-27T05:30:00+05:30"
+    "published": "2026-12-27T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-28-0530-trend-jaguars-cowboys",
@@ -1114,5 +1134,13 @@
   {
     "video": "2026-12-29-0530-trend-giants-lions",
     "published": "2026-12-29T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-30-0530-trend-houston-oregon",
+    "published": "2026-12-30T05:30:00+05:30"
+  },
+  {
+    "video": "2026-12-31-0530-trend-utah-miami",
+    "published": "2026-12-31T05:30:00+05:30"
   }
 ]

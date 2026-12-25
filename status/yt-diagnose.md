@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-24T11:26:54.224050Z
+# YouTube check (read-only), 2026-12-25T10:59:18.211450Z
 
 ## Channel
 ```
@@ -19,7 +19,7 @@
   "viewCount": "87",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "46"
+  "videoCount": "47"
  },
  "branding_country": "US"
 }
@@ -71,10 +71,11 @@
 | 2026-12-20-0530-trend-holiday-travel | public | processed  | False | PT37S | 2d | 0 | {} | None | None/en |
 | 2026-12-21-0530-trend-winter-solstice | public | processed  | False | PT35S | 2d | 2 | {} | None | None/en |
 | 2026-12-22-0530-trend-patriots-chiefs | public | processed  | False | PT35S | 2d | 1 | {} | None | None/en |
-| 2026-12-23-0530-trend-norad-santa | public | processed  | False | PT39S | 2d | 0 | {} | None | zh/en |
+| 2026-12-23-0530-trend-norad-santa | public | processed  | False | PT39S | 2d | 0 | {} | None | None/en |
 | 2026-12-24-0530-trend-festivus | public | processed  | False | PT37S | 2d | 0 | {} | None | en/en |
-| 2026-12-25-0530-trend-packers-bears | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
+| 2026-12-25-0530-trend-packers-bears | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 | 2026-12-26-0530-trend-rams-seahawks | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
+| 2026-12-27-0530-trend-commanders-vikings | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
 status 200 
@@ -168,7 +169,6 @@ headers: day, views, subscribersGained
 - 2026-12-21, 2, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
-- 2026-12-14-0530-trailer-level-500: {}
 - 2026-12-14-0530-trend-heisman: {}
 - 2026-12-15-0530-trend-geminids: {'YT_SEARCH': 1, 'SHORTS': 2}
 - 2026-12-16-0530-trend-panthers-saints: {'YT_SEARCH': 1}
@@ -182,3 +182,4 @@ headers: day, views, subscribersGained
 - 2026-12-24-0530-trend-festivus: {}
 - 2026-12-25-0530-trend-packers-bears: {}
 - 2026-12-26-0530-trend-rams-seahawks: {}
+- 2026-12-27-0530-trend-commanders-vikings: {}

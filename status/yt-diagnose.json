@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-24T11:26:54.224050Z",
+ "checked_at": "2026-12-25T10:59:18.211450Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -17,7 +17,7 @@
    "viewCount": "87",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "46"
+   "videoCount": "47"
   },
   "branding_country": "US"
  },
@@ -940,7 +940,7 @@
    "region": null,
    "rating": {},
    "views": "0",
-   "audio_lang": "zh",
+   "audio_lang": null,
    "lang": "en",
    "category": "20",
    "published": "2026-12-23T00:00:01Z",
@@ -970,7 +970,7 @@
   {
    "item": "2026-12-25-0530-trend-packers-bears",
    "id": "Qsk6WuiRy7c",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -985,7 +985,7 @@
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-22T23:05:16Z",
+   "published": "2026-12-25T00:00:24Z",
    "live_content": "none"
   },
   {
@@ -1007,6 +1007,27 @@
    "lang": "en",
    "category": "20",
    "published": "2026-12-23T22:56:29Z",
+   "live_content": "none"
+  },
+  {
+   "item": "2026-12-27-0530-trend-commanders-vikings",
+   "id": "A1FLgU3BeRE",
+   "privacy": "private",
+   "upload": "processed",
+   "rejection": null,
+   "failure": null,
+   "kids": false,
+   "embeddable": true,
+   "license": "youtube",
+   "duration": "PT36S",
+   "dimension": "2d",
+   "region": null,
+   "rating": {},
+   "views": "0",
+   "audio_lang": "en",
+   "lang": "en",
+   "category": "20",
+   "published": "2026-12-24T22:54:33Z",
    "live_content": "none"
   }
  ],
@@ -1497,7 +1518,6 @@
   }
  },
  "per_video_sources": {
-  "2026-12-14-0530-trailer-level-500": {},
   "2026-12-14-0530-trend-heisman": {},
   "2026-12-15-0530-trend-geminids": {
    "YT_SEARCH": 1,
@@ -1520,6 +1540,7 @@
   "2026-12-23-0530-trend-norad-santa": {},
   "2026-12-24-0530-trend-festivus": {},
   "2026-12-25-0530-trend-packers-bears": {},
-  "2026-12-26-0530-trend-rams-seahawks": {}
+  "2026-12-26-0530-trend-rams-seahawks": {},
+  "2026-12-27-0530-trend-commanders-vikings": {}
  }
 }
