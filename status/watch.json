@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-26T17:26:52.484080+05:30",
- "checked_at_ist": "26 Dec 17:26 IST",
+ "checked_at": "2026-12-26T18:49:36.894070+05:30",
+ "checked_at_ist": "26 Dec 18:49 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-25-0530-trend-packers-bears",
-   "slot_ist": "25 Dec 05:30 IST",
-   "slot": "2026-12-25T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=Qsk6WuiRy7c",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=Qsk6WuiRy7c&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-26-0530-trend-rams-seahawks",
