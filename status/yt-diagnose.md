@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-25T11:30:07.148521Z
+# YouTube check (read-only), 2026-12-26T10:30:51.752107Z
 
 ## Channel
 ```
@@ -16,10 +16,10 @@
   "isChannelMonetizationEnabled": false
  },
  "statistics": {
-  "viewCount": "87",
+  "viewCount": "88",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "47"
+  "videoCount": "48"
  },
  "branding_country": "US"
 }
@@ -74,8 +74,9 @@
 | 2026-12-23-0530-trend-norad-santa | public | processed  | False | PT39S | 2d | 0 | {} | None | None/en |
 | 2026-12-24-0530-trend-festivus | public | processed  | False | PT37S | 2d | 0 | {} | None | en/en |
 | 2026-12-25-0530-trend-packers-bears | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
-| 2026-12-26-0530-trend-rams-seahawks | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
+| 2026-12-26-0530-trend-rams-seahawks | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 | 2026-12-27-0530-trend-commanders-vikings | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
+| 2026-12-28-0530-trend-jaguars-cowboys | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
 status 200 
@@ -169,7 +170,6 @@ headers: day, views, subscribersGained
 - 2026-12-21, 2, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
-- 2026-12-14-0530-trend-heisman: {}
 - 2026-12-15-0530-trend-geminids: {'YT_SEARCH': 1, 'SHORTS': 2}
 - 2026-12-16-0530-trend-panthers-saints: {'YT_SEARCH': 1}
 - 2026-12-17-0530-trend-dunesday: {}
@@ -183,3 +183,4 @@ headers: day, views, subscribersGained
 - 2026-12-25-0530-trend-packers-bears: {}
 - 2026-12-26-0530-trend-rams-seahawks: {}
 - 2026-12-27-0530-trend-commanders-vikings: {}
+- 2026-12-28-0530-trend-jaguars-cowboys: {}

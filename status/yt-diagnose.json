@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-25T11:30:07.148521Z",
+ "checked_at": "2026-12-26T10:30:51.752107Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -14,10 +14,10 @@
    "isChannelMonetizationEnabled": false
   },
   "statistics": {
-   "viewCount": "87",
+   "viewCount": "88",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "47"
+   "videoCount": "48"
   },
   "branding_country": "US"
  },
@@ -991,7 +991,7 @@
   {
    "item": "2026-12-26-0530-trend-rams-seahawks",
    "id": "wjJdoSwYyPM",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -1006,7 +1006,7 @@
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-23T22:56:29Z",
+   "published": "2026-12-26T00:00:20Z",
    "live_content": "none"
   },
   {
@@ -1028,6 +1028,27 @@
    "lang": "en",
    "category": "20",
    "published": "2026-12-24T22:54:33Z",
+   "live_content": "none"
+  },
+  {
+   "item": "2026-12-28-0530-trend-jaguars-cowboys",
+   "id": "HuKYZHLHC3k",
+   "privacy": "private",
+   "upload": "processed",
+   "rejection": null,
+   "failure": null,
+   "kids": false,
+   "embeddable": true,
+   "license": "youtube",
+   "duration": "PT35S",
+   "dimension": "2d",
+   "region": null,
+   "rating": {},
+   "views": "0",
+   "audio_lang": "en",
+   "lang": "en",
+   "category": "20",
+   "published": "2026-12-25T22:54:59Z",
    "live_content": "none"
   }
  ],
@@ -1518,7 +1539,6 @@
   }
  },
  "per_video_sources": {
-  "2026-12-14-0530-trend-heisman": {},
   "2026-12-15-0530-trend-geminids": {
    "YT_SEARCH": 1,
    "SHORTS": 2
@@ -1541,6 +1561,7 @@
   "2026-12-24-0530-trend-festivus": {},
   "2026-12-25-0530-trend-packers-bears": {},
   "2026-12-26-0530-trend-rams-seahawks": {},
-  "2026-12-27-0530-trend-commanders-vikings": {}
+  "2026-12-27-0530-trend-commanders-vikings": {},
+  "2026-12-28-0530-trend-jaguars-cowboys": {}
  }
 }
