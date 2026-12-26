@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-26 10:30 UTC
+Updated 2026-12-26 10:57 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
