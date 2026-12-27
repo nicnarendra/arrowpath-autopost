@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-26 10:57 UTC
+Updated 2026-12-27 10:40 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -52,9 +52,9 @@ Updated 2026-12-26 10:57 UTC
 | 2026-12-23-0530-trend-norad-santa | 0 | 0 | 2 | 2 | 0 | 0 |
 | 2026-12-24-0530-trend-festivus | 0 | 0 | 8 | 8 | 0 | 0 |
 | 2026-12-25-0530-trend-packers-bears | 0 | 0 | 95 | 112 | 2 | 0 |
-| 2026-12-26-0530-trend-rams-seahawks | 0 | 0 | 2 | 2 | 0 | 0 |
-| 2026-12-27-0530-trend-commanders-vikings | 0 | 0 | - | - | - | - |
+| 2026-12-26-0530-trend-rams-seahawks | 0 | 0 | 4 | 5 | 0 | 0 |
+| 2026-12-27-0530-trend-commanders-vikings | 0 | 0 | 4 | 4 | 0 | 0 |
 | 2026-12-28-0530-trend-jaguars-cowboys | 0 | 0 | - | - | - | - |
-| 2026-12-29-0530-trend-giants-lions | - | - | - | - | - | - |
+| 2026-12-29-0530-trend-giants-lions | 0 | 0 | - | - | - | - |
 | 2026-12-30-0530-trend-houston-oregon | - | - | - | - | - | - |
 | 2026-12-31-0530-trend-utah-miami | - | - | - | - | - | - |
