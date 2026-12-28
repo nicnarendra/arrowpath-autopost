@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-28T03:34:06.596265+05:30",
- "checked_at_ist": "28 Dec 03:34 IST",
+ "checked_at": "2026-12-28T05:31:01.431749+05:30",
+ "checked_at_ist": "28 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-28-0530-trend-jaguars-cowboys",
    "slot_ist": "28 Dec 05:30 IST",
    "slot": "2026-12-28T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=HuKYZHLHC3k",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=HuKYZHLHC3k&format=json"
   },
   {
    "channel": "Arrow Path",
