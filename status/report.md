@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2026-12-27 10:40 UTC
+Updated 2026-12-28 12:11 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -25,36 +25,36 @@ Updated 2026-12-27 10:40 UTC
 | 2026-12-06-0530-quiz-million-coins | 2 | 0 | 11 | 11 | 0 | 1 |
 | 2026-12-06-2330-story-escape-room | 0 | 0 | 54 | 57 | 0 | 1 |
 | 2026-12-07-0530-trailer-clear-the-board | 3 | 0 | 14 | 14 | 0 | 1 |
-| 2026-12-07-2330-story-monday-list | 0 | 0 | 21 | 22 | 0 | 0 |
-| 2026-12-08-2330-story-parking | 1 | 0 | 91 | 105 | 0 | 0 |
-| 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 70 | 80 | 0 | 0 |
-| 2026-12-09-2330-story-dishes | 0 | 0 | 48 | 67 | 0 | 0 |
-| 2026-12-10-0530-pause-challenge | 2 | 1 | 101 | 108 | 1 | 0 |
-| 2026-12-10-2330-story-school-bell | 0 | 0 | 105 | 114 | 0 | 0 |
-| 2026-12-11-0530-weather-heavy-arrows | 2 | 0 | 7 | 8 | 0 | 0 |
+| 2026-12-07-2330-story-monday-list | 0 | 0 | 22 | 23 | 0 | 0 |
+| 2026-12-08-2330-story-parking | 1 | 0 | 92 | 105 | 0 | 0 |
+| 2026-12-09-0530-text-dad-level-90 | 0 | 0 | 71 | 80 | 0 | 0 |
+| 2026-12-09-2330-story-dishes | 0 | 0 | 49 | 67 | 0 | 0 |
+| 2026-12-10-0530-pause-challenge | 2 | 1 | 102 | 108 | 1 | 0 |
+| 2026-12-10-2330-story-school-bell | 0 | 0 | 106 | 115 | 0 | 0 |
+| 2026-12-11-0530-weather-heavy-arrows | 2 | 0 | 8 | 9 | 0 | 0 |
 | 2026-12-11-2330-story-moving-day | 0 | 0 | - | - | - | 0 |
 | 2026-12-12-0530-quiz-lightning-round | 1 | 0 | - | - | - | 1 |
 | 2026-12-12-2330-story-grandma-wool | 0 | 0 | - | - | - | - |
 | 2026-12-13-0530-cartoon-pip-late | 0 | 0 | - | - | - | - |
-| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 1020 | 1164 | 20 | 0 |
+| 2026-12-13-0530-trend-nba-cup-final | 0 | 0 | 1021 | 1164 | 20 | 0 |
 | 2026-12-13-2330-story-kite-knot | 0 | 0 | - | - | - | - |
 | 2026-12-14-0530-trailer-level-500 | 0 | 0 | - | - | - | - |
-| 2026-12-14-0530-trend-heisman | 0 | 0 | 110 | 125 | 1 | 0 |
+| 2026-12-14-0530-trend-heisman | 0 | 0 | 111 | 126 | 1 | 0 |
 | 2026-12-14-2330-story-train-door | - | - | - | - | - | - |
 | 2026-12-15-0530-trend-geminids | 3 | 0 | - | - | - | 0 |
-| 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 288 | 306 | 1 | 1 |
-| 2026-12-17-0530-trend-dunesday | 0 | 0 | 100 | 117 | 2 | 0 |
-| 2026-12-18-0530-trend-ship-by | 0 | 0 | 29 | 31 | 0 | 1 |
-| 2026-12-19-0530-trend-cfp-first-round | 0 | 0 | 108 | 116 | 0 | 0 |
-| 2026-12-20-0530-trend-holiday-travel | 0 | 0 | 5 | 5 | 0 | 1 |
-| 2026-12-21-0530-trend-winter-solstice | 2 | 0 | 55 | 62 | 0 | 1 |
-| 2026-12-22-0530-trend-patriots-chiefs | 1 | 0 | 107 | 125 | 0 | 0 |
-| 2026-12-23-0530-trend-norad-santa | 0 | 0 | 2 | 2 | 0 | 0 |
-| 2026-12-24-0530-trend-festivus | 0 | 0 | 8 | 8 | 0 | 0 |
-| 2026-12-25-0530-trend-packers-bears | 0 | 0 | 95 | 112 | 2 | 0 |
-| 2026-12-26-0530-trend-rams-seahawks | 0 | 0 | 4 | 5 | 0 | 0 |
-| 2026-12-27-0530-trend-commanders-vikings | 0 | 0 | 4 | 4 | 0 | 0 |
-| 2026-12-28-0530-trend-jaguars-cowboys | 0 | 0 | - | - | - | - |
+| 2026-12-16-0530-trend-panthers-saints | 1 | 0 | 289 | 307 | 1 | 1 |
+| 2026-12-17-0530-trend-dunesday | 0 | 0 | 101 | 118 | 2 | 0 |
+| 2026-12-18-0530-trend-ship-by | 0 | 0 | 30 | 32 | 0 | 1 |
+| 2026-12-19-0530-trend-cfp-first-round | 0 | 0 | 109 | 117 | 0 | 0 |
+| 2026-12-20-0530-trend-holiday-travel | 0 | 0 | 6 | 6 | 0 | 1 |
+| 2026-12-21-0530-trend-winter-solstice | 2 | 0 | 56 | 63 | 0 | 1 |
+| 2026-12-22-0530-trend-patriots-chiefs | 1 | 0 | 108 | 126 | 0 | 0 |
+| 2026-12-23-0530-trend-norad-santa | 0 | 0 | 3 | 2 | 0 | 0 |
+| 2026-12-24-0530-trend-festivus | 0 | 0 | 9 | 9 | 0 | 0 |
+| 2026-12-25-0530-trend-packers-bears | 0 | 0 | 96 | 113 | 2 | 0 |
+| 2026-12-26-0530-trend-rams-seahawks | 0 | 0 | 5 | 7 | 0 | 0 |
+| 2026-12-27-0530-trend-commanders-vikings | 0 | 0 | 6 | 9 | 1 | 0 |
+| 2026-12-28-0530-trend-jaguars-cowboys | 0 | 0 | 1 | 1 | 0 | 0 |
 | 2026-12-29-0530-trend-giants-lions | 0 | 0 | - | - | - | - |
-| 2026-12-30-0530-trend-houston-oregon | - | - | - | - | - | - |
+| 2026-12-30-0530-trend-houston-oregon | 0 | 0 | - | - | - | - |
 | 2026-12-31-0530-trend-utah-miami | - | - | - | - | - | - |

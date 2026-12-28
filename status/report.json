@@ -543,8 +543,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 21,
-      "views": 22,
+      "reach": 22,
+      "views": 23,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -569,7 +569,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 91,
+      "reach": 92,
       "views": 105,
       "likes": 0,
       "comments": 1,
@@ -595,7 +595,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 70,
+      "reach": 71,
       "views": 80,
       "likes": 0,
       "comments": 1,
@@ -621,7 +621,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 48,
+      "reach": 49,
       "views": 67,
       "likes": 0,
       "comments": 1,
@@ -647,7 +647,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 101,
+      "reach": 102,
       "views": 108,
       "likes": 1,
       "comments": 1,
@@ -673,8 +673,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 105,
-      "views": 114,
+      "reach": 106,
+      "views": 115,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -699,8 +699,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 7,
-      "views": 8,
+      "reach": 8,
+      "views": 9,
       "likes": 0,
       "comments": 1,
       "saved": 0,
@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AzyuPWTDlFfLdHEWloXAR9j'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A6PhcKAOraRnIKKxDjjSUrL'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AafD5UMAen7t4wnKrB3wFaU'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AUv3jBrVAzpRzrx5adI1loE'}}"
     }
   },
   {
@@ -781,7 +781,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 1020,
+      "reach": 1021,
       "views": 1164,
       "likes": 20,
       "comments": 0,
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A-khD6_1n4Gw0AZviMm30WU'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A3sCSGEGj2Ca2K-6mVYmFHw'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AXt80QXaxpI583Mx_5N4948'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ACKOkXLpurqBrI3CjEms9Gl'}}"
     }
   },
   {
@@ -831,8 +831,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 110,
-      "views": 125,
+      "reach": 111,
+      "views": 126,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -875,8 +875,8 @@
       "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 288,
-      "views": 306,
+      "reach": 289,
+      "views": 307,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -899,8 +899,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 100,
-      "views": 117,
+      "reach": 101,
+      "views": 118,
       "likes": 2,
       "comments": 0,
       "saved": 0,
@@ -923,8 +923,8 @@
       "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 29,
-      "views": 31,
+      "reach": 30,
+      "views": 32,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -947,8 +947,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 108,
-      "views": 116,
+      "reach": 109,
+      "views": 117,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -971,8 +971,8 @@
       "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 5,
-      "views": 5,
+      "reach": 6,
+      "views": 6,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -995,8 +995,8 @@
       "fb_reels_total_plays": 1
     },
     "instagram": {
-      "reach": 55,
-      "views": 62,
+      "reach": 56,
+      "views": 63,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -1019,8 +1019,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 107,
-      "views": 125,
+      "reach": 108,
+      "views": 126,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -1043,7 +1043,7 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 2,
+      "reach": 3,
       "views": 2,
       "likes": 0,
       "comments": 0,
@@ -1067,8 +1067,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 8,
-      "views": 8,
+      "reach": 9,
+      "views": 9,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -1091,8 +1091,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 95,
-      "views": 112,
+      "reach": 96,
+      "views": 113,
       "likes": 2,
       "comments": 0,
       "saved": 0,
@@ -1115,8 +1115,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 4,
-      "views": 5,
+      "reach": 5,
+      "views": 7,
       "likes": 0,
       "comments": 0,
       "saved": 0,
@@ -1139,9 +1139,9 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 4,
-      "views": 4,
-      "likes": 0,
+      "reach": 6,
+      "views": 9,
+      "likes": 1,
       "comments": 0,
       "saved": 0,
       "shares": 0
@@ -1154,11 +1154,21 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 1,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -1177,7 +1187,17 @@
   },
   {
     "video": "2026-12-30-0530-trend-houston-oregon",
-    "published": "2026-12-30T05:30:00+05:30"
+    "published": "2026-12-30T05:30:00+05:30",
+    "youtube": {
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "privacy": "private"
+    },
+    "facebook": {
+      "post_video_likes_by_reaction_type": {},
+      "post_video_social_actions": {}
+    }
   },
   {
     "video": "2026-12-31-0530-trend-utah-miami",

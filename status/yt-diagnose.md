@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-27T10:40:00.447815Z
+# YouTube check (read-only), 2026-12-28T12:11:59.327338Z
 
 ## Channel
 ```
@@ -19,7 +19,7 @@
   "viewCount": "88",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "49"
+  "videoCount": "50"
  },
  "branding_country": "US"
 }
@@ -76,8 +76,9 @@
 | 2026-12-25-0530-trend-packers-bears | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 | 2026-12-26-0530-trend-rams-seahawks | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 | 2026-12-27-0530-trend-commanders-vikings | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
-| 2026-12-28-0530-trend-jaguars-cowboys | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
+| 2026-12-28-0530-trend-jaguars-cowboys | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 | 2026-12-29-0530-trend-giants-lions | private | processed  | False | PT34S | 2d | 0 | {} | None | en/en |
+| 2026-12-30-0530-trend-houston-oregon | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
 status 200 
@@ -85,7 +86,7 @@ headers: insightTrafficSourceType, views, estimatedMinutesWatched
 - NO_LINK_OTHER, 1, 0
 - SUBSCRIBER, 0, 0
 - YT_CHANNEL, 8, 0
-- YT_SEARCH, 73, 5
+- YT_SEARCH, 74, 5
 - SHORTS, 5, 0
 
 ## content_type_traffic (last 40 days)
@@ -93,7 +94,7 @@ status 200
 headers: creatorContentType, insightTrafficSourceType, views
 - shorts, NO_LINK_OTHER, 1
 - shorts, YT_CHANNEL, 8
-- shorts, YT_SEARCH, 73
+- shorts, YT_SEARCH, 74
 - shorts, SHORTS, 5
 
 ## by_country (last 40 days)
@@ -106,8 +107,8 @@ headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 - tF1GgFAgNtY, 22, 13, 63.24999999999999, 7
 - dQPqJDnYBis, 12, 7, 34.3, 4
 - ETo7Gu4N9eQ, 7, 1, 15.079999999999998, 5
+- 27WKH9Dr9_4, 5, 9, 76.18, 1
 - opqv1B8e6Io, 5, 13, 60.91, 1
-- 27WKH9Dr9_4, 4, 9, 76.18, 1
 - XmxYn4W132k, 4, 7, 35.89, 2
 - UqZJgJq666g, 3, 5, 29.5, 1
 - qaeUaztr-dg, 3, 0, 0, 0
@@ -169,9 +170,9 @@ headers: day, views, subscribersGained
 - 2026-12-16, 1, 0
 - 2026-12-20, 1, 0
 - 2026-12-21, 2, 0
+- 2026-12-25, 1, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
-- 2026-12-16-0530-trend-panthers-saints: {'YT_SEARCH': 1}
 - 2026-12-17-0530-trend-dunesday: {}
 - 2026-12-18-0530-trend-ship-by: {}
 - 2026-12-19-0530-trend-cfp-first-round: {}
@@ -185,3 +186,4 @@ headers: day, views, subscribersGained
 - 2026-12-27-0530-trend-commanders-vikings: {}
 - 2026-12-28-0530-trend-jaguars-cowboys: {}
 - 2026-12-29-0530-trend-giants-lions: {}
+- 2026-12-30-0530-trend-houston-oregon: {}

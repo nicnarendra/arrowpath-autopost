@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-27T10:40:00.447815Z",
+ "checked_at": "2026-12-28T12:11:59.327338Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -17,7 +17,7 @@
    "viewCount": "88",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "49"
+   "videoCount": "50"
   },
   "branding_country": "US"
  },
@@ -1033,7 +1033,7 @@
   {
    "item": "2026-12-28-0530-trend-jaguars-cowboys",
    "id": "HuKYZHLHC3k",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -1048,7 +1048,7 @@
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-25T22:54:59Z",
+   "published": "2026-12-28T00:00:15Z",
    "live_content": "none"
   },
   {
@@ -1070,6 +1070,27 @@
    "lang": "en",
    "category": "20",
    "published": "2026-12-26T22:29:11Z",
+   "live_content": "none"
+  },
+  {
+   "item": "2026-12-30-0530-trend-houston-oregon",
+   "id": "1F8VgDgLojM",
+   "privacy": "private",
+   "upload": "processed",
+   "rejection": null,
+   "failure": null,
+   "kids": false,
+   "embeddable": true,
+   "license": "youtube",
+   "duration": "PT35S",
+   "dimension": "2d",
+   "region": null,
+   "rating": {},
+   "views": "0",
+   "audio_lang": "en",
+   "lang": "en",
+   "category": "20",
+   "published": "2026-12-27T22:03:50Z",
    "live_content": "none"
   }
  ],
@@ -1099,7 +1120,7 @@
     ],
     [
      "YT_SEARCH",
-     73,
+     74,
      5
     ],
     [
@@ -1131,7 +1152,7 @@
     [
      "shorts",
      "YT_SEARCH",
-     73
+     74
     ],
     [
      "shorts",
@@ -1182,17 +1203,17 @@
      5
     ],
     [
+     "27WKH9Dr9_4",
+     5,
+     9,
+     76.18,
+     1
+    ],
+    [
      "opqv1B8e6Io",
      5,
      13,
      60.91,
-     1
-    ],
-    [
-     "27WKH9Dr9_4",
-     4,
-     9,
-     76.18,
      1
     ],
     [
@@ -1554,15 +1575,17 @@
      "2026-12-21",
      2,
      0
+    ],
+    [
+     "2026-12-25",
+     1,
+     0
     ]
    ],
    "error": null
   }
  },
  "per_video_sources": {
-  "2026-12-16-0530-trend-panthers-saints": {
-   "YT_SEARCH": 1
-  },
   "2026-12-17-0530-trend-dunesday": {},
   "2026-12-18-0530-trend-ship-by": {},
   "2026-12-19-0530-trend-cfp-first-round": {},
@@ -1580,6 +1603,7 @@
   "2026-12-26-0530-trend-rams-seahawks": {},
   "2026-12-27-0530-trend-commanders-vikings": {},
   "2026-12-28-0530-trend-jaguars-cowboys": {},
-  "2026-12-29-0530-trend-giants-lions": {}
+  "2026-12-29-0530-trend-giants-lions": {},
+  "2026-12-30-0530-trend-houston-oregon": {}
  }
 }
