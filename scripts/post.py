@@ -10,7 +10,7 @@ Usage:
   python scripts/post.py --check    # test every key and permission, posts nothing
   python scripts/post.py --dry-run  # list what is due, posts nothing
 """
-import datetime as dt, json, os, sys, time, pathlib
+import datetime as dt, json, os, re, sys, time, pathlib
 import requests
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -284,13 +284,50 @@ def _post_instagram_once(item, video):
     return {"id": mid, "url": link}
 
 
+def _ig_norm(text):
+    return re.sub(r"\s+", " ", str(text or "")).strip()[:200]
+
+
+def ig_already_posted(item):
+    """Return the Reel already on the account with this item's caption, posted in the last 3 days, or None.
+    Two posting runs can overlap or start from an older copy of the repo (The 7% Club posted twice on 21-27 Dec).
+    Instagram itself is the record, so ask it before uploading."""
+    m = meta_ids(); tok, ig = m["tok"], m["ig"]
+    if not ig:
+        return None  # the upload step resolves the account and fails clearly if it is missing
+    want = _ig_norm(item.get("ig_caption", item["caption"]).replace("{play}", play("instagram", "caption")))
+    if not want:
+        return None
+    r = requests.get(f"{GRAPH}/{ig}/media", params={"fields": "id,caption,permalink,timestamp", "limit": 25,
+                                                     "access_token": tok}, timeout=30)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram recent-posts check failed: {r.status_code} {r.text[:300]}")
+    since = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=3)
+    for x in r.json().get("data", []):
+        try:
+            ts = dt.datetime.strptime(x.get("timestamp", ""), "%Y-%m-%dT%H:%M:%S%z")
+        except ValueError:
+            continue
+        if ts >= since and _ig_norm(x.get("caption")) == want:
+            return {"id": x["id"], "url": x.get("permalink"), "found_existing": True}
+    return None
+
+
 def post_instagram(item, video):
+    done = ig_already_posted(item)
+    if done:
+        log(f"   instagram: already on the account ({done.get('url')}), not uploading again")
+        return done
     try:
         return _post_instagram_once(item, video)
     except RuntimeError as e:
         log(f"   instagram: first attempt failed ({str(e)[:160]}), retrying in 30s")
         time.sleep(30)
         _META.clear()  # re-read the Page/Instagram link; a cached empty lookup made the retry useless
+        done = ig_already_posted(item)  # the failed try may still have published
+        if done:
+            log(f"   instagram: the first try did publish ({done.get('url')}), not uploading again")
+            return done
         return _post_instagram_once(item, video)
 
 
