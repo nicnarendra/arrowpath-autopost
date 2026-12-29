@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-30T03:28:15.566343+05:30",
- "checked_at_ist": "30 Dec 03:28 IST",
+ "checked_at": "2026-12-30T05:27:50.034335+05:30",
+ "checked_at_ist": "30 Dec 05:27 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -42,6 +42,19 @@
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
+    "instagram": "posts_at_slot"
+   }
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2027-01-01-0530-trend-bengals-ravens",
+   "slot_ist": "01 Jan 05:30 IST",
+   "slot": "2027-01-01T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "on_hold",
+   "platforms": {
+    "youtube": "not_posted",
+    "facebook": "not_posted",
     "instagram": "posts_at_slot"
    }
   }
