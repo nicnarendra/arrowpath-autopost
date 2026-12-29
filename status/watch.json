@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-29T04:33:05.233173+05:30",
- "checked_at_ist": "29 Dec 04:33 IST",
+ "checked_at": "2026-12-29T05:31:01.454251+05:30",
+ "checked_at_ist": "29 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-29-0530-trend-giants-lions",
    "slot_ist": "29 Dec 05:30 IST",
    "slot": "2026-12-29T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=PJyvd3kyMuE",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PJyvd3kyMuE&format=json"
   },
   {
    "channel": "Arrow Path",
