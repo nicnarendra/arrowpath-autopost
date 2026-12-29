@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T13:00:56.109131Z",
+ "checked_at": "2026-12-29T11:30:30.118036Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -17,7 +17,7 @@
    "viewCount": "88",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "50"
+   "videoCount": "51"
   },
   "branding_country": "US"
  },
@@ -1054,7 +1054,7 @@
   {
    "item": "2026-12-29-0530-trend-giants-lions",
    "id": "PJyvd3kyMuE",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -1069,7 +1069,7 @@
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-26T22:29:11Z",
+   "published": "2026-12-29T00:00:39Z",
    "live_content": "none"
   },
   {
@@ -1091,6 +1091,27 @@
    "lang": "en",
    "category": "20",
    "published": "2026-12-27T22:03:50Z",
+   "live_content": "none"
+  },
+  {
+   "item": "2026-12-31-0530-trend-utah-miami",
+   "id": "SYky7RzuVfY",
+   "privacy": "private",
+   "upload": "processed",
+   "rejection": null,
+   "failure": null,
+   "kids": false,
+   "embeddable": true,
+   "license": "youtube",
+   "duration": "PT36S",
+   "dimension": "2d",
+   "region": null,
+   "rating": {},
+   "views": "0",
+   "audio_lang": "en",
+   "lang": "en",
+   "category": "20",
+   "published": "2026-12-28T22:03:18Z",
    "live_content": "none"
   }
  ],
@@ -1586,7 +1607,6 @@
   }
  },
  "per_video_sources": {
-  "2026-12-17-0530-trend-dunesday": {},
   "2026-12-18-0530-trend-ship-by": {},
   "2026-12-19-0530-trend-cfp-first-round": {},
   "2026-12-20-0530-trend-holiday-travel": {},
@@ -1604,6 +1624,7 @@
   "2026-12-27-0530-trend-commanders-vikings": {},
   "2026-12-28-0530-trend-jaguars-cowboys": {},
   "2026-12-29-0530-trend-giants-lions": {},
-  "2026-12-30-0530-trend-houston-oregon": {}
+  "2026-12-30-0530-trend-houston-oregon": {},
+  "2026-12-31-0530-trend-utah-miami": {}
  }
 }

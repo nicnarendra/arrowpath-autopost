@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-28T13:00:56.109131Z
+# YouTube check (read-only), 2026-12-29T11:30:30.118036Z
 
 ## Channel
 ```
@@ -19,7 +19,7 @@
   "viewCount": "88",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "50"
+  "videoCount": "51"
  },
  "branding_country": "US"
 }
@@ -77,8 +77,9 @@
 | 2026-12-26-0530-trend-rams-seahawks | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 | 2026-12-27-0530-trend-commanders-vikings | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 | 2026-12-28-0530-trend-jaguars-cowboys | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
-| 2026-12-29-0530-trend-giants-lions | private | processed  | False | PT34S | 2d | 0 | {} | None | en/en |
+| 2026-12-29-0530-trend-giants-lions | public | processed  | False | PT34S | 2d | 0 | {} | None | en/en |
 | 2026-12-30-0530-trend-houston-oregon | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
+| 2026-12-31-0530-trend-utah-miami | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
 status 200 
@@ -173,7 +174,6 @@ headers: day, views, subscribersGained
 - 2026-12-25, 1, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
-- 2026-12-17-0530-trend-dunesday: {}
 - 2026-12-18-0530-trend-ship-by: {}
 - 2026-12-19-0530-trend-cfp-first-round: {}
 - 2026-12-20-0530-trend-holiday-travel: {}
@@ -187,3 +187,4 @@ headers: day, views, subscribersGained
 - 2026-12-28-0530-trend-jaguars-cowboys: {}
 - 2026-12-29-0530-trend-giants-lions: {}
 - 2026-12-30-0530-trend-houston-oregon: {}
+- 2026-12-31-0530-trend-utah-miami: {}
