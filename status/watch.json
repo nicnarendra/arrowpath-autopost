@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-29T17:00:37.800909+05:30",
- "checked_at_ist": "29 Dec 17:00 IST",
+ "checked_at": "2026-12-29T17:58:17.402277+05:30",
+ "checked_at_ist": "29 Dec 17:58 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-28-0530-trend-jaguars-cowboys",
-   "slot_ist": "28 Dec 05:30 IST",
-   "slot": "2026-12-28T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=HuKYZHLHC3k",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=HuKYZHLHC3k&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-29-0530-trend-giants-lions",
