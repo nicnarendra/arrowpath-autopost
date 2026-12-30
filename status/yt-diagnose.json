@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T12:28:10.477503Z",
+ "checked_at": "2026-12-30T11:08:20.421351Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -17,7 +17,7 @@
    "viewCount": "88",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "51"
+   "videoCount": "52"
   },
   "branding_country": "US"
  },
@@ -1075,7 +1075,7 @@
   {
    "item": "2026-12-30-0530-trend-houston-oregon",
    "id": "1F8VgDgLojM",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -1086,11 +1086,11 @@
    "dimension": "2d",
    "region": null,
    "rating": {},
-   "views": "0",
+   "views": "5",
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-27T22:03:50Z",
+   "published": "2026-12-30T00:00:31Z",
    "live_content": "none"
   },
   {

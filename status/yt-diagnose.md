@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-29T12:28:10.477503Z
+# YouTube check (read-only), 2026-12-30T11:08:20.421351Z
 
 ## Channel
 ```
@@ -19,7 +19,7 @@
   "viewCount": "88",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
-  "videoCount": "51"
+  "videoCount": "52"
  },
  "branding_country": "US"
 }
@@ -78,7 +78,7 @@
 | 2026-12-27-0530-trend-commanders-vikings | public | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 | 2026-12-28-0530-trend-jaguars-cowboys | public | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
 | 2026-12-29-0530-trend-giants-lions | public | processed  | False | PT34S | 2d | 0 | {} | None | en/en |
-| 2026-12-30-0530-trend-houston-oregon | private | processed  | False | PT35S | 2d | 0 | {} | None | en/en |
+| 2026-12-30-0530-trend-houston-oregon | public | processed  | False | PT35S | 2d | 5 | {} | None | en/en |
 | 2026-12-31-0530-trend-utah-miami | private | processed  | False | PT36S | 2d | 0 | {} | None | en/en |
 
 ## traffic_sources (last 40 days)
