@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-30T17:21:24.150732+05:30",
- "checked_at_ist": "30 Dec 17:21 IST",
+ "checked_at": "2026-12-30T17:57:49.577095+05:30",
+ "checked_at_ist": "30 Dec 17:57 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-29-0530-trend-giants-lions",
-   "slot_ist": "29 Dec 05:30 IST",
-   "slot": "2026-12-29T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=PJyvd3kyMuE",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=PJyvd3kyMuE&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-30-0530-trend-houston-oregon",
