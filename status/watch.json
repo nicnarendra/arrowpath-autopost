@@ -1,6 +1,6 @@
 {
- "checked_at": "2027-01-01T03:05:29.401548+05:30",
- "checked_at_ist": "01 Jan 03:05 IST",
+ "checked_at": "2027-01-01T05:05:16.584841+05:30",
+ "checked_at_ist": "01 Jan 05:05 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -37,6 +37,19 @@
    "item": "2027-01-02-0530-trend-wake-texas",
    "slot_ist": "02 Jan 05:30 IST",
    "slot": "2027-01-02T05:30:00+05:30",
+   "slot_passed": false,
+   "state": "on_hold",
+   "platforms": {
+    "youtube": "not_posted",
+    "facebook": "not_posted",
+    "instagram": "posts_at_slot"
+   }
+  },
+  {
+   "channel": "Arrow Path",
+   "item": "2027-01-03-0530-trend-chiefs-chargers",
+   "slot_ist": "03 Jan 05:30 IST",
+   "slot": "2027-01-03T05:30:00+05:30",
    "slot_passed": false,
    "state": "on_hold",
    "platforms": {
