@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-12-31T05:13:10.314049+05:30",
- "checked_at_ist": "31 Dec 05:13 IST",
+ "checked_at": "2026-12-31T05:31:10.172060+05:30",
+ "checked_at_ist": "31 Dec 05:31 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,13 +24,15 @@
    "item": "2026-12-31-0530-trend-utah-miami",
    "slot_ist": "31 Dec 05:30 IST",
    "slot": "2026-12-31T05:30:00+05:30",
-   "slot_passed": false,
-   "state": "scheduled",
+   "slot_passed": true,
+   "state": "partly_live",
    "platforms": {
     "youtube": "scheduled",
     "facebook": "scheduled",
-    "instagram": "posts_at_slot"
-   }
+    "instagram": "live"
+   },
+   "youtube_url": "https://www.youtube.com/watch?v=SYky7RzuVfY",
+   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=SYky7RzuVfY&format=json"
   },
   {
    "channel": "Arrow Path",
