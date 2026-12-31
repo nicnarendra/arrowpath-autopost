@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AIx1y6831LwfGEH-XLr5eKd'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Aa1tHIcbozs9ADYJfo8X9JG'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ApSdCiI-huLWZZKQqskl05l'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A4q0LX4H8Pbj5iMI5Pw9fSJ'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Ax-0iOeGLM1ahfr5YD8wzMY'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Abw5-KeVLNc28W-ANCuBz1R'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'Ar3PLZhcJswUrpKUvHhZ4zH'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AS-EfweSN9TMSaFZnQK-f7C'}}"
     }
   },
   {
@@ -1211,9 +1211,9 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 3,
-      "views": 4,
-      "likes": 0,
+      "reach": 4,
+      "views": 5,
+      "likes": 1,
       "comments": 0,
       "saved": 0,
       "shares": 0
@@ -1223,14 +1223,24 @@
     "video": "2026-12-31-0530-trend-utah-miami",
     "published": "2026-12-31T05:30:00+05:30",
     "youtube": {
-      "views": 0,
+      "views": 6,
       "likes": 0,
       "comments": 0,
-      "privacy": "private"
+      "privacy": "public"
     },
     "facebook": {
       "post_video_likes_by_reaction_type": {},
-      "post_video_social_actions": {}
+      "post_video_social_actions": {},
+      "blue_reels_play_count": 0,
+      "fb_reels_total_plays": 0
+    },
+    "instagram": {
+      "reach": 3,
+      "views": 4,
+      "likes": 1,
+      "comments": 0,
+      "saved": 0,
+      "shares": 0
     }
   },
   {
@@ -1244,5 +1254,9 @@
   {
     "video": "2027-01-03-0530-trend-chiefs-chargers",
     "published": "2027-01-03T05:30:00+05:30"
+  },
+  {
+    "video": "2027-01-04-0530-trend-broncos-patriots",
+    "published": "2027-01-04T05:30:00+05:30"
   }
 ]

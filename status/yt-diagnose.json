@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-30T11:51:19.597819Z",
+ "checked_at": "2026-12-31T11:28:08.524200Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -14,10 +14,10 @@
    "isChannelMonetizationEnabled": false
   },
   "statistics": {
-   "viewCount": "88",
+   "viewCount": "93",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
-   "videoCount": "52"
+   "videoCount": "53"
   },
   "branding_country": "US"
  },
@@ -1096,7 +1096,7 @@
   {
    "item": "2026-12-31-0530-trend-utah-miami",
    "id": "SYky7RzuVfY",
-   "privacy": "private",
+   "privacy": "public",
    "upload": "processed",
    "rejection": null,
    "failure": null,
@@ -1107,11 +1107,11 @@
    "dimension": "2d",
    "region": null,
    "rating": {},
-   "views": "0",
+   "views": "6",
    "audio_lang": "en",
    "lang": "en",
    "category": "20",
-   "published": "2026-12-28T22:03:18Z",
+   "published": "2026-12-31T00:00:12Z",
    "live_content": "none"
   }
  ],
