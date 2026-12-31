@@ -1,24 +1,9 @@
 {
- "checked_at": "2026-12-31T16:58:14.158905+05:30",
- "checked_at_ist": "31 Dec 16:58 IST",
+ "checked_at": "2026-12-31T17:42:32.480017+05:30",
+ "checked_at_ist": "31 Dec 17:42 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
-  {
-   "channel": "Arrow Path",
-   "item": "2026-12-30-0530-trend-houston-oregon",
-   "slot_ist": "30 Dec 05:30 IST",
-   "slot": "2026-12-30T05:30:00+05:30",
-   "slot_passed": true,
-   "state": "live",
-   "platforms": {
-    "youtube": "live",
-    "facebook": "live",
-    "instagram": "live"
-   },
-   "youtube_url": "https://www.youtube.com/watch?v=1F8VgDgLojM",
-   "youtube_check_url": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=1F8VgDgLojM&format=json"
-  },
   {
    "channel": "Arrow Path",
    "item": "2026-12-31-0530-trend-utah-miami",
