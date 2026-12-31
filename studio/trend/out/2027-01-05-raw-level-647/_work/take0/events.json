@@ -1,0 +1,191 @@
+[
+ {
+  "t": 2.553,
+  "kind": "error",
+  "id": "arrow-2"
+ },
+ {
+  "t": 4.775,
+  "kind": "pop",
+  "id": "arrow-0"
+ },
+ {
+  "t": 5.114,
+  "kind": "pop",
+  "id": "arrow-1"
+ },
+ {
+  "t": 5.349,
+  "kind": "pop",
+  "id": "arrow-2"
+ },
+ {
+  "t": 5.554,
+  "kind": "pop",
+  "id": "arrow-3"
+ },
+ {
+  "t": 5.736,
+  "kind": "pop",
+  "id": "arrow-4"
+ },
+ {
+  "t": 5.932,
+  "kind": "pop",
+  "id": "arrow-5"
+ },
+ {
+  "t": 6.066,
+  "kind": "pop",
+  "id": "arrow-6"
+ },
+ {
+  "t": 6.192,
+  "kind": "pop",
+  "id": "arrow-7"
+ },
+ {
+  "t": 6.309,
+  "kind": "pop",
+  "id": "arrow-8"
+ },
+ {
+  "t": 6.397,
+  "kind": "pop",
+  "id": "arrow-9"
+ },
+ {
+  "t": 6.48,
+  "kind": "pop",
+  "id": "arrow-10"
+ },
+ {
+  "t": 6.553,
+  "kind": "pop",
+  "id": "arrow-11"
+ },
+ {
+  "t": 6.632,
+  "kind": "pop",
+  "id": "arrow-12"
+ },
+ {
+  "t": 6.72,
+  "kind": "pop",
+  "id": "arrow-13"
+ },
+ {
+  "t": 6.8,
+  "kind": "pop",
+  "id": "arrow-14"
+ },
+ {
+  "t": 6.878,
+  "kind": "pop",
+  "id": "arrow-15"
+ },
+ {
+  "t": 6.95,
+  "kind": "pop",
+  "id": "arrow-16"
+ },
+ {
+  "t": 7.021,
+  "kind": "pop",
+  "id": "arrow-17"
+ },
+ {
+  "t": 7.1,
+  "kind": "pop",
+  "id": "arrow-18"
+ },
+ {
+  "t": 7.168,
+  "kind": "pop",
+  "id": "arrow-19"
+ },
+ {
+  "t": 7.238,
+  "kind": "pop",
+  "id": "arrow-20"
+ },
+ {
+  "t": 7.306,
+  "kind": "pop",
+  "id": "arrow-21"
+ },
+ {
+  "t": 7.375,
+  "kind": "pop",
+  "id": "arrow-22"
+ },
+ {
+  "t": 7.446,
+  "kind": "pop",
+  "id": "arrow-23"
+ },
+ {
+  "t": 7.517,
+  "kind": "pop",
+  "id": "arrow-24"
+ },
+ {
+  "t": 7.586,
+  "kind": "pop",
+  "id": "arrow-25"
+ },
+ {
+  "t": 7.657,
+  "kind": "pop",
+  "id": "arrow-26"
+ },
+ {
+  "t": 7.725,
+  "kind": "pop",
+  "id": "arrow-27"
+ },
+ {
+  "t": 7.791,
+  "kind": "pop",
+  "id": "arrow-28"
+ },
+ {
+  "t": 7.857,
+  "kind": "pop",
+  "id": "arrow-29"
+ },
+ {
+  "t": 7.924,
+  "kind": "pop",
+  "id": "arrow-30"
+ },
+ {
+  "t": 7.989,
+  "kind": "pop",
+  "id": "arrow-31"
+ },
+ {
+  "t": 8.056,
+  "kind": "pop",
+  "id": "arrow-32"
+ },
+ {
+  "t": 8.122,
+  "kind": "pop",
+  "id": "arrow-33"
+ },
+ {
+  "t": 8.187,
+  "kind": "pop",
+  "id": "arrow-34"
+ },
+ {
+  "t": 8.251,
+  "kind": "pop",
+  "id": "arrow-35"
+ },
+ {
+  "t": 8.314,
+  "kind": "cleared"
+ }
+]
