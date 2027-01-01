@@ -1,6 +1,6 @@
 {
- "checked_at": "2027-01-01T05:25:37.344979+05:30",
- "checked_at_ist": "01 Jan 05:25 IST",
+ "checked_at": "2027-01-01T05:30:32.103035+05:30",
+ "checked_at_ist": "01 Jan 05:30 IST",
  "note": "Written by the posting watchdog after every posting run (at least every 3 hours). Older than 4 hours means the robots are not running.",
  "problems": [],
  "slots": [
@@ -24,12 +24,12 @@
    "item": "2027-01-01-0530-trend-bengals-ravens",
    "slot_ist": "01 Jan 05:30 IST",
    "slot": "2027-01-01T05:30:00+05:30",
-   "slot_passed": false,
+   "slot_passed": true,
    "state": "on_hold",
    "platforms": {
     "youtube": "not_posted",
     "facebook": "not_posted",
-    "instagram": "posts_at_slot"
+    "instagram": "not_posted"
    }
   },
   {
