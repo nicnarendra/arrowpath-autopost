@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-31T12:16:20.719540Z",
+ "checked_at": "2027-01-01T11:42:58.405582Z",
  "channel": {
   "id": "UCapDg9aOUZrxFIMcR5gLRGw",
   "title": "Arrow Path",
@@ -14,7 +14,7 @@
    "isChannelMonetizationEnabled": false
   },
   "statistics": {
-   "viewCount": "93",
+   "viewCount": "99",
    "subscriberCount": "0",
    "hiddenSubscriberCount": false,
    "videoCount": "53"
@@ -1126,7 +1126,7 @@
    "rows": [
     [
      "NO_LINK_OTHER",
-     1,
+     0,
      0
     ],
     [
@@ -1141,8 +1141,8 @@
     ],
     [
      "YT_SEARCH",
-     74,
-     5
+     79,
+     6
     ],
     [
      "SHORTS",
@@ -1162,18 +1162,13 @@
    "rows": [
     [
      "shorts",
-     "NO_LINK_OTHER",
-     1
-    ],
-    [
-     "shorts",
      "YT_CHANNEL",
      8
     ],
     [
      "shorts",
      "YT_SEARCH",
-     74
+     79
     ],
     [
      "shorts",
@@ -1218,10 +1213,17 @@
     ],
     [
      "ETo7Gu4N9eQ",
-     7,
-     1,
-     15.079999999999998,
-     5
+     6,
+     2,
+     18.85,
+     4
+    ],
+    [
+     "1F8VgDgLojM",
+     5,
+     24,
+     70.2,
+     2
     ],
     [
      "27WKH9Dr9_4",
@@ -1473,11 +1475,6 @@
    ],
    "rows": [
     [
-     "2026-11-21",
-     1,
-     0
-    ],
-    [
      "2026-11-22",
      3,
      0
@@ -1601,6 +1598,11 @@
      "2026-12-25",
      1,
      0
+    ],
+    [
+     "2026-12-29",
+     5,
+     0
     ]
    ],
    "error": null
@@ -1624,7 +1626,10 @@
   "2026-12-27-0530-trend-commanders-vikings": {},
   "2026-12-28-0530-trend-jaguars-cowboys": {},
   "2026-12-29-0530-trend-giants-lions": {},
-  "2026-12-30-0530-trend-houston-oregon": {},
+  "2026-12-30-0530-trend-houston-oregon": {
+   "YT_SEARCH": 5,
+   "SHORTS": 0
+  },
   "2026-12-31-0530-trend-utah-miami": {}
  }
 }

@@ -749,7 +749,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'ALWZQIIKlc4mPhRwLrdADLR'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AS34um_XwsRKLUcwmpsYHA8'}}"
     }
   },
   {
@@ -762,7 +762,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'A1PsWiMOG2o_cpp9OYMvv8_'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AQ9U8OuwpUAnQuJNg335l22'}}"
     }
   },
   {
@@ -799,7 +799,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AFQ4tCgTyuw1WJNciF6rcfh'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AlEzZrgAtSbxR06tqVD03Ay'}}"
     }
   },
   {
@@ -812,7 +812,7 @@
       "privacy": "private"
     },
     "facebook": {
-      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AYD4MESRCAdeLr-6qRmg9ls'}}"
+      "note": "{'error': {'message': '(#100) Tried accessing nonexisting field (video_insights)', 'type': 'OAuthException', 'code': 100, 'fbtrace_id': 'AJUa6kx7Y0EUAuK4I-BQFlj'}}"
     }
   },
   {
@@ -1235,8 +1235,8 @@
       "fb_reels_total_plays": 0
     },
     "instagram": {
-      "reach": 3,
-      "views": 4,
+      "reach": 4,
+      "views": 5,
       "likes": 1,
       "comments": 0,
       "saved": 0,
@@ -1258,5 +1258,9 @@
   {
     "video": "2027-01-04-0530-trend-broncos-patriots",
     "published": "2027-01-04T05:30:00+05:30"
+  },
+  {
+    "video": "2027-01-05-0530-trend-texans-packers",
+    "published": "2027-01-05T05:30:00+05:30"
   }
 ]

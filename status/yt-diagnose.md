@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2026-12-31T12:16:20.719540Z
+# YouTube check (read-only), 2027-01-01T11:42:58.405582Z
 
 ## Channel
 ```
@@ -16,7 +16,7 @@
   "isChannelMonetizationEnabled": false
  },
  "statistics": {
-  "viewCount": "93",
+  "viewCount": "99",
   "subscriberCount": "0",
   "hiddenSubscriberCount": false,
   "videoCount": "53"
@@ -84,18 +84,17 @@
 ## traffic_sources (last 40 days)
 status 200 
 headers: insightTrafficSourceType, views, estimatedMinutesWatched
-- NO_LINK_OTHER, 1, 0
+- NO_LINK_OTHER, 0, 0
 - SUBSCRIBER, 0, 0
 - YT_CHANNEL, 8, 0
-- YT_SEARCH, 74, 5
+- YT_SEARCH, 79, 6
 - SHORTS, 5, 0
 
 ## content_type_traffic (last 40 days)
 status 200 
 headers: creatorContentType, insightTrafficSourceType, views
-- shorts, NO_LINK_OTHER, 1
 - shorts, YT_CHANNEL, 8
-- shorts, YT_SEARCH, 74
+- shorts, YT_SEARCH, 79
 - shorts, SHORTS, 5
 
 ## by_country (last 40 days)
@@ -107,7 +106,8 @@ status 200
 headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 - tF1GgFAgNtY, 22, 13, 63.24999999999999, 7
 - dQPqJDnYBis, 12, 7, 34.3, 4
-- ETo7Gu4N9eQ, 7, 1, 15.079999999999998, 5
+- ETo7Gu4N9eQ, 6, 2, 18.85, 4
+- 1F8VgDgLojM, 5, 24, 70.2, 2
 - 27WKH9Dr9_4, 5, 9, 76.18, 1
 - opqv1B8e6Io, 5, 13, 60.91, 1
 - XmxYn4W132k, 4, 7, 35.89, 2
@@ -146,7 +146,6 @@ headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 ## by_day (last 40 days)
 status 200 
 headers: day, views, subscribersGained
-- 2026-11-21, 1, 0
 - 2026-11-22, 3, 0
 - 2026-11-25, 9, 0
 - 2026-11-26, 6, 0
@@ -172,6 +171,7 @@ headers: day, views, subscribersGained
 - 2026-12-20, 1, 0
 - 2026-12-21, 2, 0
 - 2026-12-25, 1, 0
+- 2026-12-29, 5, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
 - 2026-12-18-0530-trend-ship-by: {}
@@ -186,5 +186,5 @@ headers: day, views, subscribersGained
 - 2026-12-27-0530-trend-commanders-vikings: {}
 - 2026-12-28-0530-trend-jaguars-cowboys: {}
 - 2026-12-29-0530-trend-giants-lions: {}
-- 2026-12-30-0530-trend-houston-oregon: {}
+- 2026-12-30-0530-trend-houston-oregon: {'YT_SEARCH': 5, 'SHORTS': 0}
 - 2026-12-31-0530-trend-utah-miami: {}
