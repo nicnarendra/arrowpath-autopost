@@ -1,5 +1,5 @@
 # Arrow Path performance report
-Updated 2027-01-01 12:45 UTC
+Updated 2027-01-02 10:44 UTC
 
 | Video | YouTube views | YT likes | IG reach | IG views | IG likes | FB plays |
 |---|---|---|---|---|---|---|
@@ -63,3 +63,4 @@ Updated 2027-01-01 12:45 UTC
 | 2027-01-03-0530-trend-chiefs-chargers | - | - | - | - | - | - |
 | 2027-01-04-0530-trend-broncos-patriots | - | - | - | - | - | - |
 | 2027-01-05-0530-trend-texans-packers | - | - | - | - | - | - |
+| 2027-01-06-0530-trend-wolves-rockets | - | - | - | - | - | - |

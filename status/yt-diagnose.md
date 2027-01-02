@@ -1,4 +1,4 @@
-# YouTube check (read-only), 2027-01-01T12:45:03.751119Z
+# YouTube check (read-only), 2027-01-02T10:44:12.053349Z
 
 ## Channel
 ```
@@ -87,15 +87,15 @@ headers: insightTrafficSourceType, views, estimatedMinutesWatched
 - NO_LINK_OTHER, 0, 0
 - SUBSCRIBER, 0, 0
 - YT_CHANNEL, 8, 0
-- YT_SEARCH, 79, 6
-- SHORTS, 5, 0
+- YT_SEARCH, 82, 8
+- SHORTS, 3, 0
 
 ## content_type_traffic (last 40 days)
 status 200 
 headers: creatorContentType, insightTrafficSourceType, views
 - shorts, YT_CHANNEL, 8
-- shorts, YT_SEARCH, 79
-- shorts, SHORTS, 5
+- shorts, YT_SEARCH, 82
+- shorts, SHORTS, 3
 
 ## by_country (last 40 days)
 status 200 
@@ -106,11 +106,12 @@ status 200
 headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 - tF1GgFAgNtY, 22, 13, 63.24999999999999, 7
 - dQPqJDnYBis, 12, 7, 34.3, 4
-- ETo7Gu4N9eQ, 6, 2, 18.85, 4
 - 1F8VgDgLojM, 5, 24, 70.2, 2
-- 27WKH9Dr9_4, 5, 9, 76.18, 1
+- ETo7Gu4N9eQ, 5, 1, 9.74, 3
 - opqv1B8e6Io, 5, 13, 60.91, 1
+- SYky7RzuVfY, 4, 46, 129.61, 1
 - XmxYn4W132k, 4, 7, 35.89, 2
+- 27WKH9Dr9_4, 3, 0, 0, 0
 - UqZJgJq666g, 3, 5, 29.5, 1
 - qaeUaztr-dg, 3, 0, 0, 0
 - 7KC9O-8RWJc, 2, 6, 27.149999999999995, 1
@@ -146,7 +147,6 @@ headers: video, views, averageViewDuration, averageViewPercentage, engagedViews
 ## by_day (last 40 days)
 status 200 
 headers: day, views, subscribersGained
-- 2026-11-22, 3, 0
 - 2026-11-25, 9, 0
 - 2026-11-26, 6, 0
 - 2026-11-27, 9, 0
@@ -172,6 +172,7 @@ headers: day, views, subscribersGained
 - 2026-12-21, 2, 0
 - 2026-12-25, 1, 0
 - 2026-12-29, 5, 0
+- 2026-12-30, 4, 0
 
 ## Views by source, last 14 uploads (SHORTS = Shorts feed)
 - 2026-12-18-0530-trend-ship-by: {}
@@ -187,4 +188,4 @@ headers: day, views, subscribersGained
 - 2026-12-28-0530-trend-jaguars-cowboys: {}
 - 2026-12-29-0530-trend-giants-lions: {}
 - 2026-12-30-0530-trend-houston-oregon: {'YT_SEARCH': 5, 'SHORTS': 0}
-- 2026-12-31-0530-trend-utah-miami: {}
+- 2026-12-31-0530-trend-utah-miami: {'YT_SEARCH': 4}
